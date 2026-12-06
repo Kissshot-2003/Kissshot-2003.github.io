@@ -157,8 +157,8 @@
         </div>
         <dl class="hero-stats reveal">
           <div><dt>行业经验</dt><dd><span class="mono" data-count="10" data-since="2016">10</span><span class="unit">年</span></dd></div>
-          <div><dt>AI / 工具项目</dt><dd><span class="mono" data-count="12">12</span><span class="unit">+</span></dd></div>
-          <div><dt>开源贡献</dt><dd><span class="mono" data-count="6">6</span><span class="unit">+</span></dd></div>
+          <div><dt>AI / 工具项目</dt><dd><span class="mono" data-count="14">14</span><span class="unit">+</span></dd></div>
+          <div><dt>开源贡献</dt><dd><span class="mono" data-count="10">10</span><span class="unit">+</span></dd></div>
         </dl>
       </div>
       <a class="hero-visual reveal" href="https://github.com/Kissshot-2003/p3" target="_blank" rel="noopener">
@@ -233,6 +233,28 @@
     <div class="project-list">
       <article class="project-card reveal">
         <span class="project-index mono">01</span>
+        <div class="project-media"><img src="assets/project-noobai.svg" alt="NoobAI-XL ncnn 与 diffusers 输出对比示意" loading="lazy" decoding="async" width="800" height="800"></div>
+        <div class="project-content">
+          <div class="project-tags mono"><span>AI · DIFFUSION</span><span>C++ / ncnn</span><span>SDXL V-Pred</span></div>
+          <h3>noobai-xl-ncnn · SDXL V-Pred 的 C++ 全链路移植</h3>
+          <p>把 NoobAI-XL V-Pred 1.0（SDXL 架构、v-prediction）从 diffusers 搬到 ncnn：tokenizer、双 CLIP 文本编码器、2.6B UNet、VAE 与 v-pred Euler 调度器全部手写 C++，1024 / 768 / 512 三套 VAE 图按分辨率切换，Vulkan 显存不足时自动回退 CPU。与 diffusers 使用同一份初始噪声对比，端到端 PSNR 56.93 dB，最大像素差 4/255。</p>
+          <p class="project-note"><b>// 评价</b>验收标准不是"看着差不多"，而是逐模块对齐：UNet 最大误差 7.9e-6、CLIP tokenizer 10/10 零差异、调度器轨迹误差 2e-7。权重不随仓库分发，能复现的只有代码和数值。</p>
+        </div>
+        <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/noobai-xl-ncnn" target="_blank" rel="noopener">REPO ↗</a></div>
+      </article>
+      <article class="project-card reveal">
+        <span class="project-index mono">02</span>
+        <div class="project-media"><img src="assets/project-strata.svg" alt="Qwen4-35B-A3B 在 Strata 引擎中的推理链路示意" loading="lazy" decoding="async" width="800" height="800"></div>
+        <div class="project-content">
+          <div class="project-tags mono"><span>AI SYSTEMS</span><span>C++ / MoE</span><span>52k★ 上游</span></div>
+          <h3>Qwen4-35B-A3B 推理支持 · Niko1221/Strata</h3>
+          <p>给 Strata 引擎补 Qwen4-35B-A3B（qwen4exp）的原生加载与运行：新增 40 层 trunk + MTP 尾的几何与 shape header，把文件里的 <code>attn_qkv_gate</code> 按行偏移拆成 <code>attn_qkv</code> / <code>attn_gate</code>，并补上 IQ 打包、MTP 抽取与 128K needle 预检工具。单张 RTX 4080 SUPER 上 decode 111 tok/s，128K 上下文 needle 命中；启用文件自带 MTP 头后 121 → 186 tok/s，输出逐字节一致（PR #8061，审查中）。</p>
+          <p class="project-note"><b>// 评价</b>难点不在跑分，而在让一个新发布的 MoE 权重真正被引擎识别：几何、别名、打包命名和 MTP 头少一个都起不来。1437 行改动全部围绕"能加载、能验证"。</p>
+        </div>
+        <div class="project-meta"><a class="project-link mono" href="https://github.com/Niko1221/Strata/pull/8061" target="_blank" rel="noopener">PR #8061 ↗</a></div>
+      </article>
+      <article class="project-card reveal">
+        <span class="project-index mono">03</span>
         <div class="project-media"><img src="assets/project-finetune.svg" alt="LFM3 LoRA 微调训练曲线示意" loading="lazy" decoding="async" width="800" height="800"></div>
         <div class="project-content">
           <div class="project-tags mono"><span>AI · FINE-TUNE</span><span>LoRA / QLoRA</span><span>AMD RDNA1</span></div>
@@ -243,7 +265,7 @@
         <div class="project-meta"><a class="project-link mono" href="https://github.com/Liquid4All/cookbook/pull/153" target="_blank" rel="noopener">PR #153 ↗</a><br><a class="project-link mono" href="https://github.com/Liquid4All/cookbook/pull/154" target="_blank" rel="noopener">PR #154 ↗</a></div>
       </article>
       <article class="project-card reveal">
-        <span class="project-index mono">02</span>
+        <span class="project-index mono">04</span>
         <div class="project-media"><img src="assets/project-heterogeneous.svg" alt="CPU 与 Vulkan GPU 异构张量并行示意" loading="lazy" decoding="async" width="800" height="800"></div>
         <div class="project-content">
           <div class="project-tags mono"><span>AI SYSTEMS</span><span>Rust / wgpu</span><span>Vulkan</span></div>
@@ -254,7 +276,7 @@
         <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/heterogeneous-tp-poc" target="_blank" rel="noopener">REPO ↗</a></div>
       </article>
       <article class="project-card reveal">
-        <span class="project-index mono">03</span>
+        <span class="project-index mono">05</span>
         <div class="project-media"><img src="assets/project-edge-tui.svg" alt="终端文字浏览器与二维码示意" loading="lazy" decoding="async" width="800" height="800"></div>
         <div class="project-content">
           <div class="project-tags mono"><span>TERMINAL</span><span>CDP / Node</span><span>零 native</span></div>
@@ -265,7 +287,7 @@
         <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/edge-tui" target="_blank" rel="noopener">REPO ↗</a></div>
       </article>
       <article class="project-card reveal">
-        <span class="project-index mono">04</span>
+        <span class="project-index mono">06</span>
         <div class="project-media"><img src="assets/project-p3.svg" alt="P3 琥珀磷光 CRT 终端示意" loading="lazy" decoding="async" width="800" height="800"></div>
         <div class="project-content">
           <div class="project-tags mono"><span>NATIVE RUST</span><span>EGUI</span><span>REAL PTY</span></div>
@@ -276,7 +298,7 @@
         <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/p3" target="_blank" rel="noopener">REPO ↗</a></div>
       </article>
       <article class="project-card reveal">
-        <span class="project-index mono">05</span>
+        <span class="project-index mono">07</span>
         <div class="project-media"><img src="assets/project-pty.svg" alt="PTY 与 FreeBSD 构建分支示意" loading="lazy" decoding="async" width="800" height="800"></div>
         <div class="project-content">
           <div class="project-tags mono"><span>OPEN SOURCE</span><span>Rust / Bun</span><span>已合并</span></div>
@@ -287,7 +309,7 @@
         <div class="project-meta"><a class="project-link mono" href="https://github.com/sursatech/bun-pty/pull/55" target="_blank" rel="noopener">PR #55 ↗</a></div>
       </article>
       <article class="project-card reveal">
-        <span class="project-index mono">06</span>
+        <span class="project-index mono">08</span>
         <div class="project-media"><img src="assets/project-agent.svg" alt="设备驱动与协议帧示意" loading="lazy" decoding="async" width="800" height="800"></div>
         <div class="project-content">
           <div class="project-tags mono"><span>OPEN SOURCE</span><span>HID · TS</span><span>已合并</span></div>
@@ -298,7 +320,7 @@
         <div class="project-meta"><a class="project-link mono" href="https://github.com/OpenMouse-Project/mouse-protocol/pull/227" target="_blank" rel="noopener">PR #227 ↗</a></div>
       </article>
       <article class="project-card reveal">
-        <span class="project-index mono">07</span>
+        <span class="project-index mono">09</span>
         <div class="project-media"><img src="assets/project-ai-workspace.svg" alt="桌面应用界面示意" loading="lazy" decoding="async" width="800" height="800"></div>
         <div class="project-content">
           <div class="project-tags mono"><span>RUST</span><span>EGUI</span><span>GUI + CLI</span></div>
@@ -344,16 +366,30 @@
     <div class="section-head reveal">
       <div class="section-kicker mono">04 / NOW</div>
       <h2 class="section-title">最近在做什么</h2>
-      <p class="section-desc">给访客的一份近况快照 · 最后更新 2026-11。</p>
+      <p class="section-desc">给访客的一份近况快照 · 最后更新 2026-12。</p>
     </div>
     <div class="now-grid">
       <div class="now-main reveal">
-        <div class="now-live mono"><span class="live-dot"></span>NOW / 2026-11</div>
-        <p class="now-lead">把工程造价的老本行，和 AI 应用开发的新工具，接到同一条数据链上。</p>
-        <p>目前重心在三件事：给上游补 AI 时代的实测空白（AMD 老卡微调、Agent 的 tool-call SFT、FreeBSD 上的 PTY）；做自己的 Rust / 终端工具（异构张量并行 PoC、P3、THzip）；把造价行业那些"打不开的标书、算不清的组价"继续做成可校验的工具。</p>
-        <div class="now-tags mono"><span>AI 微调</span><span>Agent SFT</span><span>异构计算</span><span>开源上游</span><span>Rust 工具</span><span>工程数字化</span></div>
+        <div class="now-live mono"><span class="live-dot"></span>NOW / 2026-12</div>
+        <p class="now-lead">把大模型真正落到消费级硬件上——从 SDXL 的 C++ 推理链，到 35B MoE 的引擎支持。</p>
+        <p>目前重心在三件事：把主流模型搬到能跑得起的硬件上（SDXL 的 ncnn 全链路移植、Qwen4-35B-A3B 的引擎适配）；继续给上游补 AI 时代的实测空白（AMD 老卡微调、Agent 的 tool-call SFT、FreeBSD 上的 PTY 与文件监听）；做自己的 Rust / 终端工具（异构张量并行 PoC、P3、THzip），并把造价行业的标书与组价继续做成可校验的工具。</p>
+        <div class="now-tags mono"><span>SDXL / ncnn</span><span>MoE 推理</span><span>AI 微调</span><span>异构计算</span><span>开源上游</span><span>Rust 工具</span></div>
       </div>
       <ol class="now-list">
+        <li class="reveal">
+          <span class="now-date mono">2026.12</span>
+          <div class="now-item">
+            <strong>noobai-xl-ncnn：SDXL V-Pred 全链路 C++ 移植</strong>
+            <p>tokenizer、双 CLIP、UNet、VAE 与 v-pred 调度器全部手写，端到端 PSNR 56.93 dB，最大像素差 4/255。</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="now-date mono">2026.12</span>
+          <div class="now-item">
+            <strong>Strata 补上 Qwen4-35B-A3B 推理</strong>
+            <p>qwen4exp 几何、attn_qkv_gate 拆分与文件自带 MTP 头；4080 SUPER 上 decode 111 tok/s，开 MTP 后 186 tok/s（PR 审查中）。</p>
+          </div>
+        </li>
         <li class="reveal">
           <span class="now-date mono">2026.11</span>
           <div class="now-item">

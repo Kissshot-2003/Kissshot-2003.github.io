@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#1a1a1a"/>
+  <g font-family="monospace">
+    <text x="70" y="78" font-size="16" fill="#c8c8c8">Qwen4-35B-A3B · Strata engine</text>
+    <text x="70" y="102" font-size="11" fill="#5a5a5a">qwen4exp · 40-layer trunk + in-file MTP head · UD-IQ3_XXS · int8 KV</text>
+  </g>
+
+  <!-- left: layer stack -->
+  <rect x="70" y="130" width="330" height="420" fill="#141414" stroke="#333"/>
+  <text x="88" y="158" font-size="11" fill="#6b6b6b">blk.0 ... blk.39</text>
+  <g fill="#232323" stroke="#333">
+    <rect x="88" y="174" width="294" height="8"/><rect x="88" y="188" width="294" height="8"/><rect x="88" y="202" width="294" height="8"/><rect x="88" y="216" width="294" height="8"/><rect x="88" y="230" width="294" height="8"/><rect x="88" y="244" width="294" height="8"/><rect x="88" y="258" width="294" height="8"/><rect x="88" y="272" width="294" height="8"/><rect x="88" y="286" width="294" height="8"/><rect x="88" y="300" width="294" height="8"/><rect x="88" y="314" width="294" height="8"/><rect x="88" y="328" width="294" height="8"/><rect x="88" y="342" width="294" height="8"/><rect x="88" y="356" width="294" height="8"/><rect x="88" y="370" width="294" height="8"/><rect x="88" y="384" width="294" height="8"/><rect x="88" y="398" width="294" height="8"/><rect x="88" y="412" width="294" height="8"/><rect x="88" y="426" width="294" height="8"/><rect x="88" y="440" width="294" height="8"/>
+  </g>
+  <text x="88" y="478" font-size="11" fill="#5a5a5a">40 trunk layers (2048 hidden)</text>
+
+  <!-- MTP block -->
+  <rect x="88" y="494" width="294" height="36" fill="#2a1e0f" stroke="#8a5c1f"/>
+  <text x="102" y="517" font-size="12" fill="#ffb643">blk.40 · MTP head (in-file)</text>
+
+  <!-- arrow to metrics -->
+  <path d="M400 560 H436" stroke="#007aff" stroke-width="2"/>
+  <path d="M430 554 L440 560 L430 566" fill="none" stroke="#007aff" stroke-width="2"/>
+
+  <!-- right: throughput chart -->
+  <rect x="450" y="130" width="280" height="420" fill="#141414" stroke="#333"/>
+  <text x="468" y="158" font-size="11" fill="#6b6b6b">decode throughput (tok/s)</text>
+  <g font-family="monospace">
+    <rect x="476" y="330" width="44" height="150" fill="#1f4a68"/>
+    <rect x="540" y="200" width="44" height="280" fill="#007aff"/>
+    <text x="484" y="320" font-size="12" fill="#8fb4cc">111</text>
+    <text x="548" y="190" font-size="12" fill="#007aff">186</text>
+    <text x="468" y="502" font-size="10" fill="#5a5a5a">base</text>
+    <text x="532" y="502" font-size="10" fill="#5a5a5a">+ MTP</text>
+  </g>
+  <g stroke="#2e2e2e"><path d="M468 480H712M468 400H712M468 320H712M468 240H712M468 180H712"/></g>
+  <text x="468" y="530" font-size="10" fill="#5a5a5a">same output, byte-identical</text>
+
+  <!-- stats -->
+  <rect x="70" y="575" width="660" height="160" fill="#1e1e1e" stroke="#3a3a3a"/>
+  <g font-family="monospace">
+    <text x="90" y="606" font-size="12" fill="#98c379">128K needle: found</text>
+    <text x="300" y="606" font-size="12" fill="#8b8b8b">prefill 7216 tok/s</text>
+    <text x="540" y="606" font-size="12" fill="#8b8b8b">decode 130.7 tok/s</text>
+    <text x="90" y="636" font-size="11" fill="#5a5a5a">RTX 4080 SUPER · 32 GB · sm_89 · 4K context · 16 CPU workers</text>
+    <text x="90" y="664" font-size="11" fill="#5a5a5a">geometry q4_lite + n_mtp_layers=1 · attn_qkv_gate split by row offset</text>
+    <text x="90" y="692" font-size="11" fill="#5a5a5a">PR #8061 · 11 files · +1437 / -16 · upstream 52k stars</text>
+    <text x="90" y="720" font-size="11" fill="#007aff">status: in review</text>
+  </g>
+</svg>

@@ -187,7 +187,7 @@
     ];
 
     // 精选项目：无说明，仅序号 + 名称，光标轮播切换
-    var PROJECTS = ['p3', 'edge-tui', 'THzip-SpellArchive', 'heterogeneous-tp-poc', 'bun-pty', 'OpenMouse', 'perihub-scoop'];
+    var PROJECTS = ['noobai-xl-ncnn', 'Strata · Qwen4', 'p3', 'edge-tui', 'THzip-SpellArchive', 'heterogeneous-tp-poc', 'bun-pty', 'OpenMouse', 'perihub-scoop'];
 
     function listHtml(active) {
       var out = [];
