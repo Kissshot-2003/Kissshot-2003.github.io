@@ -25,6 +25,7 @@ python -m http.server 8000
 - `assets/icon-192.png` / `assets/icon-512.png` — PWA 图标
 - `manifest.json` — PWA 清单
 - `notes/` — 数字花园索引、6 篇文章与 `feed.xml`
+- `now/` / `uses/` / `colophon/` / `research/` — 近况、工具、建站说明与研究地图
 - `assets/notes.css` / `assets/garden.js` — 笔记页样式与花园筛选
 - `tools/build-garden.mjs` — 生成笔记间的反向链接（`--check` 供 CI 使用）
 - `sitemap.xml` / `robots.txt` — 抓取引导
@@ -54,7 +55,7 @@ python -m http.server 8000
 CI 会运行 `html-validate`、链接检查和 Lighthouse CI。本地可先跑：
 
 ```bash
-npx --yes html-validate@latest index.html 404.html notes/*.html
+npx --yes html-validate@latest index.html 404.html notes/*.html now/index.html uses/index.html colophon/index.html research/index.html
 node tools/check-links.mjs
 node tools/build-garden.mjs --check
 ```

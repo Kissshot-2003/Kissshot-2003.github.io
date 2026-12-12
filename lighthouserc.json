@@ -2,7 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": ".",
-      "url": ["http://localhost/", "http://localhost/notes/"],
+      "url": ["http://localhost/", "http://localhost/notes/", "http://localhost/research/"],
       "numberOfRuns": 1
     },
     "upload": {

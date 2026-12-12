@@ -36,6 +36,7 @@
 .notes-block { margin-top: 56px; }
 .notes-block h2 { font-family: var(--mono); font-size: 14px; font-weight: 500; letter-spacing: -.02em; margin: 0 0 14px; }
 .notes-backlog { margin: 0; padding-left: 1.2em; color: var(--text-2); font-size: 13px; line-height: 1.9; }
+.notes-backlog a { color: var(--accent-text); }
 .notes-source { color: var(--text-3); font-size: 12px; line-height: 1.8; margin-top: 24px; }
 .notes-source-tight { margin: 0 0 12px; }
 

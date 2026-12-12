@@ -34,4 +34,20 @@
     <loc>https://kissshot-2003.github.io/notes/skew.html</loc>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://kissshot-2003.github.io/now/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kissshot-2003.github.io/uses/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kissshot-2003.github.io/colophon/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kissshot-2003.github.io/research/</loc>
+    <priority>0.8</priority>
+  </url>
 </urlset>

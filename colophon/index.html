@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colophon · 洛橙</title>
+<meta name="description" content="洛橙的个人站是怎么做的：手写静态 HTML、零框架、零追踪。">
+<meta name="author" content="洛橙">
+<meta name="theme-color" content="#fbfbfb">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://kissshot-2003.github.io/colophon/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="洛橙 · 笔记" href="../notes/feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/notes.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="洛橙 · Portfolio">
+<meta property="og:title" content="Colophon · 洛橙">
+<meta property="og:description" content="洛橙的个人站是怎么做的：手写静态 HTML、零框架、零追踪。">
+<meta property="og:url" content="https://kissshot-2003.github.io/colophon/">
+<meta property="og:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Colophon · 洛橙">
+<meta name="twitter:description" content="洛橙的个人站是怎么做的：手写静态 HTML、零框架、零追踪。">
+<meta name="twitter:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var stored = localStorage.getItem('lc-theme');
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) root.setAttribute('data-theme', 'dark');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#111113' : '#fbfbfb');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="logo" href="../index.html" aria-label="洛橙. AI 应用工程师 — 返回主页">
+      <span class="logo-mark">洛橙<span class="logo-dot">.</span></span>
+      <span class="logo-role">AI 应用工程师</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../index.html">主页</a>
+      <a href="../notes/">笔记</a>
+      <a href="../research/">研究</a>
+      <a href="../now/">Now</a>
+      <a href="../uses/">Uses</a>
+      <a href="../colophon/">Colophon</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.6 6.6 0 0 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn-sm" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+</header>
+
+<main class="notes-main">
+<article class="note">
+  <div class="note-kicker mono">COLOFON / 这个站</div>
+  <h1 class="note-title">这个站是怎么做的</h1>
+  <p class="note-lede">手写静态 HTML，托管在 GitHub Pages。没有框架、没有构建产物、没有第三方脚本，也没有 Cookie。</p>
+  <div class="note-meta mono"><time datetime="2026-12-12">最后更新 2026-12-12</time><span>静态站点</span></div>
+
+  <div class="note-body">
+    <h2>技术</h2>
+    <ul>
+      <li>HTML + CSS 自定义属性 + 原生 JavaScript</li>
+      <li>系统字体：正文用 Inter / 系统中文，标题与数据用等宽字体</li>
+      <li>所有图片自托管：SVG 项目配图、WebP 头像（PNG 回退）、PNG 图标</li>
+      <li>GitHub Pages 部署，<code>.nojekyll</code> 关闭 Jekyll</li>
+    </ul>
+
+    <h2>设计</h2>
+    <p>终端 × 编辑排版：等宽标题、细线、零圆角、黑白为主，语义色只在需要的地方出现。深浅色跟随系统，手动切换后记住选择。没有外链字体，也没有为了动效而动效。</p>
+
+    <h2>性能与可访问性</h2>
+    <ul>
+      <li>Lighthouse：Performance / Accessibility / Best Practices / SEO 均为 100（2026-12-12 实测）</li>
+      <li>无第三方请求；头像约 6KB WebP</li>
+      <li>语义化标题、跳到正文链接、键盘焦点环、44px 移动端点击目标</li>
+      <li>尊重 <code>prefers-reduced-motion</code></li>
+    </ul>
+
+    <h2>内容与工具链</h2>
+    <p>笔记是数字花园：按成熟度标注，正文里的站内链接由 <code>tools/build-garden.mjs</code> 生成反向链接。站内链接由 <code>tools/check-links.mjs</code> 检查。CI 跑 html-validate、lychee 和 Lighthouse CI。</p>
+
+    <h2>隐私</h2>
+    <p>没有 Cookie、没有追踪脚本、没有第三方请求。以后如果加统计，会选 GoatCounter 这种无 Cookie 的方案，并在这里说明。</p>
+
+    <h2>版权</h2>
+    <p>站点文字、头像与配图 © 洛橙；代码以 MIT 许可证发布。详见仓库里的 <code>LICENSE</code>。</p>
+  </div>
+
+  <nav class="note-footer" aria-label="相关页面">
+    <a href="../notes/">← 笔记花园</a>
+    <div class="note-nav"><a href="../uses/">← Uses</a><a href="../research/">研究 →</a></div>
+  </nav>
+</article>
+</main>
+
+<footer class="footer">
+  <span class="mono">© <span id="year">2026</span> 洛橙 · HAND-BUILT</span>
+  <span class="mono"><a href="../notes/feed.xml">RSS</a> · DEPLOYED ON GITHUB PAGES</span>
+</footer>
+
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
