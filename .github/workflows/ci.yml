@@ -18,10 +18,12 @@ jobs:
           node-version: 22
       - name: HTML validate
         run: npx --yes html-validate@latest index.html 404.html notes/*.html
-      - name: Link check
+      - name: Internal link check
+        run: node tools/check-links.mjs
+      - name: External link check
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --max-retries 3 --accept 200,206,429 index.html notes/*.html
+          args: --no-progress --max-retries 3 --accept 200,206,429 --exclude "^https://kissshot-2003\.github\.io" index.html notes/*.html
           fail: true
 
   lighthouse:

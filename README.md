@@ -52,7 +52,8 @@ python -m http.server 8000
 CI 会运行 `html-validate`、链接检查和 Lighthouse CI。本地可先跑：
 
 ```bash
-npx --yes html-validate@latest index.html 404.html
+npx --yes html-validate@latest index.html 404.html notes/*.html
+node tools/check-links.mjs
 ```
 
 ## 可选：访问统计
