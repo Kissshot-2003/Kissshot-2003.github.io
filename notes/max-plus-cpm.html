@@ -80,46 +80,37 @@
   </div>
 
   <div class="note-body">
-    <p>先从一个最简单的工序链说起：A 3 天，B 5 天，C 2 天，A → B → C。前推计算是这样的：</p>
+    <p>先别急着上矩阵。拿三个工序试一下：A 3 天，B 5 天，C 2 天，A → B → C。前推就是：</p>
     <pre>ES_A = 0        EF_A = 3
 ES_B = EF_A = 3  EF_B = 8
 ES_C = EF_B = 8  EF_C = 10</pre>
-    <p>每一步都在做同一件事：<strong>先取所有前驱的最晚结束时间，再加上自己的工期</strong>。把这个动作拆开，其实是两个运算。</p>
+    <p>你大概已经看出来了：每一步都是“取所有前驱里最晚的结束时间，再加自己的工期”。这句话里其实藏着两个运算。</p>
 
-    <h2>两种运算，一套代数</h2>
+    <h2>换个加法</h2>
     <p>把“取最大”记作 <code>⊕</code>，把“加法”记作 <code>⊗</code>：</p>
     <pre>x ⊕ y = max(x, y)
 x ⊗ y = x + y</pre>
-    <p>在这套运算里，<code>⊕</code> 扮演加法的角色，<code>⊗</code> 扮演乘法的角色。它满足结合律、交换律，也有单位元（<code>⊕</code> 的单位元是 <code>-∞</code>，<code>⊗</code> 的单位元是 <code>0</code>）。这个代数叫 <strong>max-plus 半环</strong>，也写作 <code>(max, +)</code>。</p>
+    <p>这套东西叫 <strong>max-plus 半环</strong>。名字听着唬人，其实你只要记住：加法变成了“取最大”，乘法还是“加”。它同样满足结合律、交换律，也有单位元。换句话说，你在用一套合法的线性代数。</p>
 
-    <h2>从矩阵到最长路径</h2>
-    <p>把工序图写成邻接矩阵 <code>A</code>：<code>A_ij</code> 是“工序 i 的工期 + i→j 的搭接时距”，没有边就是 <code>-∞</code>。那么一次 <code>A ⊗ A</code>，得到的是“走两条边的最长路径”；<code>A^k</code> 就是“走 k 条边的最长路径”。把所有长度加起来：</p>
-    <pre>A* = I ⊕ A ⊕ A² ⊕ … ⊕ A^(N-1)
+    <h2>最长路径 = 矩阵幂</h2>
+    <p>把工序图写成邻接矩阵 <code>A</code>：<code>A_ij</code> 是“工序 i 的工期 + i→j 的搭接时距”，没有边就是 <code>-∞</code>。一次 <code>A ⊗ A</code> 是走两条边的最长路径，<code>A^k</code> 是走 k 条边。把所有 k 用 <code>⊕</code> 加起来，就是任意长度的最长路径。DAG 最多 N−1 条边，所以：</p>
+    <pre>A* = I ⊕ A ⊕ A² ⊕ … ⊕ A^(N−1)
 ESᵀ = bᵀ ⊗ A*</pre>
-    <p>这就是 <strong>Kleene 星</strong>。工序图是 DAG，任何路径最多 <code>N-1</code> 条边，所以星号在 <code>N</code> 项之后自然截断，不需要真的算到无穷。</p>
-    <p>后推是同一件事在反向图上再做一遍：得到 <code>LS</code> / <code>LF</code>，再算总时差 <code>TF = LS - ES</code>、自由时差 <code>FF</code>。所谓“六个时间参数”，不是六套算法，而是同一族算子的不同投影。</p>
+    <p>这就是 Kleene 星。后推不用另起一套算法：把边反过来，再算一遍。LS / LF、TF / FF 都是同一个算子的投影。所谓“六个时间参数”，说穿了是一件事。</p>
 
-    <h2>为什么这比“记口诀”有用</h2>
-    <p>如果你只把 CPM 当画横道图的口诀，这些确实没什么用。但把它当算子，有三件事会变得自然：</p>
-    <ul>
-      <li><strong>可组合：</strong>前推、后推、时差都是同一套半环运算，换图、加搭接时距只是换矩阵。</li>
-      <li><strong>可微：</strong>把 <code>max</code> 换成带温度的 <code>smax_τ(x) = τ log Σ e^(x/τ)</code>，最长路径就变成一个可微层，可以接进神经网络。温度趋近 0 时它退回精确 CPM。</li>
-      <li><strong>可判定：</strong>如果存在最大搭接时距，问题不再只是 DAG 最长路径，而是差分约束系统。可行当且仅当没有正环，等价于 max-plus 谱半径 <code>ρ(M) ≤ 0</code>；不可行时还有认证下界 <code>V(s) ≥ ρ(M)+</code>。</li>
-    </ul>
+    <h2>这有什么用</h2>
+    <p>如果你只是画横道图，确实没什么用。但把它当算子，很多事就顺了。</p>
+    <p>第一，它可以组合：换图、加搭接时距，只是换矩阵。</p>
+    <p>第二，它可以求导：把 <code>max</code> 换成带温度的 <code>smax_τ(x) = τ log Σ e^(x/τ)</code>，最长路径就变成一个可微层。温度越低越接近精确 CPM，而且有现成的误差上界：<code>0 ≤ T_τ − T ≤ τ log P</code>，<code>P</code> 是路径数。这个界的好处是你能按图结构选温度，而不是靠试。</p>
+    <p>第三，它能判断可行性：有最大搭接时距时，问题变成差分约束。可行 ⇔ 无正环 ⇔ 谱半径 <code>ρ(M) ≤ 0</code>。</p>
 
-    <div class="note-callout">
-      <span class="label">一个界</span>
-      <p>软最大值不是免费的：<code>0 ≤ T_τ - T ≤ τ log P</code>，其中 <code>P</code> 是路径数。这个界让你可以按图结构预先选温度，而不是拍脑袋。</p>
-    </div>
+    <h2>两个容易被说错的点</h2>
+    <p>软模式不是精确 CPM。总工期会偏乐观，上界是 <code>τ log P</code>。但逐边约束是另一回事：<code>smax_τ ≥ max</code>，所以任意 <code>τ ≥ 0</code> 下逐边违反量恒为 0。早期文档里“训练有违反、部署再收紧”的两段式说法，后来撤回了。</p>
+    <p>另外，软迭代只能做单侧预警，不能严格判定可行性；严格判定还得用硬 Bellman-Ford。这两件事很容易混。</p>
 
-    <h2>容易忽略的边界</h2>
-    <p>软模式不是精确 CPM：温度大于 0 时，总工期会偏乐观，上界是 <code>τ log P</code>。逐边约束倒是另说——在任意 <code>τ ≥ 0</code> 下，<code>smax_τ ≥ max</code> 保证了逐边违反量恒为 0；早期“训练有违反、部署再收紧”的两段式说法后来被撤回了。</p>
-    <p>还有一层：有最大搭接时距时，软迭代只能做<strong>单侧预警</strong>，不能严格判定可行性；严格判定要用硬 Bellman-Ford。这两件事经常被混在一起。</p>
+    <p>最后一句：CPM = <code>(max,+)</code> 上的矩阵幂，后推 = 反向图的同一个幂，可微化 = <code>max</code> 换成 log-sum-exp，可行性 = 差分约束的谱条件。比起背“最早开始、最迟开始”，我更喜欢这四句。</p>
 
-    <h2>小结</h2>
-    <p>四句话：CPM 是 <code>(max,+)</code> 上的矩阵幂；后推是反向图上的同一个幂；可微化是把 <code>max</code> 换成带温度的 log-sum-exp；可行性是差分约束的谱条件。这比“最早开始、最迟开始”的口诀更接近它的本质。</p>
-
-    <p class="note-boundary">边界：这是对结构性质的说明，不是“发明了新 CPM 算法”的宣称。无正环判据本身是运筹学经典结论；这里新增的是谱半径形式、认证下界与可微软化这一套表述。数值验证在 <code>experiment_tropical_cpm.py</code>、<code>experiment_tropical_backward.py</code> 等脚本中。</p>
+    <p class="note-boundary">当然，这不是说我发明了新 CPM。无正环判据是运筹学经典结论；这里能说的是谱半径形式、认证下界和这套可微软化表述。数值验证在 <code>experiment_tropical_cpm.py</code>、<code>experiment_tropical_backward.py</code> 等脚本里。</p>
   </div>
 
   <footer class="note-footer">
