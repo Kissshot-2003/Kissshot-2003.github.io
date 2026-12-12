@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HLC：当物理时钟不可信，分布式系统怎么排队？ · 洛橙</title>
+<meta name="description" content="5ms 的时钟偏斜就能让因果序和物理序打架；HLC 用单个时间戳同时保住两者。">
+<meta name="author" content="洛橙">
+<meta name="theme-color" content="#fbfbfb">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://kissshot-2003.github.io/notes/hlc.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="洛橙 · 笔记" href="feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/notes.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="洛橙 · Portfolio">
+<meta property="og:title" content="HLC：当物理时钟不可信，分布式系统怎么排队？">
+<meta property="og:description" content="5ms 的时钟偏斜就能让因果序和物理序打架；HLC 用单个时间戳同时保住两者。">
+<meta property="og:url" content="https://kissshot-2003.github.io/notes/hlc.html">
+<meta property="og:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HLC：当物理时钟不可信，分布式系统怎么排队？">
+<meta name="twitter:description" content="5ms 的时钟偏斜就能让因果序和物理序打架；HLC 用单个时间戳同时保住两者。">
+<meta name="twitter:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var stored = localStorage.getItem('lc-theme');
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) root.setAttribute('data-theme', 'dark');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#111113' : '#fbfbfb');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="logo" href="../index.html" aria-label="洛橙. AI 应用工程师 — 返回主页">
+      <span class="logo-mark">洛橙<span class="logo-dot">.</span></span>
+      <span class="logo-role">AI 应用工程师</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="./">笔记</a>
+      <a href="../index.html">主页</a>
+      <a href="../index.html#projects">精选实践</a>
+      <a href="../index.html#about">关于</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.6 6.6 0 0 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn-sm" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+</header>
+
+<main class="notes-main">
+<article class="note">
+  <div class="note-kicker mono">NOTES / 04</div>
+  <h1 class="note-title">HLC：当物理时钟不可信，分布式系统怎么排队？</h1>
+  <p class="note-lede">5 毫秒的时钟偏斜，就足以让“后发生的事”拿到更早的时间戳。</p>
+  <div class="note-meta mono">
+    <time datetime="2026-12-12">2026-12-12</time>
+    <span>约 6 分钟</span>
+    <span>分布式 / 时钟 / HLC</span>
+  </div>
+
+  <div class="note-body">
+    <p>分布式系统里，“谁先谁后”有两个来源：<strong>物理时间</strong>和<strong>因果关系</strong>。物理时间直观，但会漂移、会回拨；纯逻辑时钟保因果，却没有物理刻度；向量时钟保因果，但空间开销随节点数增长。</p>
+    <p>混合逻辑时钟（HLC）想同时拿到前两样：一个贴近物理时间、又严格保因果的单戳。</p>
+
+    <h2>一个 5ms 的翻车</h2>
+    <p>节点 A 的物理时钟是 100，节点 B 是 95。A 发消息 <code>m</code>，B 收到 <code>eB</code>。因果关系是 <code>m ≺ eB</code>，但物理戳是：</p>
+    <pre>pt(m)  = 100
+pt(eB) = 95
+m ≺ eB，但 pt(eB) &lt; pt(m)</pre>
+    <p>现在想按“物理时间 t = 97”截一个快照。纯物理戳会得到 <code>{eB}</code>，却漏掉了它的因果前驱 <code>m</code>。这个快照不是<strong>一致割</strong>（consistent cut）：它包含了一个事件，却没有包含它的全部因果过去。后续计算可能基于一个现实中不可能出现的状态。</p>
+
+    <h2>HLC 怎么修</h2>
+    <p>HLC 的时间戳写成 <code>(物理部分, 逻辑部分)</code>。本地事件递增；收到远端消息时，物理部分取 <code>max(本地物理, 远端物理)</code>，逻辑部分相应调整。于是：</p>
+    <pre>m  = (100, 0)
+eB = (100, 1)   ← 收到 (100,0) 后</pre>
+    <p>因果保住了，物理部分仍然贴近 100。对照一下几种快照策略（目标 t=97）：</p>
+    <table>
+      <thead><tr><th>策略</th><th>边界</th><th>快照</th><th>一致割？</th><th>物理漂移</th></tr></thead>
+      <tbody>
+        <tr><td>纯物理</td><td><code>pt ≤ 97</code></td><td>{eB}</td><td><strong>否</strong></td><td>0ms</td></tr>
+        <tr><td>纯物理</td><td><code>pt ≤ 100</code></td><td>{m, eB}</td><td>是</td><td>3ms</td></tr>
+        <tr><td>Lamport</td><td><code>L* = 2</code></td><td>{m, eB}</td><td>是</td><td>3ms</td></tr>
+        <tr><td>HLC</td><td><code>(100, 0)</code></td><td>{m}</td><td>是</td><td>3ms</td></tr>
+        <tr><td>HLC</td><td><code>(100, 1)</code></td><td>{m, eB}</td><td>是</td><td>3ms</td></tr>
+      </tbody>
+    </table>
+    <p>注意第一行：物理策略“看起来最新”，却是唯一非法的。要让它合法，必须把边界推到 100，付出 3ms 滞后。</p>
+
+    <h2>那为什么不直接用 Lamport？</h2>
+    <p>Lamport 也能保因果，这个场景它确实是对的。它的短板是<strong>没有物理刻度</strong>：想截“大约 t=97”的快照，你得先借物理信息反推一个 Lamport 边界。实验里构造了这种反推：一个快时钟节点的事件物理时间是 200，却被纳入了目标 97 的快照，漂移 103ms。</p>
+    <div class="note-callout">
+      <span class="label">HLC 的定位</span>
+      <p>它不是“唯一能保因果”的方案。它的价值是：在贴近物理时间的前提下保因果。向量时钟也能保因果，但更重；Lamport 更轻，但丢了物理刻度。</p>
+    </div>
+
+    <h2>顺带一提：回拨与去重</h2>
+    <p>时钟回拨 20ms 后，同一 key 的新版本 <code>v2</code> 物理戳反而更小。按“物理戳最大”选最新版本会选错旧的 <code>v1</code>；HLC 单调，能选对 <code>v2</code>。注意这限于<strong>去重版本号</strong>，不意味着 HLC 能拿来判断聚合值的大小。</p>
+
+    <h2>边界</h2>
+    <p>HLC 也依赖本地物理时钟。它解决的是“因果序与物理序冲突”，不是“物理时间本身不准”。另外，这是一个受控的原型实验（可注入时钟、离线取全量事件），不等价于真实网络和 etcd 环境下的实测。</p>
+
+    <p class="note-boundary">边界：以上数字来自 <code>HLC必要性对照实验报告.md</code>，代码在 <code>m5/hlcstudy/</code>，7 个测试全部通过。实验不主张“HLC 是唯一解”。</p>
+  </div>
+
+  <footer class="note-footer">
+    <a href="./">← 全部笔记</a>
+    <div class="note-nav">
+      <a href="memory-boundary.html">← 上一篇</a>
+      <a href="time-bucket.html">下一篇：时间桶 →</a>
+    </div>
+  </footer>
+</article>
+</main>
+
+<footer class="footer">
+  <span class="mono">© <span id="year">2026</span> 洛橙 · HAND-BUILT</span>
+  <span class="mono"><a href="feed.xml">RSS</a> · DEPLOYED ON GITHUB PAGES</span>
+</footer>
+
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

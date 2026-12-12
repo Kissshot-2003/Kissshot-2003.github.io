@@ -24,6 +24,8 @@ python -m http.server 8000
 - `assets/project-*.svg` — 项目配图
 - `assets/icon-192.png` / `assets/icon-512.png` — PWA 图标
 - `manifest.json` — PWA 清单
+- `notes/` — 笔记列表、6 篇文章与 `feed.xml`
+- `assets/notes.css` — 笔记页样式
 - `sitemap.xml` / `robots.txt` — 抓取引导
 - `.nojekyll` — 告知 GitHub Pages 关闭 Jekyll 处理
 - `.github/workflows/ci.yml` — HTML 校验、链接检查与 Lighthouse CI
@@ -35,6 +37,15 @@ python -m http.server 8000
 ## 发布
 
 推送到 `main` 分支后，GitHub Pages 会自动发布。
+
+## 笔记
+
+`notes/` 是从本地学术手稿改写出的通俗文章：
+
+- 索引：<https://kissshot-2003.github.io/notes/>
+- RSS：<https://kissshot-2003.github.io/notes/feed.xml>
+
+文章保留原始结论与边界；仿真结论只说明机制，不等同于真实工程实证，也不会包含具体项目数据。
 
 ## 质量检查
 

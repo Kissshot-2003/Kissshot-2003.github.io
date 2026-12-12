@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>洛橙 · 笔记</title>
+  <link>https://kissshot-2003.github.io/notes/</link>
+  <description>把 AI 工程、分布式时间与工程管理的研究手稿，改写成能读懂的文章。</description>
+  <language>zh-CN</language>
+  <lastBuildDate>Sat, 12 Dec 2026 00:00:00 +0800</lastBuildDate>
+  <atom:link href="https://kissshot-2003.github.io/notes/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>关键线路法其实是 max-plus 矩阵乘法</title>
+    <link>https://kissshot-2003.github.io/notes/max-plus-cpm.html</link>
+    <guid isPermaLink="true">https://kissshot-2003.github.io/notes/max-plus-cpm.html</guid>
+    <pubDate>Sat, 12 Dec 2026 00:00:00 +0800</pubDate>
+    <description><![CDATA[把“最长路径”换成一套不同的加法和乘法，关键线路法（CPM）就变成了半环上的矩阵幂。]]></description>
+  </item>
+  <item>
+    <title>为什么 GNN 层数不够，就算不准工期？</title>
+    <link>https://kissshot-2003.github.io/notes/gnn-depth.html</link>
+    <guid isPermaLink="true">https://kissshot-2003.github.io/notes/gnn-depth.html</guid>
+    <pubDate>Sat, 12 Dec 2026 00:00:00 +0800</pubDate>
+    <description><![CDATA[消息传递每多一层只多走一条边，而关键线路可能横跨整个网络；固定层数 GNN 的误差没有上界。]]></description>
+  </item>
+  <item>
+    <title>情景记忆不是越多越好：一个负结果如何变成定理</title>
+    <link>https://kissshot-2003.github.io/notes/memory-boundary.html</link>
+    <guid isPermaLink="true">https://kissshot-2003.github.io/notes/memory-boundary.html</guid>
+    <pubDate>Sat, 12 Dec 2026 00:00:00 +0800</pubDate>
+    <description><![CDATA[两次消融都显示“加记忆更差”。在 i.i.d. 下这可能是定理，而不是 bug；真正的收益条件是一个可计算的边界不等式。]]></description>
+  </item>
+  <item>
+    <title>HLC：当物理时钟不可信，分布式系统怎么排队？</title>
+    <link>https://kissshot-2003.github.io/notes/hlc.html</link>
+    <guid isPermaLink="true">https://kissshot-2003.github.io/notes/hlc.html</guid>
+    <pubDate>Sat, 12 Dec 2026 00:00:00 +0800</pubDate>
+    <description><![CDATA[5 毫秒的时钟偏斜，就足以让“后发生的事”拿到更早的时间戳；HLC 用单个时间戳同时保住因果与物理刻度。]]></description>
+  </item>
+  <item>
+    <title>把时间桶当成一致性边界：一次时间分片实验</title>
+    <link>https://kissshot-2003.github.io/notes/time-bucket.html</link>
+    <guid isPermaLink="true">https://kissshot-2003.github.io/notes/time-bucket.html</guid>
+    <pubDate>Sat, 12 Dec 2026 00:00:00 +0800</pubDate>
+    <description><![CDATA[水位、撤回、快照与重放：为什么“时间桶”可以同时是恢复单元和重放单元，以及它不能宣称什么。]]></description>
+  </item>
+  <item>
+    <title>热点 key：为什么 8 个 key 的基准会骗人</title>
+    <link>https://kissshot-2003.github.io/notes/skew.html</link>
+    <guid isPermaLink="true">https://kissshot-2003.github.io/notes/skew.html</guid>
+    <pubDate>Sat, 12 Dec 2026 00:00:00 +0800</pubDate>
+    <description><![CDATA[均匀基准倾斜比 1.06，80% 热点变成 3.37；时间倾斜即使零迟到注入也会引发撤回风暴。]]></description>
+  </item>
+</channel>
+</rss>

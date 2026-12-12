@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关键线路法其实是 max-plus 矩阵乘法 · 洛橙</title>
+<meta name="description" content="把“最长路径”换成一套不同的加法和乘法，关键线路法（CPM）就变成了半环上的矩阵幂。">
+<meta name="author" content="洛橙">
+<meta name="theme-color" content="#fbfbfb">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://kissshot-2003.github.io/notes/max-plus-cpm.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="洛橙 · 笔记" href="feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/notes.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="洛橙 · Portfolio">
+<meta property="og:title" content="关键线路法其实是 max-plus 矩阵乘法">
+<meta property="og:description" content="把“最长路径”换成一套不同的加法和乘法，关键线路法（CPM）就变成了半环上的矩阵幂。">
+<meta property="og:url" content="https://kissshot-2003.github.io/notes/max-plus-cpm.html">
+<meta property="og:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="关键线路法其实是 max-plus 矩阵乘法">
+<meta name="twitter:description" content="把“最长路径”换成一套不同的加法和乘法，关键线路法（CPM）就变成了半环上的矩阵幂。">
+<meta name="twitter:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var stored = localStorage.getItem('lc-theme');
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) root.setAttribute('data-theme', 'dark');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#111113' : '#fbfbfb');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="logo" href="../index.html" aria-label="洛橙. AI 应用工程师 — 返回主页">
+      <span class="logo-mark">洛橙<span class="logo-dot">.</span></span>
+      <span class="logo-role">AI 应用工程师</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="./">笔记</a>
+      <a href="../index.html">主页</a>
+      <a href="../index.html#projects">精选实践</a>
+      <a href="../index.html#about">关于</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.6 6.6 0 0 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn-sm" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+</header>
+
+<main class="notes-main">
+<article class="note">
+  <div class="note-kicker mono">NOTES / 01</div>
+  <h1 class="note-title">关键线路法其实是 max-plus 矩阵乘法</h1>
+  <p class="note-lede">项目管理里的“最长路径”，换一套加法定义，就变成了线性代数。</p>
+  <div class="note-meta mono">
+    <time datetime="2026-12-12">2026-12-12</time>
+    <span>约 6 分钟</span>
+    <span>算法 / 项目管理 / max-plus</span>
+  </div>
+
+  <div class="note-body">
+    <p>先从一个最简单的工序链说起：A 3 天，B 5 天，C 2 天，A → B → C。前推计算是这样的：</p>
+    <pre>ES_A = 0        EF_A = 3
+ES_B = EF_A = 3  EF_B = 8
+ES_C = EF_B = 8  EF_C = 10</pre>
+    <p>每一步都在做同一件事：<strong>先取所有前驱的最晚结束时间，再加上自己的工期</strong>。把这个动作拆开，其实是两个运算。</p>
+
+    <h2>两种运算，一套代数</h2>
+    <p>把“取最大”记作 <code>⊕</code>，把“加法”记作 <code>⊗</code>：</p>
+    <pre>x ⊕ y = max(x, y)
+x ⊗ y = x + y</pre>
+    <p>在这套运算里，<code>⊕</code> 扮演加法的角色，<code>⊗</code> 扮演乘法的角色。它满足结合律、交换律，也有单位元（<code>⊕</code> 的单位元是 <code>-∞</code>，<code>⊗</code> 的单位元是 <code>0</code>）。这个代数叫 <strong>max-plus 半环</strong>，也写作 <code>(max, +)</code>。</p>
+
+    <h2>从矩阵到最长路径</h2>
+    <p>把工序图写成邻接矩阵 <code>A</code>：<code>A_ij</code> 是“工序 i 的工期 + i→j 的搭接时距”，没有边就是 <code>-∞</code>。那么一次 <code>A ⊗ A</code>，得到的是“走两条边的最长路径”；<code>A^k</code> 就是“走 k 条边的最长路径”。把所有长度加起来：</p>
+    <pre>A* = I ⊕ A ⊕ A² ⊕ … ⊕ A^(N-1)
+ESᵀ = bᵀ ⊗ A*</pre>
+    <p>这就是 <strong>Kleene 星</strong>。工序图是 DAG，任何路径最多 <code>N-1</code> 条边，所以星号在 <code>N</code> 项之后自然截断，不需要真的算到无穷。</p>
+    <p>后推是同一件事在反向图上再做一遍：得到 <code>LS</code> / <code>LF</code>，再算总时差 <code>TF = LS - ES</code>、自由时差 <code>FF</code>。所谓“六个时间参数”，不是六套算法，而是同一族算子的不同投影。</p>
+
+    <h2>为什么这比“记口诀”有用</h2>
+    <p>如果你只把 CPM 当画横道图的口诀，这些确实没什么用。但把它当算子，有三件事会变得自然：</p>
+    <ul>
+      <li><strong>可组合：</strong>前推、后推、时差都是同一套半环运算，换图、加搭接时距只是换矩阵。</li>
+      <li><strong>可微：</strong>把 <code>max</code> 换成带温度的 <code>smax_τ(x) = τ log Σ e^(x/τ)</code>，最长路径就变成一个可微层，可以接进神经网络。温度趋近 0 时它退回精确 CPM。</li>
+      <li><strong>可判定：</strong>如果存在最大搭接时距，问题不再只是 DAG 最长路径，而是差分约束系统。可行当且仅当没有正环，等价于 max-plus 谱半径 <code>ρ(M) ≤ 0</code>；不可行时还有认证下界 <code>V(s) ≥ ρ(M)+</code>。</li>
+    </ul>
+
+    <div class="note-callout">
+      <span class="label">一个界</span>
+      <p>软最大值不是免费的：<code>0 ≤ T_τ - T ≤ τ log P</code>，其中 <code>P</code> 是路径数。这个界让你可以按图结构预先选温度，而不是拍脑袋。</p>
+    </div>
+
+    <h2>容易忽略的边界</h2>
+    <p>软模式不是精确 CPM：温度大于 0 时，总工期会偏乐观，上界是 <code>τ log P</code>。逐边约束倒是另说——在任意 <code>τ ≥ 0</code> 下，<code>smax_τ ≥ max</code> 保证了逐边违反量恒为 0；早期“训练有违反、部署再收紧”的两段式说法后来被撤回了。</p>
+    <p>还有一层：有最大搭接时距时，软迭代只能做<strong>单侧预警</strong>，不能严格判定可行性；严格判定要用硬 Bellman-Ford。这两件事经常被混在一起。</p>
+
+    <h2>小结</h2>
+    <p>四句话：CPM 是 <code>(max,+)</code> 上的矩阵幂；后推是反向图上的同一个幂；可微化是把 <code>max</code> 换成带温度的 log-sum-exp；可行性是差分约束的谱条件。这比“最早开始、最迟开始”的口诀更接近它的本质。</p>
+
+    <p class="note-boundary">边界：这是对结构性质的说明，不是“发明了新 CPM 算法”的宣称。无正环判据本身是运筹学经典结论；这里新增的是谱半径形式、认证下界与可微软化这一套表述。数值验证在 <code>experiment_tropical_cpm.py</code>、<code>experiment_tropical_backward.py</code> 等脚本中。</p>
+  </div>
+
+  <footer class="note-footer">
+    <a href="./">← 全部笔记</a>
+    <div class="note-nav"><a href="gnn-depth.html">下一篇：GNN 层数与工期 →</a></div>
+  </footer>
+</article>
+</main>
+
+<footer class="footer">
+  <span class="mono">© <span id="year">2026</span> 洛橙 · HAND-BUILT</span>
+  <span class="mono"><a href="feed.xml">RSS</a> · DEPLOYED ON GITHUB PAGES</span>
+</footer>
+
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

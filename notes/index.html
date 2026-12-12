@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>笔记 · 洛橙</title>
+<meta name="description" content="洛橙的笔记：把 AI 工程、分布式时间与工程管理的研究手稿，改写成能读懂的文章。">
+<meta name="author" content="洛橙">
+<meta name="theme-color" content="#fbfbfb">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://kissshot-2003.github.io/notes/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="洛橙 · 笔记" href="feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/notes.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="洛橙 · Portfolio">
+<meta property="og:title" content="笔记 · 洛橙">
+<meta property="og:description" content="把 AI 工程、分布式时间与工程管理的研究手稿，改写成能读懂的文章。">
+<meta property="og:url" content="https://kissshot-2003.github.io/notes/">
+<meta property="og:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="笔记 · 洛橙">
+<meta name="twitter:description" content="把 AI 工程、分布式时间与工程管理的研究手稿，改写成能读懂的文章。">
+<meta name="twitter:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var stored = localStorage.getItem('lc-theme');
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) root.setAttribute('data-theme', 'dark');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#111113' : '#fbfbfb');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="logo" href="../index.html" aria-label="洛橙. AI 应用工程师 — 返回主页">
+      <span class="logo-mark">洛橙<span class="logo-dot">.</span></span>
+      <span class="logo-role">AI 应用工程师</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="./">笔记</a>
+      <a href="../index.html">主页</a>
+      <a href="../index.html#projects">精选实践</a>
+      <a href="../index.html#about">关于</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.6 6.6 0 0 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn-sm" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+</header>
+
+<main class="notes-main">
+  <section class="notes-hero">
+    <div class="notes-kicker mono">NOTES / 写作</div>
+    <h1 class="notes-title">把研究写成<br>能读懂的东西</h1>
+    <p class="notes-lede">这里放的是从本地学术手稿改写出来的笔记：AI 工程、分布式时间、流计算与工程管理。尽量保留原始结论和边界，去掉只有同行才需要的符号。</p>
+    <div class="notes-meta mono">
+      <span>6 篇</span>
+      <a href="feed.xml">RSS ↗</a>
+      <span>持续更新</span>
+    </div>
+  </section>
+
+  <ul class="notes-list">
+    <li class="note-card">
+      <a href="max-plus-cpm.html">
+        <time datetime="2026-12-12">2026-12-12</time>
+        <div>
+          <h2>关键线路法其实是 max-plus 矩阵乘法</h2>
+          <p>把“最长路径”换成一套不同的加法和乘法，CPM 就变成了半环上的矩阵幂。</p>
+          <div class="note-tags"><span>算法</span><span>项目管理</span><span>max-plus</span></div>
+        </div>
+      </a>
+    </li>
+    <li class="note-card">
+      <a href="gnn-depth.html">
+        <time datetime="2026-12-12">2026-12-12</time>
+        <div>
+          <h2>为什么 GNN 层数不够，就算不准工期？</h2>
+          <p>消息传递每多一层只多走一条边，而关键线路可能横跨整个网络；误差没有上界。</p>
+          <div class="note-tags"><span>GNN</span><span>表达力</span><span>工期</span></div>
+        </div>
+      </a>
+    </li>
+    <li class="note-card">
+      <a href="memory-boundary.html">
+        <time datetime="2026-12-12">2026-12-12</time>
+        <div>
+          <h2>情景记忆不是越多越好：一个负结果如何变成定理</h2>
+          <p>两次消融都显示“加记忆更差”。在 i.i.d. 下这可能是定理，而不是 bug。</p>
+          <div class="note-tags"><span>机器学习</span><span>记忆</span><span>负结果</span></div>
+        </div>
+      </a>
+    </li>
+    <li class="note-card">
+      <a href="hlc.html">
+        <time datetime="2026-12-12">2026-12-12</time>
+        <div>
+          <h2>HLC：当物理时钟不可信，分布式系统怎么排队？</h2>
+          <p>5ms 的时钟偏斜就能让因果序和物理序打架；HLC 用单戳同时保住两者。</p>
+          <div class="note-tags"><span>分布式</span><span>时钟</span><span>HLC</span></div>
+        </div>
+      </a>
+    </li>
+    <li class="note-card">
+      <a href="time-bucket.html">
+        <time datetime="2026-12-12">2026-12-12</time>
+        <div>
+          <h2>把时间桶当成一致性边界：一次时间分片实验</h2>
+          <p>水位、撤回、快照与重放：为什么“时间桶”可以同时是恢复单元和重放单元。</p>
+          <div class="note-tags"><span>流计算</span><span>时间分片</span><span>一致性</span></div>
+        </div>
+      </a>
+    </li>
+    <li class="note-card">
+      <a href="skew.html">
+        <time datetime="2026-12-12">2026-12-12</time>
+        <div>
+          <h2>热点 key：为什么 8 个 key 的基准会骗人</h2>
+          <p>均匀基准倾斜比 1.06，80% 热点变成 3.37；时间倾斜还会引发撤回风暴。</p>
+          <div class="note-tags"><span>基准测试</span><span>热点</span><span>流计算</span></div>
+        </div>
+      </a>
+    </li>
+  </ul>
+
+  <section class="notes-block">
+    <h2>还在选题库里</h2>
+    <ul class="notes-backlog">
+      <li>撤回与“可修正一致性”到底新不新：和 retract / allowed lateness / changelog 的关系</li>
+      <li>没有真实台账数据时，怎么做不夸大的研究</li>
+      <li>软谱夹逼：为什么“软迭代”只能做单侧预警</li>
+      <li>桶隔离的六条不变式：View = fold(S₀, Δ) 到底保证了什么</li>
+      <li>Flink 基线怎么比才不夸大：回溯快一个数量级 ≠ 整体优于 Flink</li>
+      <li>向量时钟、Lamport 与 HLC：三种“排队”方式的取舍</li>
+      <li>硬约束不是“惩罚延误”：一个容易被写错的损失函数</li>
+      <li>从 30 个 PR 到 19 个包：原型工程化的一些坑</li>
+    </ul>
+    <p class="notes-source">文章根据本地研究手稿改写；仿真结论只说明机制，不等同于真实工程实证。涉及具体项目的数据没有放进这里。</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <span class="mono">© <span id="year">2026</span> 洛橙 · HAND-BUILT</span>
+  <span class="mono"><a href="feed.xml">RSS</a> · DEPLOYED ON GITHUB PAGES</span>
+</footer>
+
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

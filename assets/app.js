@@ -77,7 +77,9 @@
   /* ── 顶栏状态 / 滚动进度 ──────────────────────────── */
   var header = document.getElementById('siteHeader');
   var progress = document.getElementById('scrollProgress');
-  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a, .mobile-nav a'));
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a, .mobile-nav a')).filter(function (a) {
+    return (a.getAttribute('href') || '').charAt(0) === '#';
+  });
   var tocSections = tocLinks.map(function (a) {
     return document.querySelector(a.getAttribute('href'));
   }).filter(Boolean);

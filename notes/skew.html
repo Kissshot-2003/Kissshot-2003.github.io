@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>热点 key：为什么 8 个 key 的基准会骗人 · 洛橙</title>
+<meta name="description" content="均匀基准倾斜比 1.06，80% 热点变成 3.37；时间倾斜即使零迟到注入也会引发撤回风暴。">
+<meta name="author" content="洛橙">
+<meta name="theme-color" content="#fbfbfb">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://kissshot-2003.github.io/notes/skew.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="洛橙 · 笔记" href="feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/notes.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="洛橙 · Portfolio">
+<meta property="og:title" content="热点 key：为什么 8 个 key 的基准会骗人">
+<meta property="og:description" content="均匀基准倾斜比 1.06，80% 热点变成 3.37；时间倾斜即使零迟到注入也会引发撤回风暴。">
+<meta property="og:url" content="https://kissshot-2003.github.io/notes/skew.html">
+<meta property="og:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="热点 key：为什么 8 个 key 的基准会骗人">
+<meta name="twitter:description" content="均匀基准倾斜比 1.06，80% 热点变成 3.37；时间倾斜即使零迟到注入也会引发撤回风暴。">
+<meta name="twitter:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var stored = localStorage.getItem('lc-theme');
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) root.setAttribute('data-theme', 'dark');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#111113' : '#fbfbfb');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="logo" href="../index.html" aria-label="洛橙. AI 应用工程师 — 返回主页">
+      <span class="logo-mark">洛橙<span class="logo-dot">.</span></span>
+      <span class="logo-role">AI 应用工程师</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="./">笔记</a>
+      <a href="../index.html">主页</a>
+      <a href="../index.html#projects">精选实践</a>
+      <a href="../index.html#about">关于</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.6 6.6 0 0 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn-sm" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+</header>
+
+<main class="notes-main">
+<article class="note">
+  <div class="note-kicker mono">NOTES / 06</div>
+  <h1 class="note-title">热点 key：为什么 8 个 key 的基准会骗人</h1>
+  <p class="note-lede">均匀分布下一切都很漂亮；把 80% 的流量压到一个 key，数字立刻变脸。</p>
+  <div class="note-meta mono">
+    <time datetime="2026-12-12">2026-12-12</time>
+    <span>约 5 分钟</span>
+    <span>基准测试 / 热点 / 流计算</span>
+  </div>
+
+  <div class="note-body">
+    <h2>一个看起来很健康的基准</h2>
+    <p>原型：4 个空间分片，FNV-1a 哈希，8 个 key，2000 个事件，单机内存存储。均匀分布下四个分片是 532 / 478 / 520 / 470，倾斜比（最大负载 ÷ 平均负载）<strong>1.06</strong>。很健康。</p>
+    <p>但真实数据很少这么均匀。</p>
+
+    <h2>热点 key：1.06 → 3.37</h2>
+    <p>让同一个 hot key 分别承担 20% / 50% / 80% 的事件，倾斜比变成 <strong>1.71 / 2.55 / 3.37</strong>。80% 时，hot key 所在的 shard0 承担了 <strong>1684 / 2000 = 84.2%</strong> 的事件，其余三个分片只剩 66–138 条。理论上限是 <code>0.8 + 0.2/4 = 85%</code>，几乎顶满。</p>
+    <p>这不是哈希函数坏了，而是“静态 4 分片 + 无动态拆分”的必然结果：热点 key 只能落在某一个分片上。Zipf 分布也一样：<code>s=0.8</code> / 8 key 时 1.66，<code>s=1.2</code> / 256 key 时 1.54。</p>
+
+    <h2>高基数不是倾斜，但也会变慢</h2>
+    <p>5000 个均匀 key 的倾斜比只有 <strong>1.02</strong>，哈希很均匀。但写入均值从 8 个 key 的 <strong>8.8μs/事件</strong> 涨到 <strong>25.8μs/事件</strong>（约 2.9 倍）。原因是原型每次 <code>Bucket.Save()</code> 会全量重写该桶所有 key 的聚合条目——这是实现代价，不是分布问题。</p>
+
+    <h2>时间倾斜：零迟到注入，也能撤回 697 次</h2>
+    <p>更隐蔽的是时间倾斜：60% 的事件集中到一个桶。桶倾斜比 <strong>5.10</strong>，那个热点桶有 1275 条事件，其余 7 个桶各 96–113 条。</p>
+    <p>重点是：这个场景的 <code>LateRate = 0</code>，却产生了 <strong>726 次迟到标记、697 次撤回、Δ 峰值 31、2 次压缩</strong>。为什么？热点桶把水位提前推高，早桶被提前闭合；随后按时间顺序落入早桶的事件，只能走撤回通道。</p>
+    <p>复合场景（热点 80% + 时间倾斜 60% + 迟到 30%）里，迟到数是 1090，而直接注入的期望只有 600——大约 <strong>490 次来自时间倾斜的水位耦合</strong>。</p>
+
+    <h2>复合场景：写入成本约 5 倍</h2>
+    <pre>均匀基线       8.8μs/事件
+复合强倾斜    44.4μs/事件   （约 5.0×）
+Δ 峰值        31（阈值 32）
+压缩          24 次 / 2000 事件
+收敛          11/11 场景</pre>
+    <p>“撤回日志有界受控”在倾斜下仍然成立，但<strong>有界 ≠ 无代价</strong>：压缩频率、Δ 回放和多重集复制一起把写入成本推高了。</p>
+
+    <div class="note-callout">
+      <span class="label">两个必须分开说的结论</span>
+      <p><strong>数据隔离成立：</strong>桶的视图互不污染，单桶重放在倾斜下也与全量一致。<br>
+      <strong>闭合时机不独立：</strong>热点桶会影响别的桶何时闭合，所以只能宣称“内容隔离”，不能宣称“闭合时刻隔离”。</p>
+    </div>
+
+    <h2>给做基准的人</h2>
+    <ul>
+      <li>报告分布：均匀、Zipf 参数、热点比例，不要只报均值。</li>
+      <li>报告尾部：p95 / p99，或者至少说明样本粒度限制。</li>
+      <li>把<strong>数据倾斜</strong>和<strong>时间倾斜</strong>分开测：它们影响的指标不同。</li>
+      <li>热点桶放在时间段最后，避免“热点桶闭合后又落回”的伪影。</li>
+      <li>不要把内存存储的延迟外推到持久化或分布式部署。</li>
+    </ul>
+
+    <h2>边界</h2>
+    <p>这是单机内存存储、2000 事件、合成负载的原型测量。3.37 不是普适常数：hot key 落在 shard0 是 <code>FNV-1a("hot") mod 4</code> 的具体结果，换 key 或换分片数就会变。延迟数字也有运行间波动。</p>
+
+    <p class="note-boundary">边界：完整数据见《热点与倾斜压测报告》，代码在 <code>m5/skewbench/</code>，4 个测试通过。结论只针对原型，不是生产级基准。</p>
+  </div>
+
+  <footer class="note-footer">
+    <a href="./">← 全部笔记</a>
+    <div class="note-nav">
+      <a href="time-bucket.html">← 上一篇</a>
+      <a href="max-plus-cpm.html">回到第一篇 ↺</a>
+    </div>
+  </footer>
+</article>
+</main>
+
+<footer class="footer">
+  <span class="mono">© <span id="year">2026</span> 洛橙 · HAND-BUILT</span>
+  <span class="mono"><a href="feed.xml">RSS</a> · DEPLOYED ON GITHUB PAGES</span>
+</footer>
+
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

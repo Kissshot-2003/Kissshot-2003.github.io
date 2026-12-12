@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>为什么 GNN 层数不够，就算不准工期？ · 洛橙</title>
+<meta name="description" content="消息传递每多一层只多走一条边，而关键线路可能横跨整个网络；固定层数 GNN 的误差没有上界。">
+<meta name="author" content="洛橙">
+<meta name="theme-color" content="#fbfbfb">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://kissshot-2003.github.io/notes/gnn-depth.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="洛橙 · 笔记" href="feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/notes.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="洛橙 · Portfolio">
+<meta property="og:title" content="为什么 GNN 层数不够，就算不准工期？">
+<meta property="og:description" content="消息传递每多一层只多走一条边，而关键线路可能横跨整个网络；固定层数 GNN 的误差没有上界。">
+<meta property="og:url" content="https://kissshot-2003.github.io/notes/gnn-depth.html">
+<meta property="og:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="为什么 GNN 层数不够，就算不准工期？">
+<meta name="twitter:description" content="消息传递每多一层只多走一条边，而关键线路可能横跨整个网络；固定层数 GNN 的误差没有上界。">
+<meta name="twitter:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var stored = localStorage.getItem('lc-theme');
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) root.setAttribute('data-theme', 'dark');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#111113' : '#fbfbfb');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="logo" href="../index.html" aria-label="洛橙. AI 应用工程师 — 返回主页">
+      <span class="logo-mark">洛橙<span class="logo-dot">.</span></span>
+      <span class="logo-role">AI 应用工程师</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="./">笔记</a>
+      <a href="../index.html">主页</a>
+      <a href="../index.html#projects">精选实践</a>
+      <a href="../index.html#about">关于</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.6 6.6 0 0 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn-sm" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+</header>
+
+<main class="notes-main">
+<article class="note">
+  <div class="note-kicker mono">NOTES / 02</div>
+  <h1 class="note-title">为什么 GNN 层数不够，就算不准工期？</h1>
+  <p class="note-lede">消息传递每多一层，信息只多走一条边；关键线路却可能横跨整个网络。</p>
+  <div class="note-meta mono">
+    <time datetime="2026-12-12">2026-12-12</time>
+    <span>约 5 分钟</span>
+    <span>GNN / 表达力 / 工期</span>
+  </div>
+
+  <div class="note-body">
+    <p>图神经网络（GNN）的基本动作是<strong>消息传递</strong>：每个节点收邻居的消息，更新自己。堆一层，节点的信息就往前多传一条边。</p>
+    <pre>第 1 层：节点 i 看到 1 跳邻居
+第 2 层：看到 2 跳邻居
+第 L 层：最远看到 L 条边之外</pre>
+    <p>这件事本身没问题，直到你让它算的东西是<strong>全图最长路径</strong>。</p>
+
+    <h2>关键线路是一个“全局”量</h2>
+    <p>关键线路法要算的是从源点到汇点的最长路径。如果工序图的最长路径有 9 条边（图直径 <code>diam = 9</code>），一个 4 层 GNN 只能看到 4 条边。剩下 5 条边上的工期，它<strong>根本不知道</strong>。</p>
+    <p>这不是“再训练久一点”能补的。可以构造性地给出误差下界：</p>
+    <pre>误差 ≥ (diam − L) · M</pre>
+    <p>其中 <code>L</code> 是层数，<code>M</code> 是最大边权。只要边权可以变大，误差就没有上界。调参、加数据、换注意力，都消不掉这个结构缺口。</p>
+
+    <h2>实验里看到的样子</h2>
+    <p>在 <code>experiment_tropical_depth.py</code> 里，D1 用三张图验证：当 <code>L = diam</code> 时误差归零；D2 则验证 <code>(9 − 4)M</code> 这个下界在六档参数下精确吻合。数字不神秘，就是“少看几条边，就少算几段路”。</p>
+
+    <div class="note-callout">
+      <span class="label">一句话</span>
+      <p>层数买不到“看得更远”，只能买到“多看一条边”。关键线路的长度由图的直径决定，不由你的耐心决定。</p>
+    </div>
+
+    <h2>那该怎么办？</h2>
+    <p>不要把“最长路径”交给通用 GNN 去学，而是把领域算子直接嵌进去：一个 max-plus CPM 层，单次前向 <code>O(|E|)</code>，不管图多深都精确。GNN 负责学“工期 / 风险”的局部表示，算子层负责“路径”的全局结构。这也是“为什么需要显式算子层”的定理版本，而不是直觉版本。</p>
+
+    <h2>边界</h2>
+    <p>这说的是<strong>精确最长路径</strong>的表达力，不是“GNN 一无是处”。GNN 仍然擅长学局部模式、传递风险信号；只是不要把结构计算外包给层数。注意力也一样：它改变的是每层怎么聚合，不改变“一层一条边”的可见范围。</p>
+
+    <p class="note-boundary">边界：以上对应命题 4.1 / 4.2 / 4.3，验证脚本为 <code>experiment_tropical_depth.py</code>。结论是“固定层数存在构造性无界误差”，不是“任何 GNN 都学不会工期”。</p>
+  </div>
+
+  <footer class="note-footer">
+    <a href="./">← 全部笔记</a>
+    <div class="note-nav">
+      <a href="max-plus-cpm.html">← 上一篇</a>
+      <a href="memory-boundary.html">下一篇：记忆边界 →</a>
+    </div>
+  </footer>
+</article>
+</main>
+
+<footer class="footer">
+  <span class="mono">© <span id="year">2026</span> 洛橙 · HAND-BUILT</span>
+  <span class="mono"><a href="feed.xml">RSS</a> · DEPLOYED ON GITHUB PAGES</span>
+</footer>
+
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

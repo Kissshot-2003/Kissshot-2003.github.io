@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>情景记忆不是越多越好：一个负结果如何变成定理 · 洛橙</title>
+<meta name="description" content="两次消融都显示“加记忆更差”。在 i.i.d. 下这可能是定理，而不是 bug；真正的收益条件是一个可计算的边界不等式。">
+<meta name="author" content="洛橙">
+<meta name="theme-color" content="#fbfbfb">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://kissshot-2003.github.io/notes/memory-boundary.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="洛橙 · 笔记" href="feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/notes.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="洛橙 · Portfolio">
+<meta property="og:title" content="情景记忆不是越多越好：一个负结果如何变成定理">
+<meta property="og:description" content="两次消融都显示“加记忆更差”。在 i.i.d. 下这可能是定理，而不是 bug；真正的收益条件是一个可计算的边界不等式。">
+<meta property="og:url" content="https://kissshot-2003.github.io/notes/memory-boundary.html">
+<meta property="og:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="情景记忆不是越多越好：一个负结果如何变成定理">
+<meta name="twitter:description" content="两次消融都显示“加记忆更差”。在 i.i.d. 下这可能是定理，而不是 bug；真正的收益条件是一个可计算的边界不等式。">
+<meta name="twitter:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var stored = localStorage.getItem('lc-theme');
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) root.setAttribute('data-theme', 'dark');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#111113' : '#fbfbfb');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="logo" href="../index.html" aria-label="洛橙. AI 应用工程师 — 返回主页">
+      <span class="logo-mark">洛橙<span class="logo-dot">.</span></span>
+      <span class="logo-role">AI 应用工程师</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="./">笔记</a>
+      <a href="../index.html">主页</a>
+      <a href="../index.html#projects">精选实践</a>
+      <a href="../index.html#about">关于</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.6 6.6 0 0 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn-sm" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+</header>
+
+<main class="notes-main">
+<article class="note">
+  <div class="note-kicker mono">NOTES / 03</div>
+  <h1 class="note-title">情景记忆不是越多越好：一个负结果如何变成定理</h1>
+  <p class="note-lede">两次消融都显示“加记忆反而更差”。这不一定 bug，可能是数学。</p>
+  <div class="note-meta mono">
+    <time datetime="2026-12-12">2026-12-12</time>
+    <span>约 6 分钟</span>
+    <span>机器学习 / 记忆 / 负结果</span>
+  </div>
+
+  <div class="note-body">
+    <p>“给模型加一个历史情景记忆”听起来像是稳赚不赔的改进：存得越多，检索越准，预测应该越好。但两次公平协议的消融都给出了相反的结果：带记忆的完整模型 MAE <code>0.0630 ± 0.0018</code>，去掉记忆反而是 <code>0.0604 ± 0.0020</code>（3 个种子）。更早一轮是 <code>0.1089</code> 对 <code>0.0922</code>。</p>
+    <p>第一反应是“实现有 bug”。检查之后，更有意思的解释是：在当时的设定下，这<strong>本来就该发生</strong>。</p>
+
+    <h2>M1：同分布下，记忆没有收益</h2>
+    <p>把设定写清楚：测试分布和训练分布相同；参数模型已经能表达贝叶斯最优预测 <code>E[y | u]</code>；记忆做的事情是对同一条件期望做一次核回归。那么参数模型的风险已经是条件方差 <code>σ²</code>，记忆只能在此基础上再加一份估计方差。于是期望收益 <code>Δ ≤ 0</code>，只有在记忆库无穷大时才取等号。</p>
+    <div class="note-callout">
+      <span class="label">M1</span>
+      <p>同分布 + 参数模型已最优时，情景记忆的期望收益非正。有限记忆库下，它还会因为估计方差而略差。</p>
+    </div>
+    <p>所以那两次“消融失败”，不是实现坏了，而是 M1 的一次实验确认。这个结论不好听，但它把“记忆模块为什么没效果”从玄学变成了定理。</p>
+
+    <h2>那什么时候会有用？</h2>
+    <p>换一个设定：数据来自多个“机制”（regime）的混合，某个机制在训练中很稀缺，但记忆库里恰好有它的历史样本。参数模型会被多数机制“拉偏”，而记忆可以做局部修正。收益条件大致是：</p>
+    <pre>B_r &gt; C_d · m_r^(−2/(d+4))</pre>
+    <p>左边 <code>B_r</code> 是机制间的差异（参数模型在稀有机制上的超额偏差），右边是记忆核回归的非参数余项，<code>m_r</code> 是该机制的槽位数。差异越大、机制越稀缺、覆盖越多，记忆越可能有用。</p>
+
+    <h2>实验：正分支没有穿过 0</h2>
+    <p>构造三种机制：A 占 60%，B 占 35%，C 只占 5%（高烈度）。增加 C 的记忆槽位 <code>m_C</code>，误差差值的 <code>Δ</code> 从 <code>+0.0788</code>（m=2）单调改善到 <code>+0.0333</code>（m=12）——方向对，但始终是正的：记忆仍然比不用更差。</p>
+    <p>诊断给出了两个原因：</p>
+    <ul>
+      <li><strong>机制几乎不可分：</strong>嵌入空间里 C 与其余机制的类中心余弦相似度是 <code>0.984</code>，几乎重合。</li>
+      <li><strong>共享检索会互相干扰：</strong>C 查询只有 <code>45.8%</code> 的权重落在 C 槽位上（<code>η_r ≤ 0.458</code>），其余被 A/B 样本稀释；实测干扰系数 <code>Γ ≈ 0.85–1.04</code>。</li>
+    </ul>
+
+    <h2>修正后的边界</h2>
+    <pre>η_r · B_r &gt; C_d · m_r^(−2/(d+4)) + Γ · m_r / M</pre>
+    <p>这就是 M2′：不是“记忆有没有用”的口号，而是一个可计算的条件。实用上，可以先用一次前向检索免费测出 <code>η_r</code> 和 <code>Γ</code>，再代入判据：<code>η_r</code> 低时优先改<strong>门控 / 分库检索</strong>；<code>B_r</code> 小时优先补<strong>真实历史项目库</strong>。</p>
+
+    <h2>边界</h2>
+    <p>这些机制都来自同一个仿真生成族，真实项目库的 <code>B_r</code> 可能大得多；定理给的是条件，不是“记忆永远没用”。它真正有用的地方，是让“要不要留这个模块”从消融试错变成一次可复现的测量。</p>
+
+    <p class="note-boundary">边界：M1 已在实验中确认；M2 的正分支未被确认，因此修正为 M2′。实验脚本为 <code>experiment_memory_regime.py</code>、<code>experiment_memory_boundary.py</code>、<code>experiment_memory_interference.py</code>。</p>
+  </div>
+
+  <footer class="note-footer">
+    <a href="./">← 全部笔记</a>
+    <div class="note-nav">
+      <a href="gnn-depth.html">← 上一篇</a>
+      <a href="hlc.html">下一篇：HLC →</a>
+    </div>
+  </footer>
+</article>
+</main>
+
+<footer class="footer">
+  <span class="mono">© <span id="year">2026</span> 洛橙 · HAND-BUILT</span>
+  <span class="mono"><a href="feed.xml">RSS</a> · DEPLOYED ON GITHUB PAGES</span>
+</footer>
+
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

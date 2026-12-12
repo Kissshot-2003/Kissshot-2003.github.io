@@ -1,0 +1,106 @@
+/* ============================================================
+   笔记列表与文章页
+   复用 style.css 的变量、顶栏与页脚
+   ============================================================ */
+
+.notes-main { max-width: 880px; margin: 0 auto; padding: 64px 24px 96px; }
+
+/* ── 列表页 ─────────────────────────────────────── */
+.notes-hero { padding: 16px 0 40px; border-bottom: 1px solid var(--line); }
+.notes-kicker { font-family: var(--mono); font-size: 11px; color: var(--accent-text); letter-spacing: .08em; }
+.notes-title {
+  font-family: var(--mono); font-size: clamp(2rem, 5vw, 3rem); font-weight: 400;
+  letter-spacing: -.05em; line-height: 1.15; margin: 14px 0 12px;
+}
+.notes-lede { color: var(--text-2); font-size: 15px; line-height: 1.8; max-width: 46em; margin: 0; }
+.notes-meta { font-family: var(--mono); font-size: 11px; color: var(--text-3); margin-top: 16px; display: flex; gap: 14px; flex-wrap: wrap; }
+.notes-meta a { color: var(--accent-text); }
+.notes-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.note-card { border-bottom: 1px solid var(--line); }
+.note-card > a {
+  display: grid; grid-template-columns: 96px 1fr; gap: 24px;
+  padding: 24px 12px; margin: 0 -12px; transition: background .2s;
+}
+.note-card > a:hover { background: var(--bg-elev); }
+.note-card time { font-family: var(--mono); font-size: 11px; color: var(--accent-text); padding-top: 4px; }
+.note-card h2 {
+  font-family: var(--mono); font-size: 17px; font-weight: 500;
+  letter-spacing: -.03em; margin: 0 0 6px; line-height: 1.4;
+}
+.note-card p { color: var(--text-2); font-size: 13px; line-height: 1.7; margin: 0; }
+.note-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.note-tags span {
+  font-family: var(--mono); font-size: 9.5px; color: var(--text-3);
+  border: 1px solid var(--line); padding: 2px 6px;
+}
+.notes-block { margin-top: 56px; }
+.notes-block h2 { font-family: var(--mono); font-size: 14px; font-weight: 500; letter-spacing: -.02em; margin: 0 0 14px; }
+.notes-backlog { margin: 0; padding-left: 1.2em; color: var(--text-2); font-size: 13px; line-height: 1.9; }
+.notes-source { color: var(--text-3); font-size: 12px; line-height: 1.8; margin-top: 24px; }
+
+/* ── 文章页 ─────────────────────────────────────── */
+.note { max-width: 760px; margin: 0 auto; }
+.note-kicker { font-family: var(--mono); font-size: 11px; color: var(--accent-text); letter-spacing: .08em; }
+.note-title {
+  font-family: var(--mono); font-size: clamp(1.8rem, 4.5vw, 2.6rem); font-weight: 400;
+  letter-spacing: -.05em; line-height: 1.2; margin: 14px 0;
+}
+.note-lede { color: var(--text-2); font-size: 16px; line-height: 1.8; margin: 0 0 18px; }
+.note-meta {
+  font-family: var(--mono); font-size: 11px; color: var(--text-3);
+  display: flex; gap: 14px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 36px;
+}
+.note-meta a { color: var(--accent-text); }
+.note-body { font-size: 15px; line-height: 1.9; }
+.note-body p { margin: 0 0 1.2em; }
+.note-body h2 {
+  font-family: var(--mono); font-size: 18px; font-weight: 500; letter-spacing: -.03em;
+  margin: 2.2em 0 .8em; padding-top: .2em;
+}
+.note-body h3 { font-family: var(--mono); font-size: 15px; font-weight: 500; margin: 1.8em 0 .6em; }
+.note-body ul, .note-body ol { padding-left: 1.3em; margin: 0 0 1.2em; }
+.note-body li { margin-bottom: .35em; }
+.note-body code {
+  font-family: var(--mono); font-size: .9em;
+  background: rgba(127, 127, 127, .14); padding: 1px 5px;
+}
+.note-body pre {
+  background: var(--bg-elev); border: 1px solid var(--line); padding: 16px;
+  overflow-x: auto; font-family: var(--mono); font-size: 12px; line-height: 1.7;
+  margin: 0 0 1.4em;
+}
+.note-body blockquote {
+  margin: 1.4em 0; padding: 2px 0 2px 16px;
+  border-left: 2px solid var(--accent); color: var(--text-2);
+}
+.note-body strong { color: var(--text); }
+.note-body a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.note-body table { width: 100%; border-collapse: collapse; margin: 0 0 1.4em; font-size: 13px; line-height: 1.6; }
+.note-body th, .note-body td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+.note-body th { font-family: var(--mono); font-weight: 500; color: var(--text-2); background: var(--bg-elev); }
+.note-callout { border: 1px solid var(--line-2); background: var(--bg-elev); padding: 16px 18px; margin: 1.6em 0; }
+.note-callout .label {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .08em;
+  color: var(--accent-text); display: block; margin-bottom: 6px;
+}
+.note-callout p:last-child { margin-bottom: 0; }
+.note-boundary {
+  border-left: 2px solid var(--line-2); padding: 2px 0 2px 16px;
+  color: var(--text-3); font-size: 13px; line-height: 1.8; margin: 1.6em 0;
+}
+.note-footer {
+  margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  font-family: var(--mono); font-size: 11px; color: var(--text-2);
+}
+.note-footer a:hover { color: var(--accent-text); }
+.note-nav { display: flex; gap: 18px; flex-wrap: wrap; }
+
+@media (max-width: 680px) {
+  .notes-main { padding: 40px 16px 72px; }
+  .note-card > a { grid-template-columns: 1fr; gap: 8px; padding: 20px 8px; margin: 0 -8px; }
+  .note-card time { padding-top: 0; }
+  .note-title { font-size: clamp(1.6rem, 8vw, 2.1rem); }
+  .note-body { font-size: 14.5px; }
+}

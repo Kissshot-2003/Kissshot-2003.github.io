@@ -17,11 +17,11 @@ jobs:
         with:
           node-version: 22
       - name: HTML validate
-        run: npx --yes html-validate@latest index.html 404.html
+        run: npx --yes html-validate@latest index.html 404.html notes/*.html
       - name: Link check
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --max-retries 3 --accept 200,206,429 index.html
+          args: --no-progress --max-retries 3 --accept 200,206,429 index.html notes/*.html
           fail: true
 
   lighthouse:
