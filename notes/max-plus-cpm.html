@@ -74,9 +74,11 @@
   <h1 class="note-title">关键线路法其实是 max-plus 矩阵乘法</h1>
   <p class="note-lede">项目管理里的“最长路径”，换一套加法定义，就变成了线性代数。</p>
   <div class="note-meta mono">
-    <time datetime="2026-12-12">2026-12-12</time>
+    <span class="garden-status" data-status="evergreen">常青</span>
+    <time datetime="2026-12-12">种下 2026-12-12</time>
+    <span>最后整理 2026-12-12</span>
     <span>约 6 分钟</span>
-    <span>算法 / 项目管理 / max-plus</span>
+    <span class="note-tag-links"><a href="index.html#tag-工程管理">工程管理</a><a href="index.html#tag-数学">数学</a></span>
   </div>
 
   <div class="note-body">
@@ -109,9 +111,19 @@ ESᵀ = bᵀ ⊗ A*</pre>
     <p>另外，软迭代只能做单侧预警，不能严格判定可行性；严格判定还得用硬 Bellman-Ford。这两件事很容易混。</p>
 
     <p>最后一句：CPM = <code>(max,+)</code> 上的矩阵幂，后推 = 反向图的同一个幂，可微化 = <code>max</code> 换成 log-sum-exp，可行性 = 差分约束的谱条件。比起背“最早开始、最迟开始”，我更喜欢这四句。</p>
+    <p>顺便说一句，GNN 的层数问题和这里有直接关系：消息传递每多一层只多走一条边，而最长路径可能横跨整张图。那篇在 <a href="gnn-depth.html">为什么 GNN 层数不够，就算不准工期</a>。</p>
 
     <p class="note-boundary">当然，这不是说我发明了新 CPM。无正环判据是运筹学经典结论；这里能说的是谱半径形式、认证下界和这套可微软化表述。数值验证在 <code>experiment_tropical_cpm.py</code>、<code>experiment_tropical_backward.py</code> 等脚本里。</p>
   </div>
+
+  <!-- garden:backlinks:start -->
+  <section class="note-backlinks" aria-label="反向链接">
+    <h2>反向链接</h2>
+    <ul>
+      <li><a href="gnn-depth.html">为什么 GNN 层数不够，就算不准工期？</a></li>
+    </ul>
+  </section>
+  <!-- garden:backlinks:end -->
 
   <footer class="note-footer">
     <a href="./">← 全部笔记</a>

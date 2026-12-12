@@ -20,6 +20,8 @@ jobs:
         run: npx --yes html-validate@latest index.html 404.html notes/*.html
       - name: Internal link check
         run: node tools/check-links.mjs
+      - name: Garden backlinks check
+        run: node tools/build-garden.mjs --check
       - name: External link check
         uses: lycheeverse/lychee-action@v2
         with:

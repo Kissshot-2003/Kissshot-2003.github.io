@@ -74,9 +74,11 @@
   <h1 class="note-title">为什么 GNN 层数不够，就算不准工期？</h1>
   <p class="note-lede">消息传递每多一层，信息只多走一条边；关键线路却可能横跨整个网络。</p>
   <div class="note-meta mono">
-    <time datetime="2026-12-12">2026-12-12</time>
+    <span class="garden-status" data-status="evergreen">常青</span>
+    <time datetime="2026-12-12">种下 2026-12-12</time>
+    <span>最后整理 2026-12-12</span>
     <span>约 5 分钟</span>
-    <span>GNN / 表达力 / 工期</span>
+    <span class="note-tag-links"><a href="index.html#tag-工程管理">工程管理</a><a href="index.html#tag-GNN">GNN</a></span>
   </div>
 
   <div class="note-body">
@@ -89,7 +91,7 @@
     <p>实验里也是这么回事。<code>experiment_tropical_depth.py</code> 的 D1 在 <code>L = diam</code> 时误差归零；D2 验证 <code>(9 − 4)M</code> 这个下界在六档参数下对得上。数字没什么戏剧性，但很干净。</p>
 
     <h2>那该怎么办</h2>
-    <p>我的看法是：别让通用 GNN 去学“最长路径”这件事。把领域算子嵌进去：一个 max-plus CPM 层，<code>O(|E|)</code> 一次前向，图多深都精确。GNN 去学工期和风险的局部表示，算子层负责路径的全局结构。各干各的活。</p>
+    <p>我的看法是：别让通用 GNN 去学“最长路径”这件事。把领域算子嵌进去：一个 <a href="max-plus-cpm.html">max-plus CPM 层</a>，<code>O(|E|)</code> 一次前向，图多深都精确。GNN 去学工期和风险的局部表示，算子层负责路径的全局结构。各干各的活。</p>
 
     <div class="note-callout">
       <span class="label">说句实话</span>
@@ -98,6 +100,16 @@
 
     <p class="note-boundary">对应命题 4.1 / 4.2 / 4.3，验证脚本为 <code>experiment_tropical_depth.py</code>。结论是“固定层数存在构造性无界误差”，不是“任何 GNN 都学不会工期”。</p>
   </div>
+
+  <!-- garden:backlinks:start -->
+  <section class="note-backlinks" aria-label="反向链接">
+    <h2>反向链接</h2>
+    <ul>
+      <li><a href="max-plus-cpm.html">关键线路法其实是 max-plus 矩阵乘法</a></li>
+      <li><a href="memory-boundary.html">情景记忆不是越多越好：一个负结果如何变成定理</a></li>
+    </ul>
+  </section>
+  <!-- garden:backlinks:end -->
 
   <footer class="note-footer">
     <a href="./">← 全部笔记</a>

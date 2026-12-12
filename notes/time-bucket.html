@@ -74,14 +74,16 @@
   <h1 class="note-title">把时间桶当成一致性边界：一次时间分片实验</h1>
   <p class="note-lede">流计算最难的问题之一，不是“算得快”，而是“什么时候可以确定算完了”。</p>
   <div class="note-meta mono">
-    <time datetime="2026-12-12">2026-12-12</time>
+    <span class="garden-status" data-status="budding">生长中</span>
+    <time datetime="2026-12-12">种下 2026-12-12</time>
+    <span>最后整理 2026-12-12</span>
     <span>约 8 分钟</span>
-    <span>流计算 / 时间分片 / 一致性</span>
+    <span class="note-tag-links"><a href="index.html#tag-分布式">分布式</a><a href="index.html#tag-流计算">流计算</a></span>
   </div>
 
   <div class="note-body">
     <p>流计算里最难的问题之一，不是算得快，而是：你怎么知道算完了？</p>
-    <p>这背后有三个时间：<code>eventTime</code>（业务时间，会乱序）、<code>processingTime</code>（系统时间，单调），还有水位（对事件时间推进到哪儿的共识）。混在一起，很多现象就说不清了。这个原型把它们硬分开：桶寻址只看 <code>eventTime</code>，HLC 只管快照边界和去重版本，<code>processingTime</code> 只管空闲检测和超时。</p>
+    <p>这背后有三个时间：<code>eventTime</code>（业务时间，会乱序）、<code>processingTime</code>（系统时间，单调），还有水位（对事件时间推进到哪儿的共识）。混在一起，很多现象就说不清了。这个原型把它们硬分开：桶寻址只看 <code>eventTime</code>，HLC 只管快照边界和去重版本（<a href="hlc.html">为什么需要 HLC</a>），<code>processingTime</code> 只管空闲检测和超时。</p>
 
     <h2>一个全局水位不够用</h2>
     <p>最直观的做法是全局一个水位：最慢的分片说了算。问题是，一个跟当前窗口毫无关系的落后分片，会拖住所有桶；反过来，一个热点桶会把水位推高，让更早的桶提前闭合，迟到事件只能走撤回。</p>
@@ -110,7 +112,7 @@
       <li><strong>跨桶滑动窗口会破坏隔离。</strong>所以滑窗是独立可选模块，不进主链路。</li>
       <li><strong>“可修正一致性”不是新的一致性模型。</strong>它本质上是 retract + allowed lateness + changelog。</li>
       <li><strong>HLC 不参与桶寻址。</strong>桶由 <code>eventTime</code> 决定；HLC 只保证因果偏序。</li>
-      <li><strong>热点 key 仍然会打爆单分片。</strong>静态分片没有动态拆分，下一篇细说。</li>
+      <li><strong>热点 key 仍然会打爆单分片。</strong>静态分片没有动态拆分，下一篇 <a href="skew.html">热点 key</a> 细说。</li>
     </ul>
 
     <h2>恢复与隔离</h2>
@@ -121,6 +123,16 @@
 
     <p class="note-boundary">以上是单机原型和有限基线，不是生产级基准。Flink 的 TSDB sink、多机集群和 RisingWave 基线都还没做；早期 7.3× 存储放大是预期分析，不能当实验结果。</p>
   </div>
+
+  <!-- garden:backlinks:start -->
+  <section class="note-backlinks" aria-label="反向链接">
+    <h2>反向链接</h2>
+    <ul>
+      <li><a href="hlc.html">HLC：当物理时钟不可信，分布式系统怎么排队？</a></li>
+      <li><a href="skew.html">热点 key：为什么 8 个 key 的基准会骗人</a></li>
+    </ul>
+  </section>
+  <!-- garden:backlinks:end -->
 
   <footer class="note-footer">
     <a href="./">← 全部笔记</a>

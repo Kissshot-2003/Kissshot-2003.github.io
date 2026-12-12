@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>笔记 · 洛橙</title>
-<meta name="description" content="洛橙的笔记：把 AI 工程、分布式时间与工程管理的研究手稿，改写成能读懂的文章。">
+<title>笔记花园 · 洛橙</title>
+<meta name="description" content="洛橙的数字花园：AI 工程、分布式时间与工程管理的笔记，按成熟度标注，持续整理。">
 <meta name="author" content="洛橙">
 <meta name="theme-color" content="#fbfbfb">
 <meta name="color-scheme" content="light dark">
@@ -18,8 +18,8 @@
 <link rel="stylesheet" href="../assets/notes.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="洛橙 · Portfolio">
-<meta property="og:title" content="笔记 · 洛橙">
-<meta property="og:description" content="把 AI 工程、分布式时间与工程管理的研究手稿，改写成能读懂的文章。">
+<meta property="og:title" content="笔记花园 · 洛橙">
+<meta property="og:description" content="AI 工程、分布式时间与工程管理的笔记，按成熟度标注，持续整理。">
 <meta property="og:url" content="https://kissshot-2003.github.io/notes/">
 <meta property="og:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
 <meta property="og:image:type" content="image/png">
@@ -27,8 +27,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="笔记 · 洛橙">
-<meta name="twitter:description" content="把 AI 工程、分布式时间与工程管理的研究手稿，改写成能读懂的文章。">
+<meta name="twitter:title" content="笔记花园 · 洛橙">
+<meta name="twitter:description" content="AI 工程、分布式时间与工程管理的笔记，按成熟度标注，持续整理。">
 <meta name="twitter:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
 <script>
   (function () {
@@ -70,81 +70,128 @@
 
 <main class="notes-main">
   <section class="notes-hero">
-    <div class="notes-kicker mono">NOTES / 写作</div>
-    <h1 class="notes-title">把研究写成<br>能读懂的东西</h1>
-    <p class="notes-lede">这个栏目放的是我从本地研究手稿里挑出来改写的笔记。主题大概绕着 AI 工程、分布式时间、流计算和工程管理。写的时候会尽量保留原始结论和边界，但把只有同行才需要的符号拿掉。不是营销号式的科普，目标是能跟做系统和做 ML 的人正常聊天。</p>
+    <div class="notes-kicker mono">GARDEN / 数字花园</div>
+    <h1 class="notes-title">笔记是长出来的，<br>不是发出来的</h1>
+    <p class="notes-lede">这里不是按时间倒序的博客，而是一块地。有些是刚埋下的种子，有些已经长成常青笔记。状态标在每一条上，链接就是它们之间的根。你可以随便从一条开始，顺着链接逛。</p>
     <div class="notes-meta mono">
       <span>6 篇</span>
+      <span>最近整理 2026-12-12</span>
       <a href="feed.xml">RSS ↗</a>
-      <span>持续更新</span>
     </div>
   </section>
 
-  <ul class="notes-list">
-    <li class="note-card">
-      <a href="max-plus-cpm.html">
-        <time datetime="2026-12-12">2026-12-12</time>
-        <div>
-          <h2>关键线路法其实是 max-plus 矩阵乘法</h2>
-          <p>把“最长路径”换成一套不同的加法和乘法，CPM 就变成了半环上的矩阵幂。</p>
-          <div class="note-tags"><span>算法</span><span>项目管理</span><span>max-plus</span></div>
-        </div>
-      </a>
-    </li>
-    <li class="note-card">
-      <a href="gnn-depth.html">
-        <time datetime="2026-12-12">2026-12-12</time>
-        <div>
-          <h2>为什么 GNN 层数不够，就算不准工期？</h2>
-          <p>消息传递每多一层只多走一条边，而关键线路可能横跨整个网络；误差没有上界。</p>
-          <div class="note-tags"><span>GNN</span><span>表达力</span><span>工期</span></div>
-        </div>
-      </a>
-    </li>
-    <li class="note-card">
-      <a href="memory-boundary.html">
-        <time datetime="2026-12-12">2026-12-12</time>
-        <div>
-          <h2>情景记忆不是越多越好：一个负结果如何变成定理</h2>
-          <p>两次消融都显示“加记忆更差”。在 i.i.d. 下这可能是定理，而不是 bug。</p>
-          <div class="note-tags"><span>机器学习</span><span>记忆</span><span>负结果</span></div>
-        </div>
-      </a>
-    </li>
-    <li class="note-card">
-      <a href="hlc.html">
-        <time datetime="2026-12-12">2026-12-12</time>
-        <div>
-          <h2>HLC：当物理时钟不可信，分布式系统怎么排队？</h2>
-          <p>5ms 的时钟偏斜就能让因果序和物理序打架；HLC 用单戳同时保住两者。</p>
-          <div class="note-tags"><span>分布式</span><span>时钟</span><span>HLC</span></div>
-        </div>
-      </a>
-    </li>
-    <li class="note-card">
-      <a href="time-bucket.html">
-        <time datetime="2026-12-12">2026-12-12</time>
-        <div>
-          <h2>把时间桶当成一致性边界：一次时间分片实验</h2>
-          <p>水位、撤回、快照与重放：为什么“时间桶”可以同时是恢复单元和重放单元。</p>
-          <div class="note-tags"><span>流计算</span><span>时间分片</span><span>一致性</span></div>
-        </div>
-      </a>
-    </li>
-    <li class="note-card">
-      <a href="skew.html">
-        <time datetime="2026-12-12">2026-12-12</time>
-        <div>
-          <h2>热点 key：为什么 8 个 key 的基准会骗人</h2>
-          <p>均匀基准倾斜比 1.06，80% 热点变成 3.37；时间倾斜还会引发撤回风暴。</p>
-          <div class="note-tags"><span>基准测试</span><span>热点</span><span>流计算</span></div>
-        </div>
-      </a>
-    </li>
-  </ul>
+  <section class="garden-legend" aria-label="成熟度图例">
+    <div>
+      <span class="garden-status" data-status="seedling">种子</span>
+      <p>刚记下，可能只有几句话，随时会改。</p>
+    </div>
+    <div>
+      <span class="garden-status" data-status="budding">生长中</span>
+      <p>结构有了，结论还在长，欢迎拍砖。</p>
+    </div>
+    <div>
+      <span class="garden-status" data-status="evergreen">常青</span>
+      <p>相对稳定，短期内不会大改。</p>
+    </div>
+  </section>
+
+  <div class="garden-filter" id="gardenFilter" role="group" aria-label="按标签筛选" hidden>
+    <button type="button" id="tag-all" data-filter="all" aria-pressed="true">全部</button>
+    <button type="button" id="tag-工程管理" data-filter="工程管理" aria-pressed="false">工程管理</button>
+    <button type="button" id="tag-数学" data-filter="数学" aria-pressed="false">数学</button>
+    <button type="button" id="tag-GNN" data-filter="GNN" aria-pressed="false">GNN</button>
+    <button type="button" id="tag-机器学习" data-filter="机器学习" aria-pressed="false">机器学习</button>
+    <button type="button" id="tag-研究方法" data-filter="研究方法" aria-pressed="false">研究方法</button>
+    <button type="button" id="tag-分布式" data-filter="分布式" aria-pressed="false">分布式</button>
+    <button type="button" id="tag-时钟" data-filter="时钟" aria-pressed="false">时钟</button>
+    <button type="button" id="tag-流计算" data-filter="流计算" aria-pressed="false">流计算</button>
+    <button type="button" id="tag-基准测试" data-filter="基准测试" aria-pressed="false">基准测试</button>
+  </div>
+  <p class="garden-empty mono" id="gardenEmpty" hidden>这个标签下还没有笔记。</p>
+
+  <section class="garden-bed">
+    <div class="garden-bed-head">
+      <span class="mono">BED 01</span>
+      <h2>AI 与工程管理</h2>
+      <span class="mono count">3 篇</span>
+    </div>
+    <ul class="notes-list">
+      <li class="note-card" data-tags="工程管理 数学">
+        <a href="max-plus-cpm.html">
+          <time datetime="2026-12-12">2026-12-12</time>
+          <div>
+            <div class="note-card-top"><h2>关键线路法其实是 max-plus 矩阵乘法</h2><span class="garden-status" data-status="evergreen">常青</span></div>
+            <p>把“最长路径”换成一套不同的加法和乘法，CPM 就变成了半环上的矩阵幂。</p>
+            <div class="note-tags"><span>工程管理</span><span>数学</span></div>
+          </div>
+        </a>
+      </li>
+      <li class="note-card" data-tags="工程管理 GNN">
+        <a href="gnn-depth.html">
+          <time datetime="2026-12-12">2026-12-12</time>
+          <div>
+            <div class="note-card-top"><h2>为什么 GNN 层数不够，就算不准工期？</h2><span class="garden-status" data-status="evergreen">常青</span></div>
+            <p>消息传递每多一层只多走一条边，而关键线路可能横跨整个网络；误差没有上界。</p>
+            <div class="note-tags"><span>工程管理</span><span>GNN</span></div>
+          </div>
+        </a>
+      </li>
+      <li class="note-card" data-tags="机器学习 研究方法">
+        <a href="memory-boundary.html">
+          <time datetime="2026-12-12">2026-12-12</time>
+          <div>
+            <div class="note-card-top"><h2>情景记忆不是越多越好：一个负结果如何变成定理</h2><span class="garden-status" data-status="budding">生长中</span></div>
+            <p>两次消融都显示“加记忆更差”。在 i.i.d. 下这可能是定理，而不是 bug。</p>
+            <div class="note-tags"><span>机器学习</span><span>研究方法</span></div>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="garden-bed">
+    <div class="garden-bed-head">
+      <span class="mono">BED 02</span>
+      <h2>分布式时间与流计算</h2>
+      <span class="mono count">3 篇</span>
+    </div>
+    <ul class="notes-list">
+      <li class="note-card" data-tags="分布式 时钟">
+        <a href="hlc.html">
+          <time datetime="2026-12-12">2026-12-12</time>
+          <div>
+            <div class="note-card-top"><h2>HLC：当物理时钟不可信，分布式系统怎么排队？</h2><span class="garden-status" data-status="evergreen">常青</span></div>
+            <p>5ms 的时钟偏斜就能让因果序和物理序打架；HLC 用单戳同时保住两者。</p>
+            <div class="note-tags"><span>分布式</span><span>时钟</span></div>
+          </div>
+        </a>
+      </li>
+      <li class="note-card" data-tags="分布式 流计算">
+        <a href="time-bucket.html">
+          <time datetime="2026-12-12">2026-12-12</time>
+          <div>
+            <div class="note-card-top"><h2>把时间桶当成一致性边界：一次时间分片实验</h2><span class="garden-status" data-status="budding">生长中</span></div>
+            <p>水位、撤回、快照与重放：为什么“时间桶”可以同时是恢复单元和重放单元。</p>
+            <div class="note-tags"><span>分布式</span><span>流计算</span></div>
+          </div>
+        </a>
+      </li>
+      <li class="note-card" data-tags="流计算 基准测试">
+        <a href="skew.html">
+          <time datetime="2026-12-12">2026-12-12</time>
+          <div>
+            <div class="note-card-top"><h2>热点 key：为什么 8 个 key 的基准会骗人</h2><span class="garden-status" data-status="budding">生长中</span></div>
+            <p>均匀基准倾斜比 1.06，80% 热点变成 3.37；时间倾斜还会引发撤回风暴。</p>
+            <div class="note-tags"><span>流计算</span><span>基准测试</span></div>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </section>
 
   <section class="notes-block">
-    <h2>还在选题库里</h2>
+    <h2>种子库</h2>
+    <p class="notes-source notes-source-tight">这些还没长出来，先记着：</p>
     <ul class="notes-backlog">
       <li>撤回与“可修正一致性”到底新不新：和 retract / allowed lateness / changelog 的关系</li>
       <li>没有真实台账数据时，怎么做不夸大的研究</li>
@@ -165,5 +212,6 @@
 </footer>
 
 <script src="../assets/app.js" defer></script>
+<script src="../assets/garden.js" defer></script>
 </body>
 </html>

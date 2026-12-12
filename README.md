@@ -24,8 +24,9 @@ python -m http.server 8000
 - `assets/project-*.svg` — 项目配图
 - `assets/icon-192.png` / `assets/icon-512.png` — PWA 图标
 - `manifest.json` — PWA 清单
-- `notes/` — 笔记列表、6 篇文章与 `feed.xml`
-- `assets/notes.css` — 笔记页样式
+- `notes/` — 数字花园索引、6 篇文章与 `feed.xml`
+- `assets/notes.css` / `assets/garden.js` — 笔记页样式与花园筛选
+- `tools/build-garden.mjs` — 生成笔记间的反向链接（`--check` 供 CI 使用）
 - `sitemap.xml` / `robots.txt` — 抓取引导
 - `.nojekyll` — 告知 GitHub Pages 关闭 Jekyll 处理
 - `.github/workflows/ci.yml` — HTML 校验、链接检查与 Lighthouse CI
@@ -38,12 +39,13 @@ python -m http.server 8000
 
 推送到 `main` 分支后，GitHub Pages 会自动发布。
 
-## 笔记
+## 数字花园
 
-`notes/` 是从本地学术手稿改写出的通俗文章：
+`notes/` 是从本地研究手稿改写出的笔记，按数字花园的方式组织：每条标注成熟度（种子 / 生长中 / 常青），正文里的站内链接会生成反向链接。
 
 - 索引：<https://kissshot-2003.github.io/notes/>
 - RSS：<https://kissshot-2003.github.io/notes/feed.xml>
+- 更新反向链接：`node tools/build-garden.mjs`
 
 文章保留原始结论与边界；仿真结论只说明机制，不等同于真实工程实证，也不会包含具体项目数据。
 
@@ -54,6 +56,7 @@ CI 会运行 `html-validate`、链接检查和 Lighthouse CI。本地可先跑�
 ```bash
 npx --yes html-validate@latest index.html 404.html notes/*.html
 node tools/check-links.mjs
+node tools/build-garden.mjs --check
 ```
 
 ## 可选：访问统计

@@ -74,9 +74,11 @@
   <h1 class="note-title">情景记忆不是越多越好：一个负结果如何变成定理</h1>
   <p class="note-lede">两次消融都显示“加记忆反而更差”。这不一定 bug，可能是数学。</p>
   <div class="note-meta mono">
-    <time datetime="2026-12-12">2026-12-12</time>
+    <span class="garden-status" data-status="budding">生长中</span>
+    <time datetime="2026-12-12">种下 2026-12-12</time>
+    <span>最后整理 2026-12-12</span>
     <span>约 6 分钟</span>
-    <span>机器学习 / 记忆 / 负结果</span>
+    <span class="note-tag-links"><a href="index.html#tag-机器学习">机器学习</a><a href="index.html#tag-研究方法">研究方法</a></span>
   </div>
 
   <div class="note-body">
@@ -98,9 +100,13 @@
     <p>于是条件得修正成：</p>
     <pre>η_r · B_r &gt; C_d · m_r^(−2/(d+4)) + Γ · m_r / M</pre>
     <p>我挺喜欢这个修正，因为它把一个“记忆有没有用”的信仰问题，变成了一个可以量的判据：先用一次前向检索免费测出 <code>η_r</code> 和 <code>Γ</code>，再决定要不要留这个模块。<code>η_r</code> 低就去改门控 / 分库检索；<code>B_r</code> 小就去补真实历史项目库。</p>
+    <p>这和 GNN 的表达力问题是两类：<a href="gnn-depth.html">一个是模型看不看得见，一个是记忆值不值得留</a>。别把它们混成“模型不够大”。</p>
 
     <p class="note-boundary">当然，别过头。这些机制都来自同一个仿真生成族，真实项目库的 <code>B_r</code> 可能大得多。定理给的是条件，不是“记忆永远没用”。M1 已由实验确认；M2 的正分支没确认，所以修正为 M2′。脚本：<code>experiment_memory_regime.py</code>、<code>experiment_memory_boundary.py</code>、<code>experiment_memory_interference.py</code>。</p>
   </div>
+
+  <!-- garden:backlinks:start -->
+  <!-- garden:backlinks:end -->
 
   <footer class="note-footer">
     <a href="./">← 全部笔记</a>

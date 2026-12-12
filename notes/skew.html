@@ -74,9 +74,11 @@
   <h1 class="note-title">热点 key：为什么 8 个 key 的基准会骗人</h1>
   <p class="note-lede">均匀分布下一切都很漂亮；把 80% 的流量压到一个 key，数字立刻变脸。</p>
   <div class="note-meta mono">
-    <time datetime="2026-12-12">2026-12-12</time>
+    <span class="garden-status" data-status="budding">生长中</span>
+    <time datetime="2026-12-12">种下 2026-12-12</time>
+    <span>最后整理 2026-12-12</span>
     <span>约 5 分钟</span>
-    <span>基准测试 / 热点 / 流计算</span>
+    <span class="note-tag-links"><a href="index.html#tag-流计算">流计算</a><a href="index.html#tag-基准测试">基准测试</a></span>
   </div>
 
   <div class="note-body">
@@ -88,7 +90,7 @@
     <p>5000 个均匀 key，倾斜比只有 <strong>1.02</strong>，哈希很均匀。但写入均值从 8.8μs/事件 涨到 <strong>25.8μs/事件</strong>，约 2.9 倍。原因不是分布，是原型每次 <code>Bucket.Save()</code> 都全量重写桶内所有 key 的聚合条目。分布和实现代价，得分开看。</p>
 
     <h2>时间倾斜更阴</h2>
-    <p>60% 的事件集中到一个桶，桶倾斜比 <strong>5.10</strong>，那个桶有 1275 条事件。注意：这个场景 <code>LateRate = 0</code>，却产生了 <strong>726 次迟到标记、697 次撤回、2 次压缩</strong>。为什么？热点桶把水位提前推高，早桶被提前闭合；随后按时间顺序落进早桶的事件，只能走撤回通道。</p>
+    <p>60% 的事件集中到一个桶，桶倾斜比 <strong>5.10</strong>，那个桶有 1275 条事件。注意：这个场景 <code>LateRate = 0</code>，却产生了 <strong>726 次迟到标记、697 次撤回、2 次压缩</strong>。为什么？热点桶把水位提前推高，早桶被提前闭合；随后按时间顺序落进早桶的事件，只能走撤回通道。这就是 <a href="time-bucket.html">时间桶</a> 的闭合时机耦合：数据隔离成立，但闭合时刻并不独立。</p>
     <p>复合场景（热点 80% + 时间倾斜 60% + 迟到 30%）里，迟到数是 1090，而直接注入的期望只有 600。大约 <strong>490 次是时间倾斜的水位耦合</strong>带来的。写入均值 <strong>44.4μs/事件</strong>，约基线 5 倍；Δ 峰值 31（阈值 32），压缩 24 次，11/11 场景最终收敛。</p>
 
     <h2>两个结论，必须分开说</h2>
@@ -111,6 +113,15 @@
 
     <p class="note-boundary">完整数据见《热点与倾斜压测报告》，代码在 <code>m5/skewbench/</code>，4 个测试通过。单机内存、2000 事件、合成负载，不是生产级基准。</p>
   </div>
+
+  <!-- garden:backlinks:start -->
+  <section class="note-backlinks" aria-label="反向链接">
+    <h2>反向链接</h2>
+    <ul>
+      <li><a href="time-bucket.html">把时间桶当成一致性边界：一次时间分片实验</a></li>
+    </ul>
+  </section>
+  <!-- garden:backlinks:end -->
 
   <footer class="note-footer">
     <a href="./">← 全部笔记</a>
