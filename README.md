@@ -27,6 +27,7 @@ python -m http.server 8000
 - `sitemap.xml` / `robots.txt` — 抓取引导
 - `.nojekyll` — 告知 GitHub Pages 关闭 Jekyll 处理
 - `.github/workflows/ci.yml` — HTML 校验、链接检查与 Lighthouse CI
+- `lighthouserc.json` — Lighthouse CI 配置（静态目录与报告输出）
 
 > `_headers` 在 GitHub Pages 上不生效（仅 Netlify / Cloudflare Pages 支持）。
 > 文件内已注明；若迁移到支持该文件的平台，规则会自动启用，届时需重新核对 CSP。
