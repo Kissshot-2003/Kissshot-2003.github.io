@@ -10,7 +10,14 @@
 <link rel="stylesheet" href="assets/style.css">
 <script>
   (function () {
-    try { if (localStorage.getItem('lc-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+    var root = document.documentElement;
+    try {
+      var stored = localStorage.getItem('lc-theme');
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) root.setAttribute('data-theme', 'dark');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#111113' : '#fbfbfb');
+    } catch (e) {}
   })();
 </script>
 <style>

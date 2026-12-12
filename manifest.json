@@ -1,0 +1,15 @@
+{
+  "name": "洛橙 · AI 应用工程师",
+  "short_name": "洛橙",
+  "description": "洛橙的个人主页：AI 应用、Agent 工作流、RAG 知识库与工程工具。",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbfbfb",
+  "theme_color": "#fbfbfb",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

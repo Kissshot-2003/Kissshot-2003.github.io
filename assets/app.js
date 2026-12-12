@@ -30,6 +30,21 @@
   }
   syncTheme();
 
+  /* 用户没有手动选择时，跟随系统深浅色变化 */
+  var scheme = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function onSchemeChange(e) {
+    var stored = null;
+    try { stored = localStorage.getItem('lc-theme'); } catch (err) {}
+    if (stored) return;
+    if (e.matches) root.setAttribute('data-theme', 'dark');
+    else root.removeAttribute('data-theme');
+    syncTheme();
+  }
+  if (scheme) {
+    if (scheme.addEventListener) scheme.addEventListener('change', onSchemeChange);
+    else if (scheme.addListener) scheme.addListener(onSchemeChange);
+  }
+
   /* ── 移动端目录 ───────────────────────────────────── */
   var navToggle = document.getElementById('navToggle');
   var mobileNav = document.getElementById('mobileNav');
@@ -72,15 +87,18 @@
     ticking = false;
     var y = window.scrollY || document.documentElement.scrollTop || 0;
     var max = document.documentElement.scrollHeight - window.innerHeight;
-    if (progress) progress.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0).toFixed(2) + '%';
-    if (header) header.classList.toggle('is-scrolled', y > 20);
     // 目录高亮（右侧固定栏 / 移动端面板）：找到当前视口顶部所在的章节
+    var current = null;
     if (tocLinks.length) {
       var probe = y + window.innerHeight * 0.3;
-      var current = null;
       for (var i = 0; i < tocSections.length; i++) {
         if (tocSections[i].offsetTop <= probe) current = tocSections[i].id;
       }
+    }
+    // 先读后写，避免滚动时反复触发布局
+    if (progress) progress.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0).toFixed(2) + '%';
+    if (header) header.classList.toggle('is-scrolled', y > 20);
+    if (tocLinks.length) {
       tocLinks.forEach(function (a) {
         var on = current && a.getAttribute('href') === '#' + current;
         a.classList.toggle('active', !!on);
@@ -122,14 +140,20 @@
     reveals.forEach(function (el) { io.observe(el); });
   }
 
+  // app.js 已正常运行，取消内联脚本里的显现兜底
+  if (window.__revealFallback) {
+    window.clearTimeout(window.__revealFallback);
+    window.__revealFallback = 0;
+  }
+
   /* 兜底：快速滚动或跳转时，已进入/越过视口的内容强制显现 */
   function revealPassed() {
     var h = window.innerHeight;
+    var pending = [];
     reveals.forEach(function (el) {
-      if (!el.classList.contains('is-in') && el.getBoundingClientRect().top < h) {
-        el.classList.add('is-in');
-      }
+      if (!el.classList.contains('is-in') && el.getBoundingClientRect().top < h) pending.push(el);
     });
+    pending.forEach(function (el) { el.classList.add('is-in'); });
   }
   window.addEventListener('scroll', revealPassed, { passive: true });
   window.addEventListener('resize', revealPassed, { passive: true });
@@ -168,6 +192,8 @@
   /* ── P3 终端：开机自检 + Bad Apple!! 剪影舞蹈 ────── */
   var p3Text = document.getElementById('p3Text');
   if (p3Text) {
+    // 清掉 HTML 里的无 JS 静态兜底，交给下面的打字/静态渲染
+    if (!reduce) p3Text.innerHTML = '';
     var d = new Date();
     var stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 
@@ -222,15 +248,35 @@
         function step() {
           if (i >= PROJECTS.length) {
             var active = 0;
+            var cycleTimer = null;
+            var p3Visible = true;
             function show() {
               p3Text.innerHTML = base + listHtml(active) + '<span class="p3-caret"></span>';
             }
-            show();
-            (function cycle() {
+            function tick() {
               active = (active + 1) % PROJECTS.length;
               show();
-              window.setTimeout(cycle, 1600);
-            })();
+              cycleTimer = window.setTimeout(tick, 1600);
+            }
+            function startCycle() {
+              if (cycleTimer === null) cycleTimer = window.setTimeout(tick, 1600);
+            }
+            function stopCycle() {
+              if (cycleTimer !== null) { window.clearTimeout(cycleTimer); cycleTimer = null; }
+            }
+            function syncCycle() {
+              if (p3Visible && !document.hidden) startCycle();
+              else stopCycle();
+            }
+            show();
+            if ('IntersectionObserver' in window) {
+              new IntersectionObserver(function (entries) {
+                p3Visible = entries[0].isIntersecting;
+                syncCycle();
+              }, { threshold: 0.1 }).observe(p3Text);
+            }
+            document.addEventListener('visibilitychange', syncCycle);
+            syncCycle();
             return;
           }
           p3Text.innerHTML = base + listHtml(-1).split('\n').slice(0, i + 1).join('\n') + '<span class="p3-caret"></span>';
@@ -244,6 +290,16 @@
       window.setTimeout(typeLine, 1000);
     }
   }
+
+  /* ── 邮箱：运行时组装，避免明文被抓 ───────────────── */
+  Array.prototype.forEach.call(document.querySelectorAll('.js-mail'), function (a) {
+    var u = a.getAttribute('data-u');
+    var d = a.getAttribute('data-d');
+    if (!u || !d) return;
+    var addr = u + '@' + d;
+    a.href = 'mailto:' + addr;
+    a.textContent = addr;
+  });
 
   /* ── 外链安全 ─────────────────────────────────────── */
   Array.prototype.forEach.call(document.querySelectorAll('a[target="_blank"]'), function (a) {
