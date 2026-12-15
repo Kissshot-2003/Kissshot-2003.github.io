@@ -298,11 +298,11 @@
         <div class="project-media"><img src="assets/project-finetune.svg" alt="LFM3 LoRA 微调训练曲线示意" loading="lazy" decoding="async" width="800" height="800"></div>
         <div class="project-content">
           <div class="project-tags mono"><span>AI · FINE-TUNE</span><span>LoRA / QLoRA</span><span>AMD RDNA1</span></div>
-          <h3><a href="https://github.com/Liquid4All/cookbook" target="_blank" rel="noopener">LFM3-1.7B 微调实践 · Liquid4All/cookbook</a></h3>
-          <p>给官方 cookbook 补两篇实测：#153 定位 AMD RDNA1 上 fp16 LoRA 出 NaN 的根因，给出 QLoRA NF4 可用配置（峰值 1.42 GiB）；#154 把 LFM3-1.7B 微调成输出 tool_call 的 Agent 决策模块，4000 样本训练 loss 1.609→0.078、token accuracy 0.735→0.975（两篇审查中）。</p>
+          <h3><a href="https://github.com/Kissshot-2003/cookbook/tree/main/finetuning" target="_blank" rel="noopener">LFM3-1.7B 微调实践 · AMD RDNA1 与 tool-call SFT</a></h3>
+          <p>两篇实测整理进个人 cookbook 仓库：#153 定位 AMD RDNA1 上 fp16 LoRA 出 NaN 的根因，给出 QLoRA NF4 可用配置（峰值 1.42 GiB）；#154 把 LFM3-1.7B 微调成输出 tool_call 的 Agent 决策模块，4000 样本训练 loss 1.609→0.078、token accuracy 0.735→0.975。按维护者建议，示例已移到个人仓库，并以 #163 将项目加入官方社区项目列表。</p>
           <p class="project-note"><b>// 评价</b>主流教程都默认 NVIDIA，这里补的是同一张 RX 5700 XT 上量出来的空白——"老卡能不能训"和"Agent 该输出什么格式"，都不是照抄能得来的结论。</p>
         </div>
-        <div class="project-meta"><a class="project-link mono" href="https://github.com/Liquid4All/cookbook/pull/153" target="_blank" rel="noopener">PR #153 ↗</a><br><a class="project-link mono" href="https://github.com/Liquid4All/cookbook/pull/154" target="_blank" rel="noopener">PR #154 ↗</a></div>
+        <div class="project-meta"><a class="project-link mono" href="https://github.com/Liquid4All/cookbook/pull/163" target="_blank" rel="noopener">PR #163 ↗</a><br><a class="project-link mono" href="https://github.com/Kissshot-2003/cookbook/tree/main/finetuning/amd-rdna1" target="_blank" rel="noopener">RDNA1 指南 ↗</a><br><a class="project-link mono" href="https://github.com/Kissshot-2003/cookbook/tree/main/finetuning/toolcall-agent-sft" target="_blank" rel="noopener">Tool-call SFT ↗</a></div>
       </article>
       <article class="project-card reveal">
         <span class="project-index mono">04</span>
