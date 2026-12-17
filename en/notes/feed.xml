@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Luocheng · Notes</title>
+  <link>https://kissshot-2003.github.io/en/notes/</link>
+  <description>Research manuscripts on AI engineering, distributed time, and engineering management, rewritten as readable posts.</description>
+  <language>en</language>
+  <lastBuildDate>Sat, 12 Dec 2026 00:00:00 +0800</lastBuildDate>
+  <atom:link href="https://kissshot-2003.github.io/en/notes/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Critical Path Method is really max-plus matrix multiplication</title>
+    <link>https://kissshot-2003.github.io/en/notes/max-plus-cpm.html</link>
+    <guid isPermaLink="true">https://kissshot-2003.github.io/en/notes/max-plus-cpm.html</guid>
+    <pubDate>Sat, 12 Dec 2026 00:00:00 +0800</pubDate>
+    <description><![CDATA[Swap “longest path” for a different addition and multiplication, and the Critical Path Method (CPM) becomes matrix powers over a semiring.]]></description>
+  </item>
+  <item>
+    <title>Why too few GNN layers can't compute the schedule?</title>
+    <link>https://kissshot-2003.github.io/en/notes/gnn-depth.html</link>
+    <guid isPermaLink="true">https://kissshot-2003.github.io/en/notes/gnn-depth.html</guid>
+    <pubDate>Sat, 12 Dec 2026 00:00:00 +0800</pubDate>
+    <description><![CDATA[Each message-passing layer adds just one edge of reach, while the critical path may cross the whole network; a fixed-depth GNN's error has no upper bound.]]></description>
+  </item>
+  <item>
+    <title>Episodic memory isn't always better: how a negative result becomes a theorem</title>
+    <link>https://kissshot-2003.github.io/en/notes/memory-boundary.html</link>
+    <guid isPermaLink="true">https://kissshot-2003.github.io/en/notes/memory-boundary.html</guid>
+    <pubDate>Sat, 12 Dec 2026 00:00:00 +0800</pubDate>
+    <description><![CDATA[Two ablations both showed “more memory is worse”. Under i.i.d. that may be a theorem, not a bug; the real condition for a gain is a computable boundary inequality.]]></description>
+  </item>
+  <item>
+    <title>HLC: when physical clocks lie, how do distributed systems queue?</title>
+    <link>https://kissshot-2003.github.io/en/notes/hlc.html</link>
+    <guid isPermaLink="true">https://kissshot-2003.github.io/en/notes/hlc.html</guid>
+    <pubDate>Sat, 12 Dec 2026 00:00:00 +0800</pubDate>
+    <description><![CDATA[A 5ms clock skew is enough for causal order and physical order to fight; HLC keeps both in a single timestamp.]]></description>
+  </item>
+  <item>
+    <title>Time buckets as consistency boundaries: a time-sharding experiment</title>
+    <link>https://kissshot-2003.github.io/en/notes/time-bucket.html</link>
+    <guid isPermaLink="true">https://kissshot-2003.github.io/en/notes/time-bucket.html</guid>
+    <pubDate>Sat, 12 Dec 2026 00:00:00 +0800</pubDate>
+    <description><![CDATA[Watermarks, retractions, snapshots, and replay: why a time bucket can be both a recovery unit and a replay unit, and what it cannot claim.]]></description>
+  </item>
+  <item>
+    <title>Hot keys: why an 8-key benchmark lies</title>
+    <link>https://kissshot-2003.github.io/en/notes/skew.html</link>
+    <guid isPermaLink="true">https://kissshot-2003.github.io/en/notes/skew.html</guid>
+    <pubDate>Sat, 12 Dec 2026 00:00:00 +0800</pubDate>
+    <description><![CDATA[Uniform baseline skew ratio 1.06, 80% hot becomes 3.37; time skew triggers a retraction storm even with zero late arrivals.]]></description>
+  </item>
+</channel>
+</rss>

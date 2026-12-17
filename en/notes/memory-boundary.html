@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episodic memory isn't always better · Luocheng</title>
+<meta name="description" content="Two ablations both showed “more memory is worse”. Under i.i.d. that may be a theorem, not a bug; the real condition for a gain is a computable boundary inequality.">
+<meta name="author" content="Luocheng">
+<meta name="theme-color" content="#fbfbfb">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://kissshot-2003.github.io/en/notes/memory-boundary.html">
+<link rel="alternate" hreflang="zh-CN" href="https://kissshot-2003.github.io/notes/memory-boundary.html">
+<link rel="alternate" hreflang="en" href="https://kissshot-2003.github.io/en/notes/memory-boundary.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Luocheng · Notes" href="feed.xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/notes.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Luocheng · Portfolio">
+<meta property="og:title" content="Episodic memory isn't always better: how a negative result becomes a theorem">
+<meta property="og:description" content="Two ablations both showed “more memory is worse”. Under i.i.d. that may be a theorem, not a bug; the real condition for a gain is a computable boundary inequality.">
+<meta property="og:url" content="https://kissshot-2003.github.io/en/notes/memory-boundary.html">
+<meta property="og:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Episodic memory isn't always better: how a negative result becomes a theorem">
+<meta name="twitter:description" content="Two ablations both showed “more memory is worse”. Under i.i.d. that may be a theorem, not a bug; the real condition for a gain is a computable boundary inequality.">
+<meta name="twitter:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var stored = localStorage.getItem('lc-theme');
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) root.setAttribute('data-theme', 'dark');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#111113' : '#fbfbfb');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="logo" href="../index.html" aria-label="Luocheng. AI Application Engineer — back to home">
+      <span class="logo-mark">Luocheng<span class="logo-dot">.</span></span>
+      <span class="logo-role">AI Application Engineer</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="./">Notes</a>
+      <a href="../index.html">Home</a>
+      <a href="../index.html#projects">Selected Work</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light/dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.6 6.6 0 0 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn-sm lang-btn mono" href="../../notes/memory-boundary.html" hreflang="zh-CN" lang="zh-CN" aria-label="切换到中文" data-lang-switch="zh">中文</a>
+      <a class="btn-sm" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+</header>
+
+<main class="notes-main">
+<article class="note">
+  <div class="note-kicker mono">NOTES / 03</div>
+  <h1 class="note-title">Episodic memory isn't always better: how a negative result becomes a theorem</h1>
+  <p class="note-lede">Two ablations both showed “adding memory makes it worse”. That is not necessarily a bug; it may be math.</p>
+  <div class="note-meta mono">
+    <span class="garden-status" data-status="budding">Budding</span>
+    <time datetime="2026-12-12">Planted 2026-12-12</time>
+    <span>Last tended 2026-12-12</span>
+    <span>~6 min read</span>
+    <span class="note-tag-links"><a href="index.html#tag-ML">Machine Learning</a><a href="index.html#tag-Methods">Research Methods</a></span>
+  </div>
+
+  <div class="note-body">
+    <p>Let's start with an unpleasant experimental result: adding historical episodic memory to the model made it worse in two fair ablations than without it. Across 3 seeds, the full model MAE was <code>0.0630 ± 0.0018</code>, without memory <code>0.0604 ± 0.0020</code>. An earlier round was <code>0.1089</code> vs <code>0.0922</code>.</p>
+    <p>My first reaction was also “there must be a bug in the implementation”. After checking, the more interesting explanation was: under the setup at the time, it was supposed to be worse.</p>
+
+    <h2>Under the same distribution, memory has no gain</h2>
+    <p>The reasoning is not complicated. If the test distribution equals the training distribution and the parametric model can express the Bayes-optimal prediction <code>E[y|u]</code>, then it is already at the conditional-variance lower bound <code>σ²</code>. What memory does is run another kernel regression on the same conditional expectation. It cannot break the lower bound; it only adds estimation variance under finite samples. So <code>Δ ≤ 0</code>, with equality only as the memory bank goes to infinity.</p>
+    <p>This explains the two “failed ablations”: nothing was broken; a theorem was doing its job.</p>
+
+    <h2>So when is it useful</h2>
+    <p>Change the setup: data comes from a mixture of mechanisms, one mechanism is rare in training, but its historical samples are in the memory bank. Then the parametric model gets pulled toward the majority of mechanisms, and memory can make a local correction. The condition for a gain is roughly:</p>
+    <pre>B_r &gt; C_d · m_r^(−2/(d+4))</pre>
+    <p><code>B_r</code> is the difference between mechanisms, the right-hand side is the non-parametric remainder, and <code>m_r</code> is the number of slots for that mechanism. The larger the difference, the rarer the mechanism, and the more coverage, the more likely memory helps.</p>
+
+    <h2>The positive branch never crossed 0</h2>
+    <p>Trying to verify: mechanism C is only 5% of the data. Adding memory slots for it moves <code>Δ</code> monotonically from <code>+0.0788</code> (m=2) down to <code>+0.0333</code> (m=12). The direction is exactly right, but it never crosses 0. That is, it keeps improving, yet never gets better than not using memory.</p>
+    <p>Diagnosis found two things. First, in embedding space the cosine similarity between the class centers of C and the other mechanisms is <code>0.984</code> — nearly identical. Second, shared softmax retrieval interferes: only <code>45.8%</code> of C queries' weight lands on C slots (<code>η_r ≤ 0.458</code>), the rest diluted by A/B; measured interference factor <code>Γ ≈ 0.85–1.04</code>.</p>
+    <p>So the condition must be corrected to:</p>
+    <pre>η_r · B_r &gt; C_d · m_r^(−2/(d+4)) + Γ · m_r / M</pre>
+    <p>I quite like this correction, because it turns a “does memory help” question of faith into a measurable criterion: measure <code>η_r</code> and <code>Γ</code> for free with one forward retrieval, then decide whether to keep the module. If <code>η_r</code> is low, change the gating / retrieval banks; if <code>B_r</code> is small, collect a real historical project bank.</p>
+    <p>This is a different kind of issue from GNN expressiveness: <a href="gnn-depth.html">one is whether the model can see, the other is whether memory is worth keeping</a>. Don't bundle them into “the model is not big enough”.</p>
+
+    <p class="note-boundary">Of course, don't overdo it. These mechanisms all come from the same synthetic generator family; <code>B_r</code> for a real project bank may be much larger. The theorem gives a condition, not “memory is never useful”. M1 is confirmed by experiments; the positive branch of M2 was not confirmed, so it was revised to M2′. Scripts: <code>experiment_memory_regime.py</code>, <code>experiment_memory_boundary.py</code>, <code>experiment_memory_interference.py</code>.</p>
+  </div>
+
+  <!-- garden:backlinks:start -->
+  <!-- garden:backlinks:end -->
+
+  <footer class="note-footer">
+    <a href="./">← All notes</a>
+    <div class="note-nav">
+      <a href="gnn-depth.html">← Previous</a>
+      <a href="hlc.html">Next: HLC →</a>
+    </div>
+  </footer>
+</article>
+</main>
+
+<footer class="footer">
+  <span class="mono">© <span id="year">2026</span> Luocheng · HAND-BUILT</span>
+  <span class="mono"><a href="feed.xml">RSS</a> · DEPLOYED ON GITHUB PAGES</span>
+</footer>
+
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

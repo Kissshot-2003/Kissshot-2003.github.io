@@ -7,6 +7,10 @@
 
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lang = (root.getAttribute('lang') || 'zh-CN').toLowerCase().indexOf('en') === 0 ? 'en' : 'zh';
+  var STR = lang === 'en'
+    ? { toLight: 'Switch to light mode', toDark: 'Switch to dark mode', open: 'Open menu', close: 'Close menu' }
+    : { toLight: '切换到浅色', toDark: '切换到深色', open: '打开目录', close: '关闭目录' };
 
   /* ── 主题 ─────────────────────────────────────────── */
   var themeBtn = document.getElementById('themeBtn');
@@ -16,7 +20,7 @@
 
   function syncTheme() {
     if (themeMeta) themeMeta.setAttribute('content', isDark() ? '#111113' : '#fbfbfb');
-    if (themeBtn) themeBtn.setAttribute('aria-label', isDark() ? '切换到浅色' : '切换到深色');
+    if (themeBtn) themeBtn.setAttribute('aria-label', isDark() ? STR.toLight : STR.toDark);
   }
 
   if (themeBtn) {
@@ -52,12 +56,12 @@
     function closeMobileNav() {
       mobileNav.classList.remove('is-open');
       navToggle.setAttribute('aria-expanded', 'false');
-      navToggle.setAttribute('aria-label', '打开目录');
+      navToggle.setAttribute('aria-label', STR.open);
     }
     navToggle.addEventListener('click', function () {
       var open = mobileNav.classList.toggle('is-open');
       navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      navToggle.setAttribute('aria-label', open ? '关闭目录' : '打开目录');
+      navToggle.setAttribute('aria-label', open ? STR.close : STR.open);
     });
     mobileNav.addEventListener('click', function (e) {
       if (e.target.closest('a')) closeMobileNav();
@@ -301,6 +305,13 @@
     var addr = u + '@' + d;
     a.href = 'mailto:' + addr;
     a.textContent = addr;
+  });
+
+  /* ── 语言切换：记住选择，供 404 等页面使用 ───────────── */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lang-switch]'), function (a) {
+    a.addEventListener('click', function () {
+      try { localStorage.setItem('lc-lang', a.getAttribute('data-lang-switch')); } catch (e) {}
+    });
   });
 
   /* ── 外链安全 ─────────────────────────────────────── */

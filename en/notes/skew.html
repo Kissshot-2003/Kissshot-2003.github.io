@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hot keys: why an 8-key benchmark lies · Luocheng</title>
+<meta name="description" content="Uniform baseline skew ratio 1.06, 80% hot becomes 3.37; time skew triggers a retraction storm even with zero late arrivals.">
+<meta name="author" content="Luocheng">
+<meta name="theme-color" content="#fbfbfb">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://kissshot-2003.github.io/en/notes/skew.html">
+<link rel="alternate" hreflang="zh-CN" href="https://kissshot-2003.github.io/notes/skew.html">
+<link rel="alternate" hreflang="en" href="https://kissshot-2003.github.io/en/notes/skew.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Luocheng · Notes" href="feed.xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/notes.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Luocheng · Portfolio">
+<meta property="og:title" content="Hot keys: why an 8-key benchmark lies">
+<meta property="og:description" content="Uniform baseline skew ratio 1.06, 80% hot becomes 3.37; time skew triggers a retraction storm even with zero late arrivals.">
+<meta property="og:url" content="https://kissshot-2003.github.io/en/notes/skew.html">
+<meta property="og:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hot keys: why an 8-key benchmark lies">
+<meta name="twitter:description" content="Uniform baseline skew ratio 1.06, 80% hot becomes 3.37; time skew triggers a retraction storm even with zero late arrivals.">
+<meta name="twitter:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var stored = localStorage.getItem('lc-theme');
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) root.setAttribute('data-theme', 'dark');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#111113' : '#fbfbfb');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="logo" href="../index.html" aria-label="Luocheng. AI Application Engineer — back to home">
+      <span class="logo-mark">Luocheng<span class="logo-dot">.</span></span>
+      <span class="logo-role">AI Application Engineer</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="./">Notes</a>
+      <a href="../index.html">Home</a>
+      <a href="../index.html#projects">Selected Work</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light/dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.6 6.6 0 0 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn-sm lang-btn mono" href="../../notes/skew.html" hreflang="zh-CN" lang="zh-CN" aria-label="切换到中文" data-lang-switch="zh">中文</a>
+      <a class="btn-sm" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+</header>
+
+<main class="notes-main">
+<article class="note">
+  <div class="note-kicker mono">NOTES / 06</div>
+  <h1 class="note-title">Hot keys: why an 8-key benchmark lies</h1>
+  <p class="note-lede">Under a uniform distribution everything looks lovely; push 80% of traffic to one key and the numbers change their face.</p>
+  <div class="note-meta mono">
+    <span class="garden-status" data-status="budding">Budding</span>
+    <time datetime="2026-12-12">Planted 2026-12-12</time>
+    <span>Last tended 2026-12-12</span>
+    <span>~5 min read</span>
+    <span class="note-tag-links"><a href="index.html#tag-Streaming">Stream Processing</a><a href="index.html#tag-Benchmarks">Benchmarks</a></span>
+  </div>
+
+  <div class="note-body">
+    <p>8 keys, uniform distribution, 4 shards: the benchmark gives a skew ratio of 1.06. Looks healthy, right?</p>
+    <p>The trouble is that real traffic is rarely uniform. Let one hot key take 20% / 50% / 80% of events and the skew ratio becomes <strong>1.71 / 2.55 / 3.37</strong>. At 80%, shard0 holding the hot key takes 84.2% of events, while the other three shards have only 66–138 events. The theoretical ceiling is 85%, almost saturated.</p>
+    <p>This is not a broken hash; it is the inevitable result of static 4-shard partitioning with no dynamic splitting. Zipf is the same: <code>s=0.8</code> with 8 keys gives 1.66; <code>s=1.2</code> with 256 keys gives 1.54.</p>
+
+    <h2>High cardinality is not skew, but it can still slow down</h2>
+    <p>With 5000 uniform keys the skew ratio is only <strong>1.02</strong>; the hash is very even. But mean write time rises from 8.8μs/event to <strong>25.8μs/event</strong>, about 2.9×. The cause is not distribution but the prototype rewriting every key's aggregate entry in a bucket on each <code>Bucket.Save()</code>. Distribution and implementation cost must be measured separately.</p>
+
+    <h2>Time skew is sneakier</h2>
+    <p>60% of events concentrate in one bucket; the bucket skew ratio is <strong>5.10</strong>, with 1275 events in that bucket. Note: this scenario has <code>LateRate = 0</code>, yet produced <strong>726 late marks, 697 retractions, and 2 compactions</strong>. Why? The hot bucket pushes the watermark up early, closing earlier buckets early; events that later arrive in time order for those earlier buckets can only go through the retraction path. This is the closing-time coupling of <a href="time-bucket.html">time buckets</a>: data isolation holds, but closing time is not independent.</p>
+    <p>In the compound scenario (80% hot + 60% time skew + 30% late), late count is 1090, while the expectation from direct injection is only 600. About <strong>490</strong> come from watermark coupling caused by time skew. Mean write time is <strong>44.4μs/event</strong>, about 5× baseline; Δ peaks at 31 (threshold 32), 24 compactions, and all 11/11 scenarios converge.</p>
+
+    <h2>Two conclusions that must be stated separately</h2>
+    <div class="note-callout">
+      <span class="label">Don't merge them</span>
+      <p><strong>Data isolation holds:</strong> bucket views do not pollute each other, and single-bucket replay matches full replay under skew.<br>
+      <strong>Closing time is not independent:</strong> a hot bucket affects when other buckets close.</p>
+    </div>
+    <p>So one can only say “content isolation”, not “closing-time isolation”. These two are often conflated.</p>
+
+    <h2>If you also run benchmarks</h2>
+    <ul>
+      <li>Report the distribution: uniform, Zipf parameter, hot fraction — not only the mean.</li>
+      <li>Report the tail: p95 / p99, or at least note the sample-granularity limit.</li>
+      <li>Measure data skew and time skew separately; they affect different metrics.</li>
+      <li>Put the hot bucket at the end of the time range, avoiding the artifact of “the hot bucket closes and then events fall back into it”.</li>
+      <li>Do not extrapolate in-memory storage latency to persistent or distributed deployments.</li>
+    </ul>
+    <p>Oh right, 3.37 is not a universal constant either: the hot key landing on shard0 is the concrete result of <code>FNV-1a("hot") mod 4</code>; change the key or the shard count and it changes. The point of a benchmark is to show you the shape of your own system, not to memorize a number.</p>
+
+    <p class="note-boundary">Full data in the Hot Keys and Skew Stress Test Report; code in <code>m5/skewbench/</code>, 4 tests pass. Single-machine memory, 2000 events, synthetic load — not a production-grade benchmark.</p>
+  </div>
+
+  <!-- garden:backlinks:start -->
+  <section class="note-backlinks" aria-label="Backlinks">
+    <h2>Backlinks</h2>
+    <ul>
+      <li><a href="time-bucket.html">Time buckets as consistency boundaries: a time-sharding experiment</a></li>
+    </ul>
+  </section>
+  <!-- garden:backlinks:end -->
+
+  <footer class="note-footer">
+    <a href="./">← All notes</a>
+    <div class="note-nav">
+      <a href="time-bucket.html">← Previous</a>
+      <a href="max-plus-cpm.html">Back to the first post ↺</a>
+    </div>
+  </footer>
+</article>
+</main>
+
+<footer class="footer">
+  <span class="mono">© <span id="year">2026</span> Luocheng · HAND-BUILT</span>
+  <span class="mono"><a href="feed.xml">RSS</a> · DEPLOYED ON GITHUB PAGES</span>
+</footer>
+
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

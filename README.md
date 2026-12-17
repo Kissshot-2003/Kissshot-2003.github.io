@@ -25,6 +25,7 @@ python -m http.server 8000
 - `assets/icon-192.png` / `assets/icon-512.png` — PWA 图标
 - `manifest.json` — PWA 清单
 - `notes/` — 数字花园索引、6 篇文章与 `feed.xml`
+- `en/` — 英文版全站（首页、Now / Uses / Colophon / Research、笔记索引与 6 篇文章、`feed.xml`、404），页头 `EN / 中文` 与中文页一一对应
 - `now/` / `uses/` / `colophon/` / `research/` — 近况、工具、建站说明与研究地图
 - `assets/notes.css` / `assets/garden.js` — 笔记页样式与花园筛选
 - `tools/build-garden.mjs` — 生成笔记间的反向链接（`--check` 供 CI 使用）

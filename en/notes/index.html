@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes Garden · Luocheng</title>
+<meta name="description" content="Luocheng's digital garden: notes on AI engineering, distributed time, and engineering management, labeled by maturity and steadily revised.">
+<meta name="author" content="Luocheng">
+<meta name="theme-color" content="#fbfbfb">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://kissshot-2003.github.io/en/notes/">
+<link rel="alternate" hreflang="zh-CN" href="https://kissshot-2003.github.io/notes/">
+<link rel="alternate" hreflang="en" href="https://kissshot-2003.github.io/en/notes/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Luocheng · Notes" href="feed.xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/notes.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Luocheng · Portfolio">
+<meta property="og:title" content="Notes Garden · Luocheng">
+<meta property="og:description" content="Notes on AI engineering, distributed time, and engineering management, labeled by maturity and steadily revised.">
+<meta property="og:url" content="https://kissshot-2003.github.io/en/notes/">
+<meta property="og:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Notes Garden · Luocheng">
+<meta name="twitter:description" content="Notes on AI engineering, distributed time, and engineering management, labeled by maturity and steadily revised.">
+<meta name="twitter:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var stored = localStorage.getItem('lc-theme');
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) root.setAttribute('data-theme', 'dark');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#111113' : '#fbfbfb');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="logo" href="../index.html" aria-label="Luocheng. AI Application Engineer — back to home">
+      <span class="logo-mark">Luocheng<span class="logo-dot">.</span></span>
+      <span class="logo-role">AI Application Engineer</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="./">Notes</a>
+      <a href="../index.html">Home</a>
+      <a href="../index.html#projects">Selected Work</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light/dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.6 6.6 0 0 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn-sm lang-btn mono" href="../../notes/" hreflang="zh-CN" lang="zh-CN" aria-label="切换到中文" data-lang-switch="zh">中文</a>
+      <a class="btn-sm" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+</header>
+
+<main class="notes-main">
+  <section class="notes-hero">
+    <div class="notes-kicker mono">GARDEN / DIGITAL GARDEN</div>
+    <h1 class="notes-title">Notes grow.<br>They are not published.</h1>
+    <p class="notes-lede">This is not a reverse-chronological blog. It is a plot of land. Some notes are freshly planted seeds; some have grown into evergreen notes. Each one shows its status, and links are the roots between them. Start anywhere and follow the links.</p>
+    <div class="notes-meta mono">
+      <span>6 notes</span>
+      <span>Last tended 2026-12-12</span>
+      <a href="feed.xml">RSS ↗</a>
+    </div>
+  </section>
+
+  <section class="garden-legend" aria-label="Maturity legend">
+    <div>
+      <span class="garden-status" data-status="seedling">Seedling</span>
+      <p>Just planted. Might be a few lines, and will change.</p>
+    </div>
+    <div>
+      <span class="garden-status" data-status="budding">Budding</span>
+      <p>Structure exists; the conclusion is still growing. Pushback welcome.</p>
+    </div>
+    <div>
+      <span class="garden-status" data-status="evergreen">Evergreen</span>
+      <p>Relatively stable; no big changes expected soon.</p>
+    </div>
+  </section>
+
+  <div class="garden-filter" id="gardenFilter" role="group" aria-label="Filter by tag" hidden>
+    <button type="button" id="tag-all" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" id="tag-Engineering" data-filter="Engineering" aria-pressed="false">Engineering</button>
+    <button type="button" id="tag-Math" data-filter="Math" aria-pressed="false">Math</button>
+    <button type="button" id="tag-GNN" data-filter="GNN" aria-pressed="false">GNN</button>
+    <button type="button" id="tag-ML" data-filter="ML" aria-pressed="false">Machine Learning</button>
+    <button type="button" id="tag-Methods" data-filter="Methods" aria-pressed="false">Research Methods</button>
+    <button type="button" id="tag-Distributed" data-filter="Distributed" aria-pressed="false">Distributed Systems</button>
+    <button type="button" id="tag-Clocks" data-filter="Clocks" aria-pressed="false">Clocks</button>
+    <button type="button" id="tag-Streaming" data-filter="Streaming" aria-pressed="false">Stream Processing</button>
+    <button type="button" id="tag-Benchmarks" data-filter="Benchmarks" aria-pressed="false">Benchmarks</button>
+  </div>
+  <p class="garden-empty mono" id="gardenEmpty" hidden>No notes under this tag yet.</p>
+
+  <section class="garden-bed">
+    <div class="garden-bed-head">
+      <span class="mono">BED 01</span>
+      <h2>AI &amp; Engineering Management</h2>
+      <span class="mono count">3 notes</span>
+    </div>
+    <ul class="notes-list">
+      <li class="note-card" data-tags="Engineering Math">
+        <a href="max-plus-cpm.html">
+          <time datetime="2026-12-12">2026-12-12</time>
+          <div>
+            <div class="note-card-top"><h2>Critical Path Method is really max-plus matrix multiplication</h2><span class="garden-status" data-status="evergreen">Evergreen</span></div>
+            <p>Swap "longest path" for a different addition and multiplication, and CPM becomes matrix powers over a semiring.</p>
+            <div class="note-tags"><span>Engineering</span><span>Math</span></div>
+          </div>
+        </a>
+      </li>
+      <li class="note-card" data-tags="Engineering GNN">
+        <a href="gnn-depth.html">
+          <time datetime="2026-12-12">2026-12-12</time>
+          <div>
+            <div class="note-card-top"><h2>Why too few GNN layers can't compute the schedule</h2><span class="garden-status" data-status="evergreen">Evergreen</span></div>
+            <p>Each message-passing layer adds just one edge of reach, while the critical path may cross the whole network — the error has no upper bound.</p>
+            <div class="note-tags"><span>Engineering</span><span>GNN</span></div>
+          </div>
+        </a>
+      </li>
+      <li class="note-card" data-tags="ML Methods">
+        <a href="memory-boundary.html">
+          <time datetime="2026-12-12">2026-12-12</time>
+          <div>
+            <div class="note-card-top"><h2>Episodic memory isn't always better: how a negative result becomes a theorem</h2><span class="garden-status" data-status="budding">Budding</span></div>
+            <p>Two ablations both showed "more memory is worse". Under i.i.d. that could be a theorem, not a bug.</p>
+            <div class="note-tags"><span>Machine Learning</span><span>Research Methods</span></div>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="garden-bed">
+    <div class="garden-bed-head">
+      <span class="mono">BED 02</span>
+      <h2>Distributed Time &amp; Stream Processing</h2>
+      <span class="mono count">3 notes</span>
+    </div>
+    <ul class="notes-list">
+      <li class="note-card" data-tags="Distributed Clocks">
+        <a href="hlc.html">
+          <time datetime="2026-12-12">2026-12-12</time>
+          <div>
+            <div class="note-card-top"><h2>HLC: when physical clocks lie, how do distributed systems queue?</h2><span class="garden-status" data-status="evergreen">Evergreen</span></div>
+            <p>A 5ms clock skew is enough for causal order and physical order to fight; HLC keeps both in one timestamp.</p>
+            <div class="note-tags"><span>Distributed Systems</span><span>Clocks</span></div>
+          </div>
+        </a>
+      </li>
+      <li class="note-card" data-tags="Distributed Streaming">
+        <a href="time-bucket.html">
+          <time datetime="2026-12-12">2026-12-12</time>
+          <div>
+            <div class="note-card-top"><h2>Time buckets as consistency boundaries: a time-sharding experiment</h2><span class="garden-status" data-status="budding">Budding</span></div>
+            <p>Watermarks, retractions, snapshots, replay: why a time bucket can be both a recovery unit and a replay unit.</p>
+            <div class="note-tags"><span>Distributed Systems</span><span>Stream Processing</span></div>
+          </div>
+        </a>
+      </li>
+      <li class="note-card" data-tags="Streaming Benchmarks">
+        <a href="skew.html">
+          <time datetime="2026-12-12">2026-12-12</time>
+          <div>
+            <div class="note-card-top"><h2>Hot keys: why an 8-key benchmark lies</h2><span class="garden-status" data-status="budding">Budding</span></div>
+            <p>Uniform baseline skew ratio 1.06, 80% hot becomes 3.37; time skew triggers a retraction storm even with zero late arrivals.</p>
+            <div class="note-tags"><span>Stream Processing</span><span>Benchmarks</span></div>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="notes-block">
+    <h2>Outside the garden</h2>
+    <ul class="notes-backlog">
+      <li><a href="../now/">Now</a> — what I'm doing lately</li>
+      <li><a href="../uses/">Uses</a> — hardware, system, and tools</li>
+      <li><a href="../colophon/">Colophon</a> — how this site is made</li>
+      <li><a href="../research/">Research</a> — two long-term research directions</li>
+    </ul>
+  </section>
+
+  <section class="notes-block">
+    <h2>Seed bank</h2>
+    <p class="notes-source notes-source-tight">These have not grown yet; notes to self:</p>
+    <ul class="notes-backlog">
+      <li>Is "correctable consistency" actually new: its relationship to retract / allowed lateness / changelog</li>
+      <li>How to do honest research without real ledger data</li>
+      <li>Soft spectral sandwich: why "soft iteration" can only give one-sided warnings</li>
+      <li>Six invariants of bucket isolation: what View = fold(S₀, Δ) actually guarantees</li>
+      <li>How to compare against a Flink baseline without overclaiming: replay an order of magnitude faster ≠ overall better than Flink</li>
+      <li>Vector clocks, Lamport, and HLC: trade-offs of three ways to "queue"</li>
+      <li>Hard constraints are not "penalizing delay": an easy-to-miswrite loss function</li>
+      <li>From 30 PRs to 19 packages: pitfalls in turning a prototype into engineering</li>
+    </ul>
+    <p class="notes-source">Posts are adapted from local research manuscripts; simulation conclusions only illustrate mechanisms and are not real engineering evidence. Data from specific projects is left out.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <span class="mono">© <span id="year">2026</span> Luocheng · HAND-BUILT</span>
+  <span class="mono"><a href="feed.xml">RSS</a> · DEPLOYED ON GITHUB PAGES</span>
+</footer>
+
+<script src="../../assets/app.js" defer></script>
+<script src="../../assets/garden.js" defer></script>
+</body>
+</html>

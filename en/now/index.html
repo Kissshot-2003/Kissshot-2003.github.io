@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Now · Luocheng</title>
+<meta name="description" content="Luocheng's now page: what I'm doing, what I'm learning, and how to reach me.">
+<meta name="author" content="Luocheng">
+<meta name="theme-color" content="#fbfbfb">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://kissshot-2003.github.io/en/now/">
+<link rel="alternate" hreflang="zh-CN" href="https://kissshot-2003.github.io/now/">
+<link rel="alternate" hreflang="en" href="https://kissshot-2003.github.io/en/now/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Luocheng · Notes" href="../notes/feed.xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/notes.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Luocheng · Portfolio">
+<meta property="og:title" content="Now · Luocheng">
+<meta property="og:description" content="Luocheng's now page: what I'm doing, what I'm learning, and how to reach me.">
+<meta property="og:url" content="https://kissshot-2003.github.io/en/now/">
+<meta property="og:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Now · Luocheng">
+<meta name="twitter:description" content="Luocheng's now page: what I'm doing, what I'm learning, and how to reach me.">
+<meta name="twitter:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var stored = localStorage.getItem('lc-theme');
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) root.setAttribute('data-theme', 'dark');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#111113' : '#fbfbfb');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="logo" href="../index.html" aria-label="Luocheng. AI Application Engineer — back to home">
+      <span class="logo-mark">Luocheng<span class="logo-dot">.</span></span>
+      <span class="logo-role">AI Application Engineer</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a href="../notes/">Notes</a>
+      <a href="../research/">Research</a>
+      <a href="../now/">Now</a>
+      <a href="../uses/">Uses</a>
+      <a href="../colophon/">Colophon</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light/dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.6 6.6 0 0 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn-sm lang-btn mono" href="../../now/" hreflang="zh-CN" lang="zh-CN" aria-label="切换到中文" data-lang-switch="zh">中文</a>
+      <a class="btn-sm" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+</header>
+
+<main class="notes-main">
+<article class="note">
+  <div class="note-kicker mono">NOW / 2026-12</div>
+  <h1 class="note-title">What I'm Doing Now</h1>
+  <p class="note-lede">A snapshot for friends I haven't seen in a while.</p>
+  <div class="note-meta mono"><time datetime="2026-12-17">Last updated 2026-12-17</time><span>China · UTC+8</span></div>
+
+  <div class="note-body">
+    <p>This page is for friends I haven't seen in a while: what I've been busy with and what I'm learning. Timezone: <strong>China · UTC+8</strong>.</p>
+
+    <h2>Current focus</h2>
+    <p>In one sentence: bring AI into real engineering work, instead of stopping at a demo.</p>
+    <ul>
+      <li><strong>Running models on hardware that can afford them.</strong> The full ncnn C++ chain for SDXL, engine support for Qwen4 MoE weights.</li>
+      <li><strong>Filling measurement gaps upstream in the AI era.</strong> LoRA / QLoRA on AMD RDNA1, tool-call SFT for agents, PTY on FreeBSD. Two LFM3-1.7B fine-tuning write-ups now live in standalone repos; PR #163 is merged into Liquid4All/cookbook mainline and both are listed in the official community projects table.</li>
+      <li><strong>Building my own Rust / terminal tools.</strong> Heterogeneous tensor-parallel PoC, the P3 terminal, the THzip archive manager.</li>
+      <li><strong>Toolchains for construction cost engineering.</strong> Bid documents, cost pricing, bill-of-quantities data — made into verifiable software wherever possible.</li>
+      <li><strong>Organizing research notes.</strong> That is this garden: rewriting material from my academic folder into readable posts.</li>
+    </ul>
+
+    <h2>What I'm learning</h2>
+    <p>Differentiable max-plus operators, HLC and consistent cuts, when time buckets close, and how to convince yourself with an honest benchmark. All of it lives in <a href="../notes/">Notes</a>, written and revised as I go.</p>
+
+    <h2>Recent rhythm</h2>
+    <p>Mostly wrapping up and organizing rather than starting new holes: more experiments, more docs, and being clear about what cannot be claimed. Rather than "yet another demo", I would like the existing work to be reviewable by others. This week I organized the two LFM3-1.7B fine-tuning write-ups as community projects; <a href="https://github.com/Liquid4All/cookbook/pull/163" target="_blank" rel="noopener">PR #163</a> is merged into Liquid4All/cookbook mainline.</p>
+
+    <h2>How to reach me</h2>
+    <p>GitHub: <a href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">Kissshot-2003</a>. Email is in the contact section on the home page.</p>
+  </div>
+
+  <nav class="note-footer" aria-label="Related pages">
+    <a href="../notes/">← Notes Garden</a>
+    <div class="note-nav"><a href="../research/">← Research</a><a href="../uses/">Uses →</a></div>
+  </nav>
+</article>
+</main>
+
+<footer class="footer">
+  <span class="mono">© <span id="year">2026</span> Luocheng · HAND-BUILT</span>
+  <span class="mono"><a href="../notes/feed.xml">RSS</a> · DEPLOYED ON GITHUB PAGES</span>
+</footer>
+
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HLC: when physical clocks lie · Luocheng</title>
+<meta name="description" content="A 5ms clock skew is enough for causal order and physical order to fight; HLC keeps both in a single timestamp.">
+<meta name="author" content="Luocheng">
+<meta name="theme-color" content="#fbfbfb">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://kissshot-2003.github.io/en/notes/hlc.html">
+<link rel="alternate" hreflang="zh-CN" href="https://kissshot-2003.github.io/notes/hlc.html">
+<link rel="alternate" hreflang="en" href="https://kissshot-2003.github.io/en/notes/hlc.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Luocheng · Notes" href="feed.xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/notes.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Luocheng · Portfolio">
+<meta property="og:title" content="HLC: when physical clocks lie, how do distributed systems queue?">
+<meta property="og:description" content="A 5ms clock skew is enough for causal order and physical order to fight; HLC keeps both in a single timestamp.">
+<meta property="og:url" content="https://kissshot-2003.github.io/en/notes/hlc.html">
+<meta property="og:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HLC: when physical clocks lie, how do distributed systems queue?">
+<meta name="twitter:description" content="A 5ms clock skew is enough for causal order and physical order to fight; HLC keeps both in a single timestamp.">
+<meta name="twitter:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var stored = localStorage.getItem('lc-theme');
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) root.setAttribute('data-theme', 'dark');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#111113' : '#fbfbfb');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="logo" href="../index.html" aria-label="Luocheng. AI Application Engineer — back to home">
+      <span class="logo-mark">Luocheng<span class="logo-dot">.</span></span>
+      <span class="logo-role">AI Application Engineer</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="./">Notes</a>
+      <a href="../index.html">Home</a>
+      <a href="../index.html#projects">Selected Work</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light/dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.6 6.6 0 0 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn-sm lang-btn mono" href="../../notes/hlc.html" hreflang="zh-CN" lang="zh-CN" aria-label="切换到中文" data-lang-switch="zh">中文</a>
+      <a class="btn-sm" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+</header>
+
+<main class="notes-main">
+<article class="note">
+  <div class="note-kicker mono">NOTES / 04</div>
+  <h1 class="note-title">HLC: when physical clocks lie, how do distributed systems queue?</h1>
+  <p class="note-lede">A 5 millisecond clock skew is enough for “what happened later” to get an earlier timestamp.</p>
+  <div class="note-meta mono">
+    <span class="garden-status" data-status="evergreen">Evergreen</span>
+    <time datetime="2026-12-12">Planted 2026-12-12</time>
+    <span>Last tended 2026-12-12</span>
+    <span>~6 min read</span>
+    <span class="note-tag-links"><a href="index.html#tag-Distributed">Distributed Systems</a><a href="index.html#tag-Clocks">Clocks</a></span>
+  </div>
+
+  <div class="note-body">
+    <p>Two machines' clocks differ by 5ms. What can go wrong?</p>
+    <p>Suppose A's clock is 100 and B's is 95. A sends message <code>m</code>, B receives <code>eB</code>. The causal order is clear: <code>m</code> happened before <code>eB</code>. But the physical timestamps are exactly the reverse:</p>
+    <pre>pt(m)  = 100
+pt(eB) = 95
+m ≺ eB, but pt(eB) &lt; pt(m)</pre>
+    <p>Now suppose you want a snapshot at “physical time t = 97”. A pure physical timestamp gives you <code>{eB}</code>, but <code>eB</code>'s causal predecessor <code>m</code> is not in it. That snapshot is broken: it includes an event without including its entire causal past. We call this not a <strong>consistent cut</strong>.</p>
+
+    <h2>What HLC fixes</h2>
+    <p>HLC (hybrid logical clock) writes a timestamp as <code>(physical part, logical part)</code>. Local events increment the logical part; on receiving a remote message, the physical part takes <code>max(local, remote)</code> and the logical part adjusts. So <code>m = (100,0)</code>, <code>eB = (100,1)</code>. Causality is preserved and the physical part stays close to 100.</p>
+    <p>Compare with target <code>t = 97</code>:</p>
+    <table>
+      <thead><tr><th>Strategy</th><th>Boundary</th><th>Snapshot</th><th>Consistent cut?</th><th>Physical drift</th></tr></thead>
+      <tbody>
+        <tr><td>Pure physical</td><td><code>pt ≤ 97</code></td><td>{eB}</td><td><strong>No</strong></td><td>0ms</td></tr>
+        <tr><td>Pure physical</td><td><code>pt ≤ 100</code></td><td>{m, eB}</td><td>Yes</td><td>3ms</td></tr>
+        <tr><td>Lamport</td><td><code>L* = 2</code></td><td>{m, eB}</td><td>Yes</td><td>3ms</td></tr>
+        <tr><td>HLC</td><td><code>(100, 0)</code></td><td>{m}</td><td>Yes</td><td>3ms</td></tr>
+        <tr><td>HLC</td><td><code>(100, 1)</code></td><td>{m, eB}</td><td>Yes</td><td>3ms</td></tr>
+      </tbody>
+    </table>
+    <p>The first row stings the most: the pure physical strategy looks the most up to date, yet it is the only illegal one. To be causally correct it has to push the boundary to 100, lagging 3ms for nothing.</p>
+
+    <h2>Why not just use Lamport</h2>
+    <p>Because it also preserves causality, and in this scenario it is indeed correct. Its shortcoming is that it has <strong>no physical scale</strong>: to cut “around t=97”, you first need to work back from physical info to a Lamport boundary. In the experiment, doing that also pulled in an event at physical time 200 — a 103ms drift.</p>
+    <div class="note-callout">
+      <span class="label">Positioning</span>
+      <p>HLC is not the only causally consistent scheme. Its value is: preserve causality while staying close to physical time. Vector clocks preserve causality too, but are heavier; Lamport is lighter but loses the physical scale. It is a trade-off.</p>
+    </div>
+
+    <p>Its responsibility boundary in the time-bucket system is described in <a href="time-bucket.html">Time buckets as consistency boundaries</a>: HLC only handles snapshot boundaries and dedup versions, and takes no part in bucket addressing.</p>
+
+    <h2>A clock-rollback experiment, by the way</h2>
+    <p>After the clock rolls back 20ms, a new version <code>v2</code> of the same key has a smaller physical stamp. Choosing the newest by “largest physical stamp” would wrongly pick the older <code>v1</code>; HLC is monotonic and picks <code>v2</code> correctly. Note this applies only to <strong>dedup version numbers</strong>, not to comparing aggregate values with HLC.</p>
+
+    <h2>Boundaries</h2>
+    <p>HLC also depends on the local physical clock. What it solves is the conflict between causal order and physical order, not physical time being inaccurate. And this is a controlled prototype experiment (injectable clock, offline full event set), not equivalent to measurements on a real network and etcd.</p>
+
+    <p class="note-boundary">Numbers come from <code>HLC必要性对照实验报告.md</code>; code in <code>m5/hlcstudy/</code>, 7 tests all pass. The experiment does not claim HLC is the only solution.</p>
+  </div>
+
+  <!-- garden:backlinks:start -->
+  <section class="note-backlinks" aria-label="Backlinks">
+    <h2>Backlinks</h2>
+    <ul>
+      <li><a href="time-bucket.html">Time buckets as consistency boundaries: a time-sharding experiment</a></li>
+    </ul>
+  </section>
+  <!-- garden:backlinks:end -->
+
+  <footer class="note-footer">
+    <a href="./">← All notes</a>
+    <div class="note-nav">
+      <a href="memory-boundary.html">← Previous</a>
+      <a href="time-bucket.html">Next: Time buckets →</a>
+    </div>
+  </footer>
+</article>
+</main>
+
+<footer class="footer">
+  <span class="mono">© <span id="year">2026</span> Luocheng · HAND-BUILT</span>
+  <span class="mono"><a href="feed.xml">RSS</a> · DEPLOYED ON GITHUB PAGES</span>
+</footer>
+
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

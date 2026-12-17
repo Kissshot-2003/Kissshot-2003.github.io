@@ -50,4 +50,54 @@
     <loc>https://kissshot-2003.github.io/research/</loc>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://kissshot-2003.github.io/en/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://kissshot-2003.github.io/en/notes/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kissshot-2003.github.io/en/notes/max-plus-cpm.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kissshot-2003.github.io/en/notes/gnn-depth.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kissshot-2003.github.io/en/notes/memory-boundary.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kissshot-2003.github.io/en/notes/hlc.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kissshot-2003.github.io/en/notes/time-bucket.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kissshot-2003.github.io/en/notes/skew.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kissshot-2003.github.io/en/now/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kissshot-2003.github.io/en/uses/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kissshot-2003.github.io/en/colophon/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kissshot-2003.github.io/en/research/</loc>
+    <priority>0.8</priority>
+  </url>
 </urlset>

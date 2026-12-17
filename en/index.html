@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luocheng — AI Application Engineer / Builder</title>
+<meta name="description" content="Luocheng, an AI application engineer with a background in construction cost engineering. Focused on LLM applications, agent workflows, RAG knowledge bases, and AI engineering.">
+<meta name="author" content="Luocheng">
+<meta name="theme-color" content="#fbfbfb">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://kissshot-2003.github.io/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://kissshot-2003.github.io/">
+<link rel="alternate" hreflang="en" href="https://kissshot-2003.github.io/en/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+<link rel="stylesheet" href="../assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Luocheng · Portfolio">
+<meta property="og:title" content="Luocheng — AI Application Engineer / Builder">
+<meta property="og:description" content="Ten years in engineering data, now focused on model fine-tuning, agent workflows, RAG knowledge bases, and toolchains that hold up in production.">
+<meta property="og:url" content="https://kissshot-2003.github.io/en/">
+<meta property="og:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luocheng · AI Application Engineer — Still Thinking, Still Acting.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Luocheng — AI Application Engineer / Builder">
+<meta name="twitter:description" content="Ten years in engineering data, now focused on model fine-tuning, agent workflows, RAG knowledge bases, and toolchains that hold up in production.">
+<meta name="twitter:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<meta name="twitter:image:alt" content="Luocheng · AI Application Engineer — Still Thinking, Still Acting.">
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var stored = localStorage.getItem('lc-theme');
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) root.setAttribute('data-theme', 'dark');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#111113' : '#fbfbfb');
+    } catch (e) {}
+    root.classList.add('js');
+    // Fallback: if app.js fails to load or run, reveal everything after 2.5s
+    window.__revealFallback = window.setTimeout(function () {
+      var els = document.querySelectorAll('.reveal');
+      for (var i = 0; i < els.length; i++) els[i].classList.add('is-in');
+    }, 2500);
+  })();
+</script>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Luocheng",
+  "alternateName": "Kissshot-2003",
+  "url": "https://kissshot-2003.github.io/en/",
+  "jobTitle": "AI Application Engineer",
+  "sameAs": ["https://github.com/Kissshot-2003"],
+  "knowsAbout": ["LLM applications", "Agent workflows", "RAG knowledge bases", "Rust", "Construction cost engineering digitalization"]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="logo" href="#top" aria-label="Luocheng. AI Application Engineer — back to top">
+      <span class="logo-mark">Luocheng<span class="logo-dot">.</span></span>
+      <span class="logo-role">AI Application Engineer</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#focus">Capabilities</a>
+      <a href="#projects">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#now">Now</a>
+      <a href="#about">About</a>
+      <a href="notes/">Notes</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light/dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.6 6.6 0 0 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn-sm lang-btn mono" href="../" hreflang="zh-CN" lang="zh-CN" aria-label="切换到中文" data-lang-switch="zh">中文</a>
+      <a class="btn-sm" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="#focus">01 / Capabilities</a>
+    <a href="#projects">02 / Selected Work</a>
+    <a href="#stack">03 / Stack</a>
+    <a href="#now">04 / Recent Activity</a>
+    <a href="#about">05 / About</a>
+    <a href="#contact">06 / Contact</a>
+    <a href="notes/">07 / Notes</a>
+  </nav>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+</header>
+
+<!-- ── Fixed left card (wide screens) ────────────────── -->
+<aside class="rail rail-left" aria-label="Profile card">
+  <div class="rail-edge mono" aria-hidden="true">KISSSHOT-2003 · PORTFOLIO · 2026</div>
+  <div class="rail-card">
+    <div class="rail-card-head">
+      <picture class="rail-avatar-pic">
+        <source srcset="../assets/avatar.webp" type="image/webp">
+        <img class="rail-avatar" src="../assets/avatar.png" alt="Luocheng's avatar" width="42" height="42">
+      </picture>
+      <div>
+        <div class="rail-name">Luocheng</div>
+        <div class="rail-role mono">AI Engineer</div>
+      </div>
+    </div>
+    <div class="rail-divider"></div>
+    <div class="rail-block">
+      <div class="rail-label mono">CONTACT</div>
+      <a class="rail-mail mono js-mail" data-u="Karl20070509" data-d="live.cn" href="https://github.com/Kissshot-2003">Reach out ↗</a>
+      <a class="rail-link mono" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="rail-divider"></div>
+    <div class="rail-block">
+      <div class="rail-label mono">STATUS</div>
+      <div class="rail-status"><span class="dot"></span>Open to collaboration</div>
+      <div class="rail-meta mono">China · UTC+8</div>
+    </div>
+    <div class="rail-divider"></div>
+    <div class="rail-block">
+      <div class="rail-label mono">NOW</div>
+      <div class="rail-now">AI applications /<br>engineering intelligence<br>LLMs · Agents · RAG</div>
+    </div>
+  </div>
+</aside>
+
+<!-- ── Fixed right contents (wide screens) ───────────── -->
+<aside class="rail rail-right" aria-label="Page sections">
+  <div class="rail-card toc-card">
+    <div class="rail-label mono">INDEX / 06</div>
+    <nav class="toc" id="toc" aria-label="Page sections">
+      <a href="#focus"><span>01</span> Capabilities</a>
+      <a href="#projects"><span>02</span> Selected Work</a>
+      <a href="#stack"><span>03</span> Stack</a>
+      <a href="#now"><span>04</span> Recent Activity</a>
+      <a href="#about"><span>05</span> About</a>
+      <a href="#contact"><span>06</span> Contact</a>
+    </nav>
+    <div class="rail-divider"></div>
+    <div class="rail-meta mono">SCROLL TO EXPLORE ↓</div>
+  </div>
+  <div class="rail-edge mono" aria-hidden="true">EST. 2016 · HAND-BUILT</div>
+</aside>
+
+<main id="main">
+
+  <!-- ── HERO ───────────────────────────────────────── -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="identity reveal">
+          <picture class="avatar-pic">
+            <source srcset="../assets/avatar.webp" type="image/webp">
+            <img class="avatar" src="../assets/avatar.png" alt="Luocheng's GitHub avatar" width="56" height="56">
+          </picture>
+          <div>
+            <div class="identity-name">Luocheng <span class="en">/ 洛橙</span></div>
+            <div class="identity-handle"><a href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">@Kissshot-2003</a></div>
+          </div>
+        </div>
+        <div class="badge mono reveal"><span class="badge-pulse"></span>AI Application Engineer · Independent Developer</div>
+        <h1 class="hero-title hero-title--long reveal">A Thinking Actor<br><span class="accent">in the Age of AI</span></h1>
+        <p class="hero-subtitle reveal">～ Still Thinking, Still Acting.</p>
+        <p class="hero-lede reveal">A decade in construction cost engineering and engineering data. These days I focus on bringing AI into real work — model fine-tuning, agent workflows, RAG knowledge bases, and toolchains that hold up in production.</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#projects">View selected work ↓</a>
+          <a class="btn btn-ghost" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub profile ↗</a>
+        </div>
+        <dl class="hero-stats reveal">
+          <div><dt>Industry experience</dt><dd><span class="mono" data-count="10" data-since="2016">10</span><span class="unit">yrs</span></dd></div>
+          <div><dt>AI / tool projects</dt><dd><span class="mono" data-count="14">14</span><span class="unit">+</span></dd></div>
+          <div><dt>Open-source contributions</dt><dd><span class="mono" data-count="26">26</span><span class="unit">+</span></dd></div>
+        </dl>
+      </div>
+      <a class="hero-visual reveal" href="https://github.com/Kissshot-2003/p3" target="_blank" rel="noopener">
+        <!-- P3 amber phosphor CRT terminal · live replica -->
+        <div class="p3-cabinet">
+          <div class="p3-titlebar mono">
+            <span class="p3-title">P3 — AMBER PHOSPHOR TERMINAL</span>
+            <span class="p3-winbtns"><i>—</i><i>□</i><i>×</i></span>
+          </div>
+          <div class="p3-screen" id="p3Screen">
+            <div class="p3-glass">
+              <div class="p3-scanlines"></div>
+              <div class="p3-drift"></div>
+              <pre class="p3-text mono" id="p3Text" aria-hidden="true"><span class="hi">P3 phosphor test pattern</span>
+
+<span class="dim">[  OK  ] warm boot ................. 1.42 s</span>
+<span class="dim">[  OK  ] tube bias .................. 62 V</span>
+<span class="dim">[ WARN ] no such device: /dev/radio0</span>
+
+<span class="dim">$</span> ls ~/featured --open-source
+<span class="hi">&gt; 01  noobai-xl-ncnn</span>
+<span class="dim">  02  Strata · Qwen4</span>
+<span class="dim">  03  p3</span>
+<span class="dim">  04  edge-tui</span>
+<span class="dim">  05  THzip-SpellArchive</span>
+<span class="dim">  06  heterogeneous-tp-poc</span>
+<span class="dim">  07  bun-pty</span>
+<span class="dim">  08  OpenMouse</span>
+<span class="dim">  09  perihub-scoop</span></pre>
+              <div class="p3-vignette"></div>
+              <div class="p3-reflection"></div>
+            </div>
+            <div class="p3-lamp" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="visual-tag mono"><span class="tag-dot"></span>P3 · NATIVE RUST / PTY · <span class="p3-open">VIEW REPO ↗</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── AI capabilities ───────────────────────────── -->
+  <section class="section" id="focus">
+    <div class="section-head reveal">
+      <div class="section-kicker mono">01 / FOCUS</div>
+      <h2 class="section-title">AI Capability Matrix</h2>
+      <p class="section-desc">From model to application, turning intelligence into shippable engineering.</p>
+    </div>
+    <div class="cap-grid">
+      <article class="cap-card reveal">
+        <span class="cap-num mono">01</span>
+        <div class="cap-icon"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v1a3 3 0 0 0-2 5.2A3 3 0 0 0 9 18v1a3 3 0 0 0 6 0v-1a3 3 0 0 0 2-5.8A3 3 0 0 0 15 7V6a3 3 0 0 0-3-3Z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></div>
+        <h3>LLM Applications &amp; Fine-tuning</h3>
+        <p>Turn general models into domain-specific tools.</p>
+        <ul class="cap-tags"><li>LoRA / PEFT</li><li>Prompt engineering</li><li>Multi-turn orchestration</li></ul>
+      </article>
+      <article class="cap-card reveal">
+        <span class="cap-num mono">02</span>
+        <div class="cap-icon"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="6" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="18" cy="6" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="18" cy="18" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8.2 10.8 15.8 7.2M8.2 13.2l7.6 3.6" stroke="currentColor" stroke-width="1.2"/></svg></div>
+        <h3>Agent Workflows</h3>
+        <p>Agents with boundaries, memory, and deliverables.</p>
+        <ul class="cap-tags"><li>Tool calling</li><li>Persona &amp; boundaries</li><li>Task orchestration</li></ul>
+      </article>
+      <article class="cap-card reveal">
+        <span class="cap-num mono">03</span>
+        <div class="cap-icon"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M5 4h11a2 2 0 0 1 2 2v14l-4-2-4 2-4-2V6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 9h7M8 12.5h5" stroke="currentColor" stroke-width="1.2"/></svg></div>
+        <h3>RAG Knowledge Bases</h3>
+        <p>Make domain experience searchable and reusable.</p>
+        <ul class="cap-tags"><li>Document chunking</li><li>Vector search</li><li>Knowledge capture</li></ul>
+      </article>
+      <article class="cap-card reveal">
+        <span class="cap-num mono">04</span>
+        <div class="cap-icon"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>AI Engineering</h3>
+        <p>From experiment to a working product loop.</p>
+        <ul class="cap-tags"><li>Rust / TypeScript</li><li>Batch processing</li><li>Report automation</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── Selected work ─────────────────────────────── -->
+  <section class="section" id="projects">
+    <div class="section-head reveal">
+      <div class="section-kicker mono">02 / WORK</div>
+      <h2 class="section-title">Selected Work</h2>
+      <p class="section-desc">Repositories I wrote, and PRs sent upstream.</p>
+    </div>
+    <div class="project-list">
+      <article class="project-card reveal">
+        <span class="project-index mono">01</span>
+        <div class="project-media"><img src="../assets/project-noobai.svg" alt="NoobAI-XL ncnn vs diffusers output comparison" loading="lazy" decoding="async" width="800" height="800"></div>
+        <div class="project-content">
+          <div class="project-tags mono"><span>AI · DIFFUSION</span><span>C++ / ncnn</span><span>SDXL V-Pred</span></div>
+          <h3><a href="https://github.com/Kissshot-2003/noobai-xl-ncnn" target="_blank" rel="noopener">noobai-xl-ncnn · A full C++ port of SDXL V-Pred</a></h3>
+          <p>Porting NoobAI-XL V-Pred 1.0 (SDXL architecture, v-prediction) from diffusers to ncnn: tokenizer, dual CLIP text encoders, 2.6B UNet, VAE, and the v-pred Euler scheduler all written by hand in C++. Three VAE graphs (1024 / 768 / 512) switch by resolution, and Vulkan falls back to CPU when VRAM runs short. Compared with diffusers from the same initial noise: end-to-end PSNR 56.93 dB, max pixel difference 4/255.</p>
+          <p class="project-note"><b>// Pitfalls</b>Looking at the output image is not enough: tokenizer 10/10 zero diff, UNet max error 7.9e-6, scheduler trajectory error 2e-7 — only module-by-module alignment against diffusers located the problems. Weights are not distributed with the repo; only code and numbers are reproducible.</p>
+        </div>
+        <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/noobai-xl-ncnn" target="_blank" rel="noopener">REPO ↗</a></div>
+      </article>
+      <article class="project-card reveal">
+        <span class="project-index mono">02</span>
+        <div class="project-media"><img src="../assets/project-strata.svg" alt="Qwen4-35B-A3B inference path in the Strata engine" loading="lazy" decoding="async" width="800" height="800"></div>
+        <div class="project-content">
+          <div class="project-tags mono"><span>AI SYSTEMS</span><span>C++ / MoE</span><span>52k★ upstream</span></div>
+          <h3><a href="https://github.com/Niko1221/Strata/pull/8061" target="_blank" rel="noopener">Qwen4-35B-A3B inference support · Niko1221/Strata</a></h3>
+          <p>Added native loading and inference for Qwen4-35B-A3B (qwen4exp) to the Strata engine: new geometry and shape headers for the 40-layer trunk + MTP tail, split <code>attn_qkv_gate</code> in the file by row offset into <code>attn_qkv</code> / <code>attn_gate</code>, plus IQ packing, MTP extraction, and a 128K needle pre-check tool. On a single RTX 4080 SUPER: 111 tok/s decode, 128K-context needle hit; with the file's built-in MTP head enabled, 121 → 186 tok/s with byte-identical output (PR #8061, under review).</p>
+          <p class="project-note"><b>// Pitfalls</b>A newly released MoE weight is not plug-and-play: geometry of the 40-layer trunk + MTP tail, the attn_qkv_gate alias split, IQ packing names — miss one and the engine will not start. The 1437-line change is mostly about "load it first, then verify byte-identical output".</p>
+        </div>
+        <div class="project-meta"><a class="project-link mono" href="https://github.com/Niko1221/Strata/pull/8061" target="_blank" rel="noopener">PR #8061 ↗</a></div>
+      </article>
+      <article class="project-card reveal">
+        <span class="project-index mono">03</span>
+        <div class="project-media"><img src="../assets/project-finetune.svg" alt="LFM3 LoRA fine-tuning training curve" loading="lazy" decoding="async" width="800" height="800"></div>
+        <div class="project-content">
+          <div class="project-tags mono"><span>AI · FINE-TUNE</span><span>LoRA / QLoRA</span><span>Merged</span></div>
+          <h3><a href="https://github.com/Liquid4All/cookbook/pull/163" target="_blank" rel="noopener">LFM3-1.7B fine-tuning · AMD RDNA1 and tool-call SFT</a></h3>
+          <p>Two write-ups in my personal repos: #153 tracks down the root cause of NaN with fp16 LoRA on AMD RDNA1 and gives a working QLoRA NF4 config (peak 1.42 GiB); #154 fine-tunes LFM3-1.7B into an agent decision module that emits tool_call, reaching loss 1.609→0.078 and token accuracy 0.735→0.975 on 4000 samples. Following the maintainers' suggestion, the examples now live in two standalone repos; PR #163 is merged into Liquid4All/cookbook mainline and both projects are listed in the official community projects table.</p>
+          <p class="project-note"><b>// Pitfalls</b>On the same RX 5700 XT (RDNA1 / gfx1010), fp16 LoRA produces NaN directly. After tracing the root cause, switching to QLoRA NF4 made it stable. On the agent side the key trade-off was to pin down the tool_call output format first, then generate training data.</p>
+        </div>
+        <div class="project-meta"><a class="project-link mono" href="https://github.com/Liquid4All/cookbook/pull/163" target="_blank" rel="noopener">PR #163 ↗</a><br><a class="project-link mono" href="https://github.com/Kissshot-2003/lfm3-rdna1-finetuning" target="_blank" rel="noopener">RDNA1 guide ↗</a><br><a class="project-link mono" href="https://github.com/Kissshot-2003/lfm3-toolcall-agent-sft" target="_blank" rel="noopener">Tool-call SFT ↗</a></div>
+      </article>
+      <article class="project-card reveal">
+        <span class="project-index mono">04</span>
+        <div class="project-media"><img src="../assets/project-heterogeneous.svg" alt="CPU and Vulkan GPU heterogeneous tensor parallelism" loading="lazy" decoding="async" width="800" height="800"></div>
+        <div class="project-content">
+          <div class="project-tags mono"><span>AI SYSTEMS</span><span>Rust / wgpu</span><span>Vulkan</span></div>
+          <h3><a href="https://github.com/Kissshot-2003/heterogeneous-tp-poc" target="_blank" rel="noopener">heterogeneous-tp-poc · CPU + Vulkan heterogeneous tensor parallelism</a></h3>
+          <p>Built a unified communication domain across CPU / GPU from scratch in Rust + wgpu, and got row parallelism + all-reduce working (4 logical devices, error 1.49e-6; 9 regression tests green). Recorded 4 counter-intuitive measurements: GPU compute is only 34µs but 88% of time goes to submit/poll/map; wgpu's 16KB staging threshold pushes D2H from 40µs to 300µs; rayon row-parallel is slower than single-threaded; map_async has a 1.7ms latency spike.</p>
+          <p class="project-note"><b>// Pitfalls</b>The goal was to see whether it works, not to make it fast — end-to-end is slower and multi-GPU is simulated on one card, both stated prominently in the README. The most time went into overhead outside GPU compute: submit/poll/map takes 88%, and wgpu's 16KB staging threshold pushes D2H from 40µs to 300µs.</p>
+        </div>
+        <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/heterogeneous-tp-poc" target="_blank" rel="noopener">REPO ↗</a></div>
+      </article>
+      <article class="project-card reveal">
+        <span class="project-index mono">05</span>
+        <div class="project-media"><img src="../assets/project-edge-tui.svg" alt="Terminal text browser and QR code illustration" loading="lazy" decoding="async" width="800" height="800"></div>
+        <div class="project-content">
+          <div class="project-tags mono"><span>TERMINAL</span><span>CDP / Node</span><span>Zero native</span></div>
+          <h3><a href="https://github.com/Kissshot-2003/edge-tui" target="_blank" rel="noopener">edge-tui · A terminal text browser driven by Edge's engine</a></h3>
+          <p>Drives headless Edge over CDP, lays DOM text into the terminal as-is, and turns images into character art; QR codes map 1:1 from the raw module matrix and actually scan on a phone. Multi-tab support, element lists, fold/unfold, self-healing input, and persistent login — every pitfall has a repro script: scrolling 903ms→0ms, frozen pages 25s+12s→767ms.</p>
+          <p class="project-note"><b>// Pitfalls</b>First I converted whole pages to character art, and body text turned to mush. Then text went through the DOM and images through pixels, with QR codes mapped 1:1 from the raw module matrix. CDP details only show up on real sites: SGR mouse reporting, Enter must carry text:"\r", layout coordinates vs viewport coordinates mismatch — each has a repro script.</p>
+        </div>
+        <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/edge-tui" target="_blank" rel="noopener">REPO ↗</a></div>
+      </article>
+      <article class="project-card reveal">
+        <span class="project-index mono">06</span>
+        <div class="project-media"><img src="../assets/project-p3.svg" alt="P3 amber phosphor CRT terminal illustration" loading="lazy" decoding="async" width="800" height="800"></div>
+        <div class="project-content">
+          <div class="project-tags mono"><span>NATIVE RUST</span><span>EGUI</span><span>REAL PTY</span></div>
+          <h3><a href="https://github.com/Kissshot-2003/p3" target="_blank" rel="noopener">p3 · Amber phosphor CRT terminal</a></h3>
+          <p>A native Rust terminal: an egui UI running on a real PTY — not a terminal emulator; shell output, exit codes, and cursor semantics all come from a real pseudo-terminal. The palette is locked to amber phosphor (#ffb643 on #0d0a05), with Chinese text and standard SGR attributes supported. The self-testing CRT in this page's hero is a 1:1 live replica of it.</p>
+          <p class="project-note"><b>// Pitfalls</b>No off-the-shelf terminal-emulation library: PTY fork, output and exit codes, SGR attributes all wired by hand; egui only draws the UI. The trade-off is to be a terminal on a real PTY, not a full terminal emulator.</p>
+        </div>
+        <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/p3" target="_blank" rel="noopener">REPO ↗</a></div>
+      </article>
+      <article class="project-card reveal">
+        <span class="project-index mono">07</span>
+        <div class="project-media"><img src="../assets/project-pty.svg" alt="PTY and FreeBSD build branches illustration" loading="lazy" decoding="async" width="800" height="800"></div>
+        <div class="project-content">
+          <div class="project-tags mono"><span>OPEN SOURCE</span><span>Rust / Bun</span><span>Merged</span></div>
+          <h3><a href="https://github.com/sursatech/bun-pty/pull/55" target="_blank" rel="noopener">bun-pty FreeBSD native library support · sursatech/bun-pty</a></h3>
+          <p>Rust PTY could already compile on FreeBSD, but the package had no artifact and the loader could not tell the two .so files apart. Added a distinct name (librust_pty_freebsd.so), a statically analyzable require branch, and a FreeBSD VM CI leg; verified on FreeBSD 15.1: compiles, and once built into the Bun binary it opens sessions with correct exit codes (PR #55, merged).</p>
+          <p class="project-note"><b>// Pitfalls</b>Only 56 lines, but the bug ran deep: two platforms in the same npm package ship .so files with the same name, and the loader cannot tell them apart; Rust PTY already compiled on FreeBSD, the package just had no artifact. Added the distinct name (librust_pty_freebsd.so), a statically analyzable require branch, and a FreeBSD VM CI leg; verified on 15.1: sessions open, exit codes correct.</p>
+        </div>
+        <div class="project-meta"><a class="project-link mono" href="https://github.com/sursatech/bun-pty/pull/55" target="_blank" rel="noopener">PR #55 ↗</a></div>
+      </article>
+      <article class="project-card reveal">
+        <span class="project-index mono">08</span>
+        <div class="project-media"><img src="../assets/project-agent.svg" alt="Device driver and protocol frame illustration" loading="lazy" decoding="async" width="800" height="800"></div>
+        <div class="project-content">
+          <div class="project-tags mono"><span>OPEN SOURCE</span><span>HID · TS</span><span>Merged</span></div>
+          <h3><a href="https://github.com/OpenMouse-Project/mouse-protocol/pull/227" target="_blank" rel="noopener">ROCCAT Kone Pro Air driver · OpenMouse</a></h3>
+          <p>Added a complete driver for one mouse to OpenMouse: reversed the protocol frames of the 0xFF00 output channel, implemented five-level DPI read/write, lighting, and commit frames, with every write going through a read–modify–write–readback cycle (PR #227, merged).</p>
+          <p class="project-note"><b>// Pitfalls</b>There is no documentation for the 0xFF00 output channel, so DPI levels, lighting, and commit frames had to be verified while reversing. Every write goes through read–modify–write–readback, and "the first write must not overwrite the real DPI table" is encoded as a test constraint; 2503 tests, 0 failures.</p>
+        </div>
+        <div class="project-meta"><a class="project-link mono" href="https://github.com/OpenMouse-Project/mouse-protocol/pull/227" target="_blank" rel="noopener">PR #227 ↗</a></div>
+      </article>
+      <article class="project-card reveal">
+        <span class="project-index mono">09</span>
+        <div class="project-media"><img src="../assets/project-ai-workspace.svg" alt="Desktop application interface illustration" loading="lazy" decoding="async" width="800" height="800"></div>
+        <div class="project-content">
+          <div class="project-tags mono"><span>RUST</span><span>EGUI</span><span>GUI + CLI</span></div>
+          <h3><a href="https://github.com/Kissshot-2003/THzip-SpellArchive" target="_blank" rel="noopener">THzip-SpellArchive · Touhou fanwork archive manager</a></h3>
+          <p>My main repository: unified read/write across zip / 7z / rar / tar, safe extraction first, including scored filename-encoding detection, missing-volume detection, and checksum / verify subcommands, with both a desktop GUI and CLI (30+ PRs so far).</p>
+          <p class="project-note"><b>// Pitfalls</b>Extraction bugs mostly sit at format edges: filename encoding has no reliable marker, so it needs scored detection; a missing volume has to be caught before writing to disk. zip / 7z / rar / tar share one read/write core, checksum / verify are separate subcommands, GUI and CLI share the same core — 30+ PRs of iteration.</p>
+        </div>
+        <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/THzip-SpellArchive" target="_blank" rel="noopener">REPO ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── Tech stack ────────────────────────────────── -->
+  <section class="section" id="stack">
+    <div class="section-head reveal">
+      <div class="section-kicker mono">03 / STACK</div>
+      <h2 class="section-title">Tech Stack</h2>
+      <p class="section-desc">Where domain experience meets AI engineering.</p>
+    </div>
+    <div class="stack-grid">
+      <article class="stack-col reveal">
+        <div class="stack-head"><span class="stack-letter mono">A</span><h3>AI &amp; Intelligence</h3></div>
+        <ul><li>Model fine-tuning: LoRA / PEFT</li><li>Agent workflow design</li><li>RAG knowledge-base building</li><li>Prompt engineering</li><li>Skill packaging &amp; SOPs</li><li>Multi-turn task orchestration</li></ul>
+      </article>
+      <article class="stack-col reveal">
+        <div class="stack-head"><span class="stack-letter mono">B</span><h3>Development &amp; Engineering</h3></div>
+        <ul><li>Rust · Python · TypeScript</li><li>C# · Java · SQL</li><li>Tauri · SQLite · Web</li><li>ETW / WPR performance analysis</li><li>HID protocol &amp; file-format reversing</li><li>CLI &amp; desktop apps</li></ul>
+      </article>
+      <article class="stack-col reveal">
+        <div class="stack-head"><span class="stack-letter mono">C</span><h3>Domain &amp; Experience</h3></div>
+        <ul><li>Construction cost &amp; bill-of-quantities pricing</li><li>Target cost · dynamic cost</li><li>Budget preparation / settlement audit</li><li>Electronic bid file-format interop</li><li>Engineering data structuring</li><li>Open-source collaboration</li></ul>
+      </article>
+    </div>
+    <ul class="cert-row reveal">
+      <li><span class="mono">CERT-01</span>Class-2 Registered Cost Engineer</li>
+      <li><span class="mono">CERT-02</span>Class-2 Registered Constructor</li>
+      <li><span class="mono">CERT-03</span>Intermediate Engineer, Water Resources &amp; Hydropower</li>
+    </ul>
+  </section>
+
+  <!-- ── What I'm doing now ────────────────────────── -->
+  <section class="section" id="now">
+    <div class="section-head reveal">
+      <div class="section-kicker mono">04 / NOW</div>
+      <h2 class="section-title">What I'm Doing Now</h2>
+      <p class="section-desc">A snapshot for visitors · last updated Dec 2026.</p>
+    </div>
+    <div class="now-grid">
+      <div class="now-main reveal">
+        <div class="now-live mono"><span class="live-dot"></span>NOW / 2026-12</div>
+        <p class="now-lead">Bringing large models down to consumer hardware — from SDXL's C++ inference chain to engine support for a 35B MoE.</p>
+        <p>Three focuses right now: bring mainstream models to hardware that can actually run them (the full ncnn port of SDXL, engine support for Qwen4-35B-A3B); keep filling empirical gaps upstream in the AI era (fine-tuning older AMD cards, tool-call SFT for agents, PTY and file watching on FreeBSD); and build my own Rust / terminal tools (heterogeneous tensor-parallel PoC, P3, THzip), while turning bid documents and cost pricing into verifiable tools.</p>
+        <div class="now-tags mono"><span>SDXL / ncnn</span><span>MoE inference</span><span>Fine-tuning</span><span>Heterogeneous compute</span><span>Open-source upstream</span><span>Rust tools</span></div>
+      </div>
+      <ol class="now-list">
+        <li class="reveal">
+          <span class="now-date mono">2026.12</span>
+          <div class="now-item">
+            <strong>LFM3 fine-tuning + Agent SFT merged into the official mainline</strong>
+            <p>PR #163 is merged into Liquid4All/cookbook: #153 fixes fp16 NaN on older AMD cards, #154 trains the model into a decision module that emits tool_call; both projects are listed in the official community projects table.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="now-date mono">2026.12</span>
+          <div class="now-item">
+            <strong>fff: FreeBSD native support (PR #1019)</strong>
+            <p>Mapped the FreeBSD package and embedded the fff-bun library, handling <code>FFF_C_LIB</code> overrides and load priority for the embedded copy; CodeRabbit checks pass, remaining CI awaits maintainer workflow approval.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="now-date mono">2026.12</span>
+          <div class="now-item">
+            <strong>anomalyco/opencode: FreeBSD kqueue file watching (PR #65534)</strong>
+            <p>Added the FreeBSD watcher with @parcel/watcher's kqueue backend; the reviewer has confirmed the first two fixes, pending final verdict after real FreeBSD verification.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="now-date mono">2026.12</span>
+          <div class="now-item">
+            <strong>easyofd fix #90 (PR #93)</strong>
+            <p>Parsing no longer aborts the whole document when an OFD clipping path lacks a Boundary, with a regression test covering the issue's minimal structure — also a good chance to trace the official-document format parsing chain.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="now-date mono">2026.12</span>
+          <div class="now-item">
+            <strong>noobai-xl-ncnn: full C++ port of SDXL V-Pred</strong>
+            <p>Tokenizer, dual CLIP, UNet, VAE and v-pred scheduler all hand-written; end-to-end PSNR 56.93 dB, max pixel difference 4/255.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="now-date mono">2026.12</span>
+          <div class="now-item">
+            <strong>Strata: Qwen4-35B-A3B inference support</strong>
+            <p>qwen4exp geometry, attn_qkv_gate split, and the file's own MTP head; 111 tok/s decode on a 4080 SUPER, 186 tok/s with MTP (PR under review).</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="now-date mono">2026.11</span>
+          <div class="now-item">
+            <strong>p3 amber CRT terminal open-sourced</strong>
+            <p>Native Rust, egui UI on a real PTY — the self-testing terminal on the right of the hero is a live replica.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="now-date mono">2026.11</span>
+          <div class="now-item">
+            <strong>perihub-scoop: official Scoop bucket for PeriHub</strong>
+            <p>Skip SteelSeries GG / Logitech G HUB; install the peripheral config tool with one command. Same peripheral lineage as the OpenMouse contribution.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="now-date mono">2026.11</span>
+          <div class="now-item">
+            <strong>bun-pty FreeBSD support merged upstream</strong>
+            <p>Distinct .so naming, loader branch, and VM CI leg for Rust PTY in a 74-star upstream project.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="now-date mono">2026.11</span>
+          <div class="now-item">
+            <strong>heterogeneous-tp-poc heterogeneous tensor parallelism measurements</strong>
+            <p>Rust + wgpu CPU/Vulkan communication domain and all-reduce working, with 4 counter-intuitive measurements left in the README.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── About ─────────────────────────────────────── -->
+  <section class="section" id="about">
+    <div class="section-head reveal">
+      <div class="section-kicker mono">05 / ABOUT</div>
+      <h2 class="section-title">About Me</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p class="about-lead">Started as a cost engineer, ten years focused on engineering digitalization; over the past two years, shifted focus to AI application development.</p>
+        <p>I like to pin down definitions and data first, then write tools that can be run and verified repeatedly. Used to turn job sites into clear numbers; now I plug LLMs, agents, and automation into those numbers — turning judgment that used to rely on experience into systems that can be computed and verified.</p>
+      </div>
+      <ol class="mini-timeline reveal">
+        <li><span class="mono">NOW</span><div><strong>AI application development / engineering intelligence</strong><small>LLM apps · Agents · RAG · toolchains</small></div></li>
+        <li><span class="mono">2021—2026</span><div><strong>Cost engineer · full-process cost management</strong><small>Budget / settlement / target cost / dynamic cost</small></div></li>
+        <li><span class="mono">2016—2021</span><div><strong>Technician / project manager</strong><small>Site organization · schedule · cost accounting</small></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── Contact ───────────────────────────────────── -->
+  <section class="section contact" id="contact">
+    <div class="contact-card reveal">
+      <div class="section-kicker mono">06 / CONTACT</div>
+      <h2>Let's talk about AI, tools, or open source</h2>
+      <p>If you have an idea around AI applications, engineering data tools, or open-source collaboration, reach me on GitHub or by email. I usually reply within 1–2 business days.</p>
+      <a class="contact-link mono" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">github.com/Kissshot-2003 ↗</a>
+      <span class="contact-email">Email <a class="js-mail" data-u="Karl20070509" data-d="live.cn" href="https://github.com/Kissshot-2003">GitHub DM</a></span>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">Open GitHub ↗</a>
+        <a class="btn btn-ghost" href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span class="mono">© <span id="year">2026</span> Luocheng · HAND-BUILT</span>
+  <span class="mono footer-nav"><a href="notes/">Notes</a> · <a href="now/">Now</a> · <a href="uses/">Uses</a> · <a href="colophon/">Colophon</a> · <a href="research/">Research</a></span>
+  <span class="mono">DEPLOYED ON GITHUB PAGES</span>
+</footer>
+
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

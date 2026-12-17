@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: 22
       - name: HTML validate
-        run: npx --yes html-validate@latest index.html 404.html notes/*.html now/index.html uses/index.html colophon/index.html research/index.html
+        run: npx --yes html-validate@latest index.html 404.html notes/*.html now/index.html uses/index.html colophon/index.html research/index.html en/index.html en/404.html en/notes/*.html en/now/index.html en/uses/index.html en/colophon/index.html en/research/index.html
       - name: Internal link check
         run: node tools/check-links.mjs
       - name: Garden backlinks check
@@ -25,7 +25,7 @@ jobs:
       - name: External link check
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --max-retries 3 --accept 200,206,429 --exclude "^https://kissshot-2003\.github\.io" index.html notes/*.html now/index.html uses/index.html colophon/index.html research/index.html
+          args: --no-progress --max-retries 3 --accept 200,206,429 --exclude "^https://kissshot-2003\.github\.io" index.html notes/*.html now/index.html uses/index.html colophon/index.html research/index.html en/index.html en/notes/*.html en/now/index.html en/uses/index.html en/colophon/index.html en/research/index.html
           fail: true
 
   lighthouse:

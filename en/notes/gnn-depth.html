@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why too few GNN layers can't compute the schedule? · Luocheng</title>
+<meta name="description" content="Each message-passing layer adds just one edge of reach, while the critical path may cross the whole network; a fixed-depth GNN's error has no upper bound.">
+<meta name="author" content="Luocheng">
+<meta name="theme-color" content="#fbfbfb">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://kissshot-2003.github.io/en/notes/gnn-depth.html">
+<link rel="alternate" hreflang="zh-CN" href="https://kissshot-2003.github.io/notes/gnn-depth.html">
+<link rel="alternate" hreflang="en" href="https://kissshot-2003.github.io/en/notes/gnn-depth.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Luocheng · Notes" href="feed.xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/notes.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Luocheng · Portfolio">
+<meta property="og:title" content="Why too few GNN layers can't compute the schedule?">
+<meta property="og:description" content="Each message-passing layer adds just one edge of reach, while the critical path may cross the whole network; a fixed-depth GNN's error has no upper bound.">
+<meta property="og:url" content="https://kissshot-2003.github.io/en/notes/gnn-depth.html">
+<meta property="og:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why too few GNN layers can't compute the schedule?">
+<meta name="twitter:description" content="Each message-passing layer adds just one edge of reach, while the critical path may cross the whole network; a fixed-depth GNN's error has no upper bound.">
+<meta name="twitter:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var stored = localStorage.getItem('lc-theme');
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) root.setAttribute('data-theme', 'dark');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#111113' : '#fbfbfb');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="logo" href="../index.html" aria-label="Luocheng. AI Application Engineer — back to home">
+      <span class="logo-mark">Luocheng<span class="logo-dot">.</span></span>
+      <span class="logo-role">AI Application Engineer</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="./">Notes</a>
+      <a href="../index.html">Home</a>
+      <a href="../index.html#projects">Selected Work</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light/dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.6 6.6 0 0 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn-sm lang-btn mono" href="../../notes/gnn-depth.html" hreflang="zh-CN" lang="zh-CN" aria-label="切换到中文" data-lang-switch="zh">中文</a>
+      <a class="btn-sm" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+</header>
+
+<main class="notes-main">
+<article class="note">
+  <div class="note-kicker mono">NOTES / 02</div>
+  <h1 class="note-title">Why too few GNN layers can't compute the schedule?</h1>
+  <p class="note-lede">Each message-passing layer lets information travel one more edge; the critical path may span the whole network.</p>
+  <div class="note-meta mono">
+    <span class="garden-status" data-status="evergreen">Evergreen</span>
+    <time datetime="2026-12-12">Planted 2026-12-12</time>
+    <span>Last tended 2026-12-12</span>
+    <span>~5 min read</span>
+    <span class="note-tag-links"><a href="index.html#tag-Engineering">Engineering</a><a href="index.html#tag-GNN">GNN</a></span>
+  </div>
+
+  <div class="note-body">
+    <p>Ask a question that sounds silly: how many layers does a GNN need to “see” the whole graph?</p>
+    <p>The answer depends on how you count. Each layer lets a node receive messages from one more ring of neighbors. After L layers, the farthest distance it can see is L edges. That's all.</p>
+    <p>The problem: the critical path is a whole-graph longest path. Suppose the longest path has 9 edges and you only have 4 layers; then the model has never even seen the durations on the remaining 5 edges. It is not learning poorly — it simply has no input.</p>
+
+    <h2>This is not fixable by tuning</h2>
+    <p>This can be stated rather bluntly: the error is at least <code>(diam − L) · M</code>. <code>diam</code> is the graph diameter, <code>M</code> is the maximum edge weight. How large can <code>M</code> be? There is no upper bound. So as long as the graph is long enough and edge weights large enough, a fixed-depth GNN has no uniform error bound. Tuning, adding data, or swapping attention cannot change the fact that it is missing 5 edges.</p>
+    <p>The experiments agree. D1 in <code>experiment_tropical_depth.py</code> drops the error to zero when <code>L = diam</code>; D2 confirms the <code>(9 − 4)M</code> lower bound across six parameter settings. The numbers are not dramatic, but they are clean.</p>
+
+    <h2>So what should be done</h2>
+    <p>My view: don't make a generic GNN learn “longest path”. Embed the domain operator: a <a href="max-plus-cpm.html">max-plus CPM layer</a>, <code>O(|E|)</code> per forward pass, exact no matter how deep the graph. The GNN learns local representations of duration and risk; the operator layer handles the global path structure. Each does its own job.</p>
+
+    <div class="note-callout">
+      <span class="label">Let's be honest</span>
+      <p>This is not saying GNNs are useless. They are good at local patterns, risk signals, and so on. Attention is not a solution either: it changes how each layer aggregates, not the fact that one layer can only move one more edge. Layers cannot buy “seeing farther”; they can only buy “seeing one more edge”. That distinction is especially easy to miss on graphs.</p>
+    </div>
+
+    <p class="note-boundary">Propositions 4.1 / 4.2 / 4.3; verification script <code>experiment_tropical_depth.py</code>. The conclusion is “fixed depth has a constructible unbounded error”, not “no GNN can ever learn duration”.</p>
+  </div>
+
+  <!-- garden:backlinks:start -->
+  <section class="note-backlinks" aria-label="Backlinks">
+    <h2>Backlinks</h2>
+    <ul>
+      <li><a href="max-plus-cpm.html">Critical Path Method is really max-plus matrix multiplication</a></li>
+      <li><a href="memory-boundary.html">Episodic memory isn't always better: how a negative result becomes a theorem</a></li>
+    </ul>
+  </section>
+  <!-- garden:backlinks:end -->
+
+  <footer class="note-footer">
+    <a href="./">← All notes</a>
+    <div class="note-nav">
+      <a href="max-plus-cpm.html">← Previous</a>
+      <a href="memory-boundary.html">Next: Memory boundary →</a>
+    </div>
+  </footer>
+</article>
+</main>
+
+<footer class="footer">
+  <span class="mono">© <span id="year">2026</span> Luocheng · HAND-BUILT</span>
+  <span class="mono"><a href="feed.xml">RSS</a> · DEPLOYED ON GITHUB PAGES</span>
+</footer>
+
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

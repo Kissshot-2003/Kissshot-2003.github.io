@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colophon · Luocheng</title>
+<meta name="description" content="How Luocheng's personal site is made: hand-written static HTML, zero framework, zero tracking.">
+<meta name="author" content="Luocheng">
+<meta name="theme-color" content="#fbfbfb">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://kissshot-2003.github.io/en/colophon/">
+<link rel="alternate" hreflang="zh-CN" href="https://kissshot-2003.github.io/colophon/">
+<link rel="alternate" hreflang="en" href="https://kissshot-2003.github.io/en/colophon/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Luocheng · Notes" href="../notes/feed.xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/notes.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Luocheng · Portfolio">
+<meta property="og:title" content="Colophon · Luocheng">
+<meta property="og:description" content="How Luocheng's personal site is made: hand-written static HTML, zero framework, zero tracking.">
+<meta property="og:url" content="https://kissshot-2003.github.io/en/colophon/">
+<meta property="og:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Colophon · Luocheng">
+<meta name="twitter:description" content="How Luocheng's personal site is made: hand-written static HTML, zero framework, zero tracking.">
+<meta name="twitter:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var stored = localStorage.getItem('lc-theme');
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) root.setAttribute('data-theme', 'dark');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#111113' : '#fbfbfb');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="logo" href="../index.html" aria-label="Luocheng. AI Application Engineer — back to home">
+      <span class="logo-mark">Luocheng<span class="logo-dot">.</span></span>
+      <span class="logo-role">AI Application Engineer</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a href="../notes/">Notes</a>
+      <a href="../research/">Research</a>
+      <a href="../now/">Now</a>
+      <a href="../uses/">Uses</a>
+      <a href="../colophon/">Colophon</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light/dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.6 6.6 0 0 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn-sm lang-btn mono" href="../../colophon/" hreflang="zh-CN" lang="zh-CN" aria-label="切换到中文" data-lang-switch="zh">中文</a>
+      <a class="btn-sm" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+</header>
+
+<main class="notes-main">
+<article class="note">
+  <div class="note-kicker mono">COLOFON / THIS SITE</div>
+  <h1 class="note-title">How This Site Is Made</h1>
+  <p class="note-lede">Hand-written static HTML, hosted on GitHub Pages. No framework, no build output, no third-party scripts, and no cookies.</p>
+  <div class="note-meta mono"><time datetime="2026-12-12">Last updated 2026-12-12</time><span>Static site</span></div>
+
+  <div class="note-body">
+    <h2>Technology</h2>
+    <ul>
+      <li>HTML + CSS custom properties + vanilla JavaScript</li>
+      <li>System fonts: Inter / system fonts for body text, monospace for headings and data</li>
+      <li>All images self-hosted: SVG project art, WebP avatar (PNG fallback), PNG icons</li>
+      <li>Deployed on GitHub Pages; <code>.nojekyll</code> turns off Jekyll</li>
+    </ul>
+
+    <h2>Design</h2>
+    <p>Terminal × editorial typography: monospace headings, hairlines, zero border radius, mostly black and white, with semantic color only where it is needed. Light/dark follows the system and remembers a manual choice. No external fonts, and no animation for animation's sake.</p>
+
+    <h2>Performance &amp; accessibility</h2>
+    <ul>
+      <li>Lighthouse: Performance / Accessibility / Best Practices / SEO all 100 (measured 2026-12-12)</li>
+      <li>No third-party requests; avatar is about 6KB WebP</li>
+      <li>Semantic headings, skip-to-content link, keyboard focus rings, 44px mobile tap targets</li>
+      <li>Respects <code>prefers-reduced-motion</code></li>
+    </ul>
+
+    <h2>Content &amp; toolchain</h2>
+    <p>Notes are a digital garden: labeled by maturity, and internal links generate backlinks via <code>tools/build-garden.mjs</code>. Internal links are checked by <code>tools/check-links.mjs</code>. CI runs html-validate, lychee, and Lighthouse CI.</p>
+
+    <h2>Privacy</h2>
+    <p>No cookies, no tracking scripts, no third-party requests. If I add analytics later, I'll pick a cookieless option like GoatCounter and document it here.</p>
+
+    <h2>Copyright</h2>
+    <p>Site text, avatar, and illustrations © Luocheng; code released under the MIT License. See <code>LICENSE</code> in the repository.</p>
+  </div>
+
+  <nav class="note-footer" aria-label="Related pages">
+    <a href="../notes/">← Notes Garden</a>
+    <div class="note-nav"><a href="../uses/">← Uses</a><a href="../research/">Research →</a></div>
+  </nav>
+</article>
+</main>
+
+<footer class="footer">
+  <span class="mono">© <span id="year">2026</span> Luocheng · HAND-BUILT</span>
+  <span class="mono"><a href="../notes/feed.xml">RSS</a> · DEPLOYED ON GITHUB PAGES</span>
+</footer>
+
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

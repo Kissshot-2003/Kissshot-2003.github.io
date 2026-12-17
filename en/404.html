@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — Page not found · Luocheng</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbfbfb">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var stored = localStorage.getItem('lc-theme');
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) root.setAttribute('data-theme', 'dark');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#111113' : '#fbfbfb');
+    } catch (e) {}
+  })();
+</script>
+<style>
+  .err-wrap { max-width: var(--max); margin: 0 auto; min-height: 100vh; padding: 120px 24px 80px; display: flex; flex-direction: column; justify-content: center; }
+  .err-code { font-family: var(--mono); font-size: clamp(5rem, 16vw, 11rem); line-height: .9; font-weight: 400; letter-spacing: -.06em; margin: 20px 0; }
+  .err-code span { color: var(--accent); }
+  .err-title { font-family: var(--mono); font-size: clamp(1.2rem, 3vw, 1.8rem); font-weight: 400; margin: 0 0 10px; }
+  .err-desc { color: var(--text-2); font-size: 14px; max-width: 36em; margin: 0; }
+  .err-actions { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+  .err-path { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11px; color: var(--text-3); word-break: break-all; }
+  .err-path b { color: var(--accent); font-weight: 400; }
+  .err-lang { margin-top: 20px; font-family: var(--mono); font-size: 11px; }
+  .err-lang a { color: var(--text-3); border-bottom: 1px solid var(--line-2); }
+  .err-lang a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+<main id="main" class="err-wrap">
+  <div class="section-kicker mono">HTTP STATUS</div>
+  <h1 class="err-code">4<span>0</span>4</h1>
+  <h2 class="err-title">This page is not in the archive.</h2>
+  <p class="err-desc">The link may have expired, or the address was mistyped. Head back to the home page and enter again from the section index.</p>
+  <div class="err-actions">
+    <a class="btn btn-primary" href="/en/">Back to home ↗</a>
+    <a class="btn btn-ghost" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub profile ↗</a>
+  </div>
+  <p class="err-lang"><a href="/" lang="zh-CN" hreflang="zh-CN">中文主页</a></p>
+  <div class="err-path mono"><b>GET</b> <span id="path">/unknown</span> → 404</div>
+</main>
+<script>
+  (function () {
+    var p = document.getElementById('path');
+    if (p) p.textContent = location.pathname + location.search;
+  })();
+</script>
+</body>
+</html>

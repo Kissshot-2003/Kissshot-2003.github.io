@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Luocheng</title>
+<meta name="description" content="Luocheng's two research directions: differentiable inference for engineering project schedule risk, and distributed computing along the time dimension.">
+<meta name="author" content="Luocheng">
+<meta name="theme-color" content="#fbfbfb">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://kissshot-2003.github.io/en/research/">
+<link rel="alternate" hreflang="zh-CN" href="https://kissshot-2003.github.io/research/">
+<link rel="alternate" hreflang="en" href="https://kissshot-2003.github.io/en/research/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Luocheng · Notes" href="../notes/feed.xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/notes.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Luocheng · Portfolio">
+<meta property="og:title" content="Research · Luocheng">
+<meta property="og:description" content="Luocheng's two research directions: differentiable inference for engineering project schedule risk, and distributed computing along the time dimension.">
+<meta property="og:url" content="https://kissshot-2003.github.io/en/research/">
+<meta property="og:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Research · Luocheng">
+<meta name="twitter:description" content="Luocheng's two research directions: differentiable inference for engineering project schedule risk, and distributed computing along the time dimension.">
+<meta name="twitter:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var stored = localStorage.getItem('lc-theme');
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) root.setAttribute('data-theme', 'dark');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#111113' : '#fbfbfb');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="logo" href="../index.html" aria-label="Luocheng. AI Application Engineer — back to home">
+      <span class="logo-mark">Luocheng<span class="logo-dot">.</span></span>
+      <span class="logo-role">AI Application Engineer</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a href="../notes/">Notes</a>
+      <a href="../research/">Research</a>
+      <a href="../now/">Now</a>
+      <a href="../uses/">Uses</a>
+      <a href="../colophon/">Colophon</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light/dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.6 6.6 0 0 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn-sm lang-btn mono" href="../../research/" hreflang="zh-CN" lang="zh-CN" aria-label="切换到中文" data-lang-switch="zh">中文</a>
+      <a class="btn-sm" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+</header>
+
+<main class="notes-main">
+<article class="note">
+  <div class="note-kicker mono">RESEARCH / RESEARCH</div>
+  <h1 class="note-title">Research Map</h1>
+  <p class="note-lede">Two long-term directions. Neither has reached "published paper" yet; it is closer to posing problems, writing prototypes, and leaving conclusions that can be reviewed.</p>
+  <div class="note-meta mono"><time datetime="2026-12-12">Last updated 2026-12-12</time><span>Research manuscripts and prototypes</span></div>
+
+  <div class="note-body">
+    <p>The actual posts are in the <a href="../notes/">Notes Garden</a>; this page holds only the map and the boundaries.</p>
+
+    <h2>01 · Differentiable inference for engineering project schedule risk</h2>
+    <p><strong>One sentence:</strong> write critical-path computation on an activity-on-arrow network as differentiable semiring operators, then let a graph neural network learn duration and risk.</p>
+    <p><strong>Problem:</strong> activities depend on each other, resources couple, delays propagate through the network, and the critical path can shift. Classical CPM finds one deterministic longest path, but it is hard to put "risk" into the same training loop.</p>
+    <p><strong>What was done:</strong> GAT backbone + temporal attention + episodic memory + MMD domain adaptation; algebraize forward/backward passes into max-plus matrix powers and build a temperature-annealed differentiable CPM layer; give theorems on convergence, hard constraints, feasibility, attribution, and expressiveness; run baselines and ablations on synthetic data.</p>
+    <p><strong>Honest boundary:</strong> no real schedule-ledger data; risk labels are synthetic. The memory module shows no positive gain in the current in-distribution setting; cross-project transfer experiments show "structure transfers, risk does not". These are not failures; they are conclusions.</p>
+    <p>Notes: <a href="../notes/max-plus-cpm.html">max-plus CPM</a> · <a href="../notes/gnn-depth.html">GNN depth and duration</a> · <a href="../notes/memory-boundary.html">when memory applies</a></p>
+
+    <h2>02 · Distributed computing along the time dimension</h2>
+    <p><strong>One sentence:</strong> use time buckets as consistency boundaries, recovery units, and replay units, unifying stream processing and time-series storage.</p>
+    <p><strong>Problem:</strong> event time arrives out of order, late data needs retraction, watermarks must coordinate, snapshots must be consistent, recovery should be local, and replay must share the layout with online computation.</p>
+    <p><strong>What was done:</strong> <code>(ShardID, BucketID)</code> two-dimensional sharding; per-bucket watermark domain <code>WM(b) = min{shards holding b}</code>; a retraction loop of snapshot + correction log; HLC used only for consistent snapshot boundaries and dedup versions; Go prototype M1–M5; added an HLC necessity control, hot-key / skew stress tests, and a Flink baseline.</p>
+    <p><strong>Honest boundary:</strong> this is a prototype, not a production system; RisingWave, multi-machine clusters, and a TSDB sink are not done; "correctable consistency" is essentially retract + allowed lateness + changelog, not a new consistency model; hot keys can still blow up a single shard.</p>
+    <p>Notes: <a href="../notes/hlc.html">HLC</a> · <a href="../notes/time-bucket.html">time buckets</a> · <a href="../notes/skew.html">hot keys</a></p>
+
+    <h2>A few methodological preferences</h2>
+    <ul>
+      <li>Negative results stay too, and are written as theorems or computable boundaries wherever possible.</li>
+      <li>Simulation is simulation; it does not pretend to be real engineering evidence.</li>
+      <li>Measure before judging; first make clear what cannot be claimed, then talk about contributions.</li>
+    </ul>
+
+    <p>Code is on <a href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub</a>. The manuscripts are still being organized and are not public yet.</p>
+  </div>
+
+  <nav class="note-footer" aria-label="Related pages">
+    <a href="../notes/">← Notes Garden</a>
+    <div class="note-nav"><a href="../colophon/">← Colophon</a><a href="../notes/">Notes Garden →</a></div>
+  </nav>
+</article>
+</main>
+
+<footer class="footer">
+  <span class="mono">© <span id="year">2026</span> Luocheng · HAND-BUILT</span>
+  <span class="mono"><a href="../notes/feed.xml">RSS</a> · DEPLOYED ON GITHUB PAGES</span>
+</footer>
+
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>
