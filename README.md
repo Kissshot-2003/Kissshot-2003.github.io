@@ -21,7 +21,7 @@ python -m http.server 8000
 - `assets/favicon.svg` / `assets/favicon-32.png` / `assets/apple-touch-icon.png` — 站点图标
 - `assets/avatar.webp` / `assets/avatar.png` — 头像（WebP 优先，PNG 回退）
 - `assets/og-cover.png` — 社交分享封面（1200×630）
-- `assets/project-*.svg` — 项目配图
+- `assets/projects/*.webp` — 精选实践配图（项目实拍截图 / 实测图表）
 - `assets/icon-192.png` / `assets/icon-512.png` — PWA 图标
 - `manifest.json` — PWA 清单
 - `notes/` — 数字花园索引、6 篇文章与 `feed.xml`
