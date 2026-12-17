@@ -24,13 +24,13 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="洛橙 · AI 应用工程师 — 用 AI 让经验可计算、可复用">
+<meta property="og:image:alt" content="洛橙 · AI 应用工程师 — 在 AI 时代依旧没有放弃思考着的行动者">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="洛橙 — AI 应用工程师 / 技术实践者">
 <meta name="twitter:description" content="十年工程数据经验，专注大模型微调、Agent 工作流、RAG 知识库与能跑在生产里的工具链。">
 <meta name="twitter:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
-<meta name="twitter:image:alt" content="洛橙 · AI 应用工程师 — 用 AI 让经验可计算、可复用">
+<meta name="twitter:image:alt" content="洛橙 · AI 应用工程师 — 在 AI 时代依旧没有放弃思考着的行动者">
 <script>
   (function () {
     var root = document.documentElement;
@@ -173,9 +173,8 @@
           </div>
         </div>
         <div class="badge mono reveal"><span class="badge-pulse"></span>AI 应用工程师 · 独立开发者</div>
-        <h1 class="hero-title reveal">用 AI 让经验<br><span class="accent">可计算 · 可复用</span></h1>
-        <p class="hero-lede reveal">十年工程造价与工程数据经验，如今专注把 AI 真正接进业务现场——大模型微调、Agent 工作流、RAG 知识库，以及能跑在生产里的工具链。</p>
-        <p class="hero-sub reveal">// 价值不在演示，在真实场景里跑得通、算得准、可验证。</p>
+        <h1 class="hero-title hero-title--long reveal">在 AI 时代<br><span class="accent">依旧没有放弃思考着的<br>行动者</span></h1>
+        <p class="hero-lede reveal">十年工程造价与工程数据经验，如今专注把 AI 接进业务现场——大模型微调、Agent 工作流、RAG 知识库，以及能跑在生产里的工具链。</p>
         <div class="hero-actions reveal">
           <a class="btn btn-primary" href="#projects">查看精选实践 ↓</a>
           <a class="btn btn-ghost" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub 主页 ↗</a>
@@ -268,7 +267,7 @@
     <div class="section-head reveal">
       <div class="section-kicker mono">02 / WORK</div>
       <h2 class="section-title">精选实践</h2>
-      <p class="section-desc">来自 GitHub 的真实仓库与上游贡献，均可点开核对。</p>
+      <p class="section-desc">自己写的仓库，和提交给上游的 PR。</p>
     </div>
     <div class="project-list">
       <article class="project-card reveal">
@@ -278,7 +277,7 @@
           <div class="project-tags mono"><span>AI · DIFFUSION</span><span>C++ / ncnn</span><span>SDXL V-Pred</span></div>
           <h3><a href="https://github.com/Kissshot-2003/noobai-xl-ncnn" target="_blank" rel="noopener">noobai-xl-ncnn · SDXL V-Pred 的 C++ 全链路移植</a></h3>
           <p>把 NoobAI-XL V-Pred 1.0（SDXL 架构、v-prediction）从 diffusers 搬到 ncnn：tokenizer、双 CLIP 文本编码器、2.6B UNet、VAE 与 v-pred Euler 调度器全部手写 C++，1024 / 768 / 512 三套 VAE 图按分辨率切换，Vulkan 显存不足时自动回退 CPU。与 diffusers 使用同一份初始噪声对比，端到端 PSNR 56.93 dB，最大像素差 4/255。</p>
-          <p class="project-note"><b>// 评价</b>验收标准不是"看着差不多"，而是逐模块对齐：UNet 最大误差 7.9e-6、CLIP tokenizer 10/10 零差异、调度器轨迹误差 2e-7。权重不随仓库分发，能复现的只有代码和数值。</p>
+          <p class="project-note"><b>// 踩坑</b>不能只看成图像不像：tokenizer 10/10 零差异、UNet 最大误差 7.9e-6、调度器轨迹误差 2e-7，逐模块对齐 diffusers 才定位得到问题。权重不随仓库分发，能复现的只有代码和数值。</p>
         </div>
         <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/noobai-xl-ncnn" target="_blank" rel="noopener">REPO ↗</a></div>
       </article>
@@ -289,7 +288,7 @@
           <div class="project-tags mono"><span>AI SYSTEMS</span><span>C++ / MoE</span><span>52k★ 上游</span></div>
           <h3><a href="https://github.com/Niko1221/Strata/pull/8061" target="_blank" rel="noopener">Qwen4-35B-A3B 推理支持 · Niko1221/Strata</a></h3>
           <p>给 Strata 引擎补 Qwen4-35B-A3B（qwen4exp）的原生加载与运行：新增 40 层 trunk + MTP 尾的几何与 shape header，把文件里的 <code>attn_qkv_gate</code> 按行偏移拆成 <code>attn_qkv</code> / <code>attn_gate</code>，并补上 IQ 打包、MTP 抽取与 128K needle 预检工具。单张 RTX 4080 SUPER 上 decode 111 tok/s，128K 上下文 needle 命中；启用文件自带 MTP 头后 121 → 186 tok/s，输出逐字节一致（PR #8061，审查中）。</p>
-          <p class="project-note"><b>// 评价</b>难点不在跑分，而在让一个新发布的 MoE 权重真正被引擎识别：几何、别名、打包命名和 MTP 头少一个都起不来。1437 行改动全部围绕"能加载、能验证"。</p>
+          <p class="project-note"><b>// 踩坑</b>新发布的 MoE 权重不是拿来就能加载：40 层 trunk + MTP 尾的几何、attn_qkv_gate 按行拆分出的别名、IQ 打包命名，少一处引擎就起不来。1437 行改动几乎都在解决"先加载，再验证输出逐字节一致"。</p>
         </div>
         <div class="project-meta"><a class="project-link mono" href="https://github.com/Niko1221/Strata/pull/8061" target="_blank" rel="noopener">PR #8061 ↗</a></div>
       </article>
@@ -300,7 +299,7 @@
           <div class="project-tags mono"><span>AI · FINE-TUNE</span><span>LoRA / QLoRA</span><span>已合并</span></div>
           <h3><a href="https://github.com/Liquid4All/cookbook/pull/163" target="_blank" rel="noopener">LFM3-1.7B 微调实践 · AMD RDNA1 与 tool-call SFT</a></h3>
           <p>两篇实测整理进个人仓库：#153 定位 AMD RDNA1 上 fp16 LoRA 出 NaN 的根因，给出 QLoRA NF4 可用配置（峰值 1.42 GiB）；#154 把 LFM3-1.7B 微调成输出 tool_call 的 Agent 决策模块，4000 样本训练 loss 1.609→0.078、token accuracy 0.735→0.975。按维护者建议，示例已整理为两个独立仓库，PR #163 已合并进 Liquid4All/cookbook 主线，项目均列入官方社区项目列表。</p>
-          <p class="project-note"><b>// 评价</b>主流教程都默认 NVIDIA，这里补的是同一张 RX 5700 XT 上量出来的空白——"老卡能不能训"和"Agent 该输出什么格式"，都不是照抄能得来的结论。</p>
+          <p class="project-note"><b>// 踩坑</b>同一张 RX 5700 XT（RDNA1 / gfx1010）上 fp16 LoRA 会直接出 NaN，排查到根因后改用 QLoRA NF4 才稳住。Agent 侧的关键取舍是先把 tool_call 输出格式定死，再生成训练数据。</p>
         </div>
         <div class="project-meta"><a class="project-link mono" href="https://github.com/Liquid4All/cookbook/pull/163" target="_blank" rel="noopener">PR #163 ↗</a><br><a class="project-link mono" href="https://github.com/Kissshot-2003/lfm3-rdna1-finetuning" target="_blank" rel="noopener">RDNA1 指南 ↗</a><br><a class="project-link mono" href="https://github.com/Kissshot-2003/lfm3-toolcall-agent-sft" target="_blank" rel="noopener">Tool-call SFT ↗</a></div>
       </article>
@@ -311,7 +310,7 @@
           <div class="project-tags mono"><span>AI SYSTEMS</span><span>Rust / wgpu</span><span>Vulkan</span></div>
           <h3><a href="https://github.com/Kissshot-2003/heterogeneous-tp-poc" target="_blank" rel="noopener">heterogeneous-tp-poc · CPU + Vulkan 异构张量并行</a></h3>
           <p>用 Rust + wgpu 从零搭跨 CPU / GPU 的统一通信域，跑通行并行 + all-reduce（4 逻辑设备误差 1.49e-6，9 个回归测试全绿）。记录 4 个反直觉实测：GPU 计算仅 34µs 但 88% 时间花在 submit/poll/map；wgpu 16KB staging 阈值让 D2H 从 40µs 跳到 300µs；rayon 直接按行并行比单线程还慢；map_async 有 1.7ms 异常延迟。</p>
-          <p class="project-note"><b>// 评价</b>没把它包装成性能突破——端到端更慢、多卡是单卡模拟，都写在显眼处。先量再判、把反例留下来，比一个漂亮数字更值钱。</p>
+          <p class="project-note"><b>// 踩坑</b>目标是验证能不能跑通，不是提速——端到端更慢、多卡是单卡模拟，都写在 README 显眼处。最费时间的是 GPU 计算之外的开销：submit/poll/map 占 88%，wgpu 的 16KB staging 阈值让 D2H 从 40µs 跳到 300µs。</p>
         </div>
         <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/heterogeneous-tp-poc" target="_blank" rel="noopener">REPO ↗</a></div>
       </article>
@@ -322,7 +321,7 @@
           <div class="project-tags mono"><span>TERMINAL</span><span>CDP / Node</span><span>零 native</span></div>
           <h3><a href="https://github.com/Kissshot-2003/edge-tui" target="_blank" rel="noopener">edge-tui · Edge 内核驱动的终端文字浏览器</a></h3>
           <p>用 CDP 驱动 headless Edge，把 DOM 文字按原样排进终端、图片降成字符画；二维码走原始模块矩阵 1:1 映射，手机真扫得出。做齐多标签页、元素清单、折叠展开、自愈式输入与持久登录态，每个坑都有复现脚本：滚动 903ms→0ms，卡死页 25s+12s→767ms。</p>
-          <p class="project-note"><b>// 评价</b>"文字走 DOM、图片走像素"这次架构修正，把字符画方案里正文糊成一团的问题一次性解决。协议细节（SGR 鼠标、Enter 必须带 text:"\r"、布局坐标 vs 视口坐标）全是真站点上才踩得到的。</p>
+          <p class="project-note"><b>// 踩坑</b>最初把整页转成字符画，正文糊成一团；后来改成文字走 DOM、图片走像素，二维码用原始模块矩阵 1:1 映射。CDP 的细节只能真站点上踩：SGR 鼠标、Enter 必须带 text:"\r"、布局坐标与视口坐标不一致，每处都留了复现脚本。</p>
         </div>
         <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/edge-tui" target="_blank" rel="noopener">REPO ↗</a></div>
       </article>
@@ -333,7 +332,7 @@
           <div class="project-tags mono"><span>NATIVE RUST</span><span>EGUI</span><span>REAL PTY</span></div>
           <h3><a href="https://github.com/Kissshot-2003/p3" target="_blank" rel="noopener">p3 · 琥珀磷光 CRT 终端</a></h3>
           <p>原生 Rust 终端：egui 界面跑在真 PTY 上——不是终端模拟器，shell 的输出、退出码、光标语义全部来自真实伪终端。调色锁定琥珀磷光（#ffb643 on #0d0a05），支持中文与标准 SGR 属性。首页 Hero 里那台自检开机的 CRT，就是它 1:1 的动态复刻。</p>
-          <p class="project-note"><b>// 评价</b>从 PTY fork 到磷光余晖，一条链路全自己写，没有套现成的终端模拟库。它同时是 bun-pty、edge-tui 两条 PTY 脉络的交汇点。</p>
+          <p class="project-note"><b>// 踩坑</b>没套现成的终端模拟库：PTY fork、输出与退出码、SGR 属性都自己接，egui 只负责界面。取舍是只做"真 PTY 上的终端"，不做完整模拟器。</p>
         </div>
         <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/p3" target="_blank" rel="noopener">REPO ↗</a></div>
       </article>
@@ -344,7 +343,7 @@
           <div class="project-tags mono"><span>OPEN SOURCE</span><span>Rust / Bun</span><span>已合并</span></div>
           <h3><a href="https://github.com/sursatech/bun-pty/pull/55" target="_blank" rel="noopener">bun-pty FreeBSD 原生库支持 · sursatech/bun-pty</a></h3>
           <p>Rust PTY 在 FreeBSD 上本来就能编译，但包里没有产物、loader 又分不清两个 .so。补上独立命名（librust_pty_freebsd.so）、静态可分析的 require 分支和 FreeBSD VM 的 CI leg；实测 FreeBSD 15.1 上编译通过，编译进 Bun 二进制后能开会话、退出码正确（PR #55，已合并）。</p>
-          <p class="project-note"><b>// 评价</b>改动只有 56 行，解决的是"同一份 npm 包里两个平台的 .so 同名互相覆盖"——只有真维护跨平台包才会撞上。和首页那台 P3 终端是同一条 PTY 脉络。</p>
+          <p class="project-note"><b>// 踩坑</b>改动只有 56 行，问题却藏得深：同一份 npm 包里两个平台的 .so 同名，loader 分不清；FreeBSD 上 Rust PTY 本来能编译，只是包里没有产物。补了独立命名（librust_pty_freebsd.so）、可静态分析的 require 分支和 FreeBSD VM CI leg，实测 15.1 上能开会话、退出码正确。</p>
         </div>
         <div class="project-meta"><a class="project-link mono" href="https://github.com/sursatech/bun-pty/pull/55" target="_blank" rel="noopener">PR #55 ↗</a></div>
       </article>
@@ -355,7 +354,7 @@
           <div class="project-tags mono"><span>OPEN SOURCE</span><span>HID · TS</span><span>已合并</span></div>
           <h3><a href="https://github.com/OpenMouse-Project/mouse-protocol/pull/227" target="_blank" rel="noopener">ROCCAT Kone Pro Air 驱动 · OpenMouse</a></h3>
           <p>给 OpenMouse 补一只鼠标的完整驱动：逆向 0xFF00 输出通道的协议帧，实现 DPI 五档读写、灯光与提交帧，所有写入走"读—改—写—回读确认"周期（PR #227，已合并）。</p>
-          <p class="project-note"><b>// 评价</b>2503 个测试 0 失败，并把"首次写入不得覆盖真实 DPI 表"写成测试约束。这是少数真正合并进上游、且经住多轮 AI 审查的硬件贡献。</p>
+          <p class="project-note"><b>// 踩坑</b>0xFF00 输出通道没有现成文档，DPI 五档、灯光和提交帧只能边逆边验证。所有写入都走"读—改—写—回读确认"，并把"首次写入不得覆盖真实 DPI 表"写成测试约束；2503 个测试 0 失败。</p>
         </div>
         <div class="project-meta"><a class="project-link mono" href="https://github.com/OpenMouse-Project/mouse-protocol/pull/227" target="_blank" rel="noopener">PR #227 ↗</a></div>
       </article>
@@ -366,7 +365,7 @@
           <div class="project-tags mono"><span>RUST</span><span>EGUI</span><span>GUI + CLI</span></div>
           <h3><a href="https://github.com/Kissshot-2003/THzip-SpellArchive" target="_blank" rel="noopener">THzip-SpellArchive · 东方同人压缩包归档管理器</a></h3>
           <p>自己的主力仓库：zip / 7z / rar / tar 家族统一读写，安全解压优先，含文件名编码打分判定、分卷缺卷检测、checksum / verify 子命令，桌面 GUI 与 CLI 双端（已迭代 30+ PR）。</p>
-          <p class="project-note"><b>// 评价</b>从格式解析到桌面交互的完整闭环。持续维护 30 多个 PR 的过程，比功能清单更能说明工程耐心。</p>
+          <p class="project-note"><b>// 踩坑</b>解压器的坑大多在格式边界：文件名编码没有可靠标记，只能做打分判定；分卷缺一个，就得在写盘前查出来。zip / 7z / rar / tar 统一读写、checksum / verify 单列，GUI 与 CLI 共用一套核心，前后迭代了 30+ PR。</p>
         </div>
         <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/THzip-SpellArchive" target="_blank" rel="noopener">REPO ↗</a></div>
       </article>
@@ -500,7 +499,6 @@
       <div class="about-copy reveal">
         <p class="about-lead">造价工程师出身，十年专注工程数字化；近两年把重心转向 AI 应用开发。</p>
         <p>习惯先摸清口径与数据，再写成可重复验证的工具。过去是把现场变成清楚的数字，现在是把大模型、Agent 和自动化工具接进这些数字里——让靠人经验判断的事情，变成可计算、可验证的系统。</p>
-        <p>不迷信默认参数，也不迷信第一版结论。</p>
       </div>
       <ol class="mini-timeline reveal">
         <li><span class="mono">NOW</span><div><strong>AI 应用开发 / 工程智能化</strong><small>大模型应用 · Agent · RAG · 工具链</small></div></li>

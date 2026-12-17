@@ -181,9 +181,9 @@ img { display: block; max-width: 100%; }
   font-weight: 400; letter-spacing: -.05em; margin: 22px 0 22px;
 }
 .hero-title .accent { color: var(--accent-text); }
+.hero-title--long { font-size: clamp(1.9rem, 3.6vw, 2.9rem); letter-spacing: -.04em; }
 .hero-lede { max-width: 540px; font-size: 16px; color: var(--text-2); margin: 0 0 12px; }
-.hero-sub { max-width: 520px; font-size: 13px; color: var(--text-3); margin: 0 0 30px; font-family: var(--mono); }
-.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 46px; }
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; margin-bottom: 46px; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   font-family: var(--mono); font-size: 12px; padding: 11px 18px;
@@ -411,6 +411,7 @@ img { display: block; max-width: 100%; }
   .btn-sm { padding: 6px 10px; font-size: 11px; min-height: 44px; }
   .hero { padding: 64px 16px 60px; }
   .hero-title { font-size: clamp(2rem, 9vw, 2.8rem); }
+  .hero-title--long { font-size: clamp(1.7rem, 7.2vw, 2.3rem); }
   .section { padding: 64px 16px; }
   .section-head { flex-direction: column; gap: 6px; }
   .section-desc { margin-left: 0; }
