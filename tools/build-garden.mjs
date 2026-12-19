@@ -60,7 +60,10 @@ let changed = 0;
 for (const f of files) {
   const doc = docs.get(f);
   const block = blockFor(f);
-  const next = doc.html.replace(re, (m, a, b) => a + '\n' + (block ? block + '\n' : '') + '  ' + b);
+  // 保留原文件的行尾风格（Windows 检出通常是 CRLF）
+  const eol = doc.html.includes('\r\n') ? '\r\n' : '\n';
+  const withEol = block.replace(/\n/g, eol);
+  const next = doc.html.replace(re, (m, a, b) => a + eol + (withEol ? withEol + eol : '') + '  ' + b);
   if (next === doc.html) continue;
   changed++;
   if (check) {
