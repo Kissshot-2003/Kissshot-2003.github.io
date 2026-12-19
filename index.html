@@ -373,6 +373,46 @@
         </div>
         <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/THzip-SpellArchive" target="_blank" rel="noopener">REPO ↗</a></div>
       </article>
+      <article class="project-card project-card--text reveal">
+        <span class="project-index mono">10</span>
+        <div class="project-content">
+          <div class="project-tags mono"><span>FONT · CJK</span><span>Iosevka + Glow Sans</span><span>OFL 1.1</span></div>
+          <h3><a href="https://github.com/Kissshot-2003/kirinagi-mono-sc" target="_blank" rel="noopener">kirinagi-mono-sc · 雾栀等宽新黑</a></h3>
+          <p>面向中文编程场景的开源等宽新黑体：拉丁用 Iosevka 的等宽骨架，汉字用未来荧黑的几何字形，经长宽比调整、曲线折线化、灰度平衡与统一 TrueType hinting，共享同一套 1000 UPM 双宽网格（拉丁 500、汉字 1000）。覆盖 8105 个通用规范汉字，Regular / Medium / Bold 三字重。0.2.0 把 12–16 px 下中拉灰度比从 1.04–1.15 收敛到 0.96±0.02，合并后为全字体统一 hinting（CJK 指令覆盖 99.5%+），并按同一规范重建 U+2500–U+257F 的 128 个框线字符。</p>
+          <p class="project-note"><b>// 踩坑</b>等宽字体的汉字步进必须等于两倍拉丁；框线要跨格连续，双线间隙、四角圆弧与对角线裁剪都得按单元格算。灰度平衡靠轮廓内缩微调，而不是改步进。</p>
+        </div>
+        <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/kirinagi-mono-sc" target="_blank" rel="noopener">REPO ↗</a></div>
+      </article>
+      <article class="project-card project-card--text reveal">
+        <span class="project-index mono">11</span>
+        <div class="project-content">
+          <div class="project-tags mono"><span>AI · INFERENCE</span><span>llama.cpp / Vulkan</span><span>RDNA1</span></div>
+          <h3><a href="https://github.com/Kissshot-2003/lfm3-dspark-rdna1" target="_blank" rel="noopener">lfm3-dspark-rdna1 · DSpark 投机解码收益边界实测</a></h3>
+          <p>在 RX 5700 XT 8GB（RDNA1 / Vulkan）上实测 LFM3-1.7B + DSpark：F16 target 配 Q8_0 draft、n-max=2、p-min=0 时，64 token 中位吞吐 +50%、256 token +64%（9 个任务，数学/代码/结构化 1.3–1.8×），但中文/法语回退到 0.84–0.86×；Q4_K_M / Q8_0 target 上每个测试组合都是负收益。p-min 越高草稿接受率越高，吞吐反而下降。若 Q4 质量可接受，不带 DSpark 的 Q4_K_M 仍最快（183.8 tok/s @256）。</p>
+          <p class="project-note"><b>// 踩坑</b>“投机解码有加速”不能跨量化级别推广：收益取决于 target 精度与任务分布。贪心等价也要实打实核：64 token 9/9 内容一致，256 token 只有 7/9 sha256 一致。</p>
+        </div>
+        <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/lfm3-dspark-rdna1" target="_blank" rel="noopener">REPO ↗</a></div>
+      </article>
+      <article class="project-card project-card--text reveal">
+        <span class="project-index mono">12</span>
+        <div class="project-content">
+          <div class="project-tags mono"><span>TOOLING</span><span>Python / PySide6</span><span>AGPL-3.0</span></div>
+          <h3><a href="https://github.com/Kissshot-2003/pdfmosaic" target="_blank" rel="noopener">pdfmosaic · PDF 块级切割重组</a></h3>
+          <p>把 PDF 页面切成矩形块，再按网格重排到新纸上，全程矢量复制、不栅格化：文字仍可提取搜索，线条仍是矢量路径，图片保持原始对象。支持框选 + 2×2 / 3×3 模板、实时预览、.pdfmosaic 工程、批量切分合并、撤销/重做；GUI（PySide6）与 CLI 双端，Windows 单文件 exe 发布。</p>
+          <p class="project-note"><b>// 踩坑</b>拼版工具最常见的做法是截图后重排，代价是文字不可搜。要保持矢量，就得直接操作 PDF 内容流里的对象引用；块切割的坐标约定和旋转页是最容易错的地方。</p>
+        </div>
+        <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/pdfmosaic" target="_blank" rel="noopener">REPO ↗</a></div>
+      </article>
+      <article class="project-card project-card--text reveal">
+        <span class="project-index mono">13</span>
+        <div class="project-content">
+          <div class="project-tags mono"><span>OPEN SOURCE</span><span>Scoop</span><span>Peripheral</span></div>
+          <h3><a href="https://github.com/Kissshot-2003/perihub-scoop" target="_blank" rel="noopener">perihub-scoop · PeriHub 的 Scoop bucket</a></h3>
+          <p>PeriHub（免 SteelSeries GG / Logitech G HUB 配置外设）的官方 Scoop bucket：scoop bucket add 之后一条命令装好。清单里注明 WebView2 运行时依赖（Windows 10 需另装），并建议用 scoop update 而不是应用内更新，避免包管理记录的版本与实际不符。</p>
+          <p class="project-note"><b>// 踩坑</b>Scoop 清单的坑在依赖与更新路径：WebView2 不是默认依赖；应用自更新会让 Scoop 记录的版本和实际安装脱节。</p>
+        </div>
+        <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/perihub-scoop" target="_blank" rel="noopener">REPO ↗</a></div>
+      </article>
     </div>
   </section>
 
@@ -414,11 +454,32 @@
     <div class="now-grid">
       <div class="now-main reveal">
         <div class="now-live mono"><span class="live-dot"></span>NOW / 2026-12</div>
-        <p class="now-lead">把大模型真正落到消费级硬件上——从 SDXL 的 C++ 推理链，到 35B MoE 的引擎支持。</p>
-        <p>目前重心在三件事：把主流模型搬到能跑得起的硬件上（SDXL 的 ncnn 全链路移植、Qwen4-35B-A3B 的引擎适配）；继续给上游补 AI 时代的实测空白（AMD 老卡微调、Agent 的 tool-call SFT、FreeBSD 上的 PTY 与文件监听）；做自己的 Rust / 终端工具（异构张量并行 PoC、P3、THzip），并把造价行业的标书与组价继续做成可校验的工具。</p>
+        <p class="now-lead">把模型和工具都落到能跑得起的硬件上——从 SDXL 的 C++ 推理链，到 8GB 卡上的投机解码实测与中文等宽字体。</p>
+        <p>目前重心在三件事：把主流模型搬到能跑得起的硬件上（SDXL 的 ncnn 全链路移植、Qwen4-35B-A3B 的引擎适配、DSpark 的收益边界实测）；继续给上游补 AI 时代的实测空白（AMD 老卡微调、Agent 的 tool-call SFT、FreeBSD 上的 PTY 与文件监听）；做自己的工具（异构张量并行 PoC、P3、THzip、pdfmosaic、雾栀等宽字体），并把造价行业的标书与组价继续做成可校验的工具。</p>
         <div class="now-tags mono"><span>SDXL / ncnn</span><span>MoE 推理</span><span>AI 微调</span><span>异构计算</span><span>开源上游</span><span>Rust 工具</span></div>
       </div>
       <ol class="now-list">
+        <li class="reveal">
+          <span class="now-date mono">2026.12</span>
+          <div class="now-item">
+            <strong>雾栀等宽 0.2.0 发布，并提交 programmingfonts 收录</strong>
+            <p>中拉灰度平衡（0.96±0.02）、全字体统一 TrueType hinting、128 个框线字符按同一规范重建；PR #252 在 programmingfonts 排队。</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="now-date mono">2026.12</span>
+          <div class="now-item">
+            <strong>DSpark 投机解码实测：收益只在 F16 target 上成立</strong>
+            <p>RX 5700 XT 8GB 上，F16 + Q8_0 draft 在 256 token 提升 64%，中文/法语反而变慢；Q4_K_M 不带 DSpark 仍最快（183.8 tok/s）。</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="now-date mono">2026.12</span>
+          <div class="now-item">
+            <strong>pdfmosaic 发布：矢量保真的 PDF 块级拼版</strong>
+            <p>切块、网格重排、批量处理，文字保持可搜索；PySide6 GUI 与 CLI 双端，Windows 单文件 exe。</p>
+          </div>
+        </li>
         <li class="reveal">
           <span class="now-date mono">2026.12</span>
           <div class="now-item">
@@ -473,20 +534,6 @@
           <div class="now-item">
             <strong>perihub-scoop：PeriHub 官方 Scoop bucket</strong>
             <p>免装 SteelSeries GG / Logitech G HUB，一条命令装好外设配置工具，与 OpenMouse 贡献同一条外设脉络。</p>
-          </div>
-        </li>
-        <li class="reveal">
-          <span class="now-date mono">2026.11</span>
-          <div class="now-item">
-            <strong>bun-pty FreeBSD 支持已合并上游</strong>
-            <p>给 Rust PTY 补独立 .so 命名、loader 分支与 VM CI leg，74 stars 的上游项目。</p>
-          </div>
-        </li>
-        <li class="reveal">
-          <span class="now-date mono">2026.11</span>
-          <div class="now-item">
-            <strong>heterogeneous-tp-poc 异构张量并行实测</strong>
-            <p>Rust + wgpu 跑通 CPU/Vulkan 通信域与 all-reduce，留下 4 个反直觉实测结论。</p>
           </div>
         </li>
       </ol>

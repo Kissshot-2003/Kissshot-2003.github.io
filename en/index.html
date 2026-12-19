@@ -374,6 +374,46 @@
         </div>
         <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/THzip-SpellArchive" target="_blank" rel="noopener">REPO ↗</a></div>
       </article>
+      <article class="project-card project-card--text reveal">
+        <span class="project-index mono">10</span>
+        <div class="project-content">
+          <div class="project-tags mono"><span>FONT · CJK</span><span>Iosevka + Glow Sans</span><span>OFL 1.1</span></div>
+          <h3><a href="https://github.com/Kissshot-2003/kirinagi-mono-sc" target="_blank" rel="noopener">kirinagi-mono-sc · Kirinagi Mono SC</a></h3>
+          <p>A free, open-source monospaced neo-grotesque for Chinese coding: Iosevka's monospaced skeleton for Latin, geometric glyphs from Glow Sans SC for Han, with aspect-ratio adjustment, curve-to-polyline conversion, gray balance, and unified TrueType hinting, all on one 1000 UPM dual-width grid (Latin 500, Han 1000). Covers 8,105 characters from the Table of General Standard Chinese Characters in Regular / Medium / Bold. 0.2.0 brings the CJK/Latin gray ratio at 12–16 px from 1.04–1.15 down to 0.96±0.02, unifies hinting across the whole font (CJK instruction coverage 99.5%+), and rebuilds the 128 box-drawing characters in U+2500–U+257F to one spec.</p>
+          <p class="project-note"><b>// Pitfalls</b>In a monospaced font the Han advance must be exactly twice the Latin one; box-drawing characters must connect across cells, so double-line gaps, corner arcs, and diagonal clipping all follow from the cell. Gray balance is tuned by inset outlines, not by changing advances.</p>
+        </div>
+        <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/kirinagi-mono-sc" target="_blank" rel="noopener">REPO ↗</a></div>
+      </article>
+      <article class="project-card project-card--text reveal">
+        <span class="project-index mono">11</span>
+        <div class="project-content">
+          <div class="project-tags mono"><span>AI · INFERENCE</span><span>llama.cpp / Vulkan</span><span>RDNA1</span></div>
+          <h3><a href="https://github.com/Kissshot-2003/lfm3-dspark-rdna1" target="_blank" rel="noopener">lfm3-dspark-rdna1 · Where DSpark speculative decoding pays off</a></h3>
+          <p>Measured LFM3-1.7B + DSpark on an RX 5700 XT 8GB (RDNA1 / Vulkan): with an F16 target and Q8_0 draft at n-max=2, p-min=0, median throughput is +50% at 64 output tokens and +64% at 256 (9 tasks; math/code/structured 1.3–1.8×), while Chinese/French regress to 0.84–0.86×; on Q4_K_M / Q8_0 targets every tested combination loses. Higher p-min raises draft acceptance yet lowers throughput. If Q4 quality is acceptable, Q4_K_M without DSpark is still fastest (183.8 tok/s at 256).</p>
+          <p class="project-note"><b>// Pitfalls</b>“Speculative decoding is faster” does not generalize across quantization levels: the gain depends on target precision and task mix. Greedy equivalence needs checking too: 9/9 content matches at 64 tokens, only 7/9 sha256 matches at 256.</p>
+        </div>
+        <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/lfm3-dspark-rdna1" target="_blank" rel="noopener">REPO ↗</a></div>
+      </article>
+      <article class="project-card project-card--text reveal">
+        <span class="project-index mono">12</span>
+        <div class="project-content">
+          <div class="project-tags mono"><span>TOOLING</span><span>Python / PySide6</span><span>AGPL-3.0</span></div>
+          <h3><a href="https://github.com/Kissshot-2003/pdfmosaic" target="_blank" rel="noopener">pdfmosaic · PDF block cut-and-reflow</a></h3>
+          <p>Cuts PDF pages into rectangular blocks and reflows them onto new sheets on a grid, all vector-copied, never rasterized: text stays extractable and searchable, lines stay vector paths, images keep their original objects. Box selection + 2×2 / 3×3 templates, live preview, .pdfmosaic projects, batch cut/merge, undo/redo; GUI (PySide6) and CLI, shipped as a single Windows exe.</p>
+          <p class="project-note"><b>// Pitfalls</b>The usual way to do imposition is screenshot-and-rearrange, at the cost of searchable text. Keeping vectors means manipulating object references in the PDF content stream; block coordinates and rotated pages are where it breaks.</p>
+        </div>
+        <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/pdfmosaic" target="_blank" rel="noopener">REPO ↗</a></div>
+      </article>
+      <article class="project-card project-card--text reveal">
+        <span class="project-index mono">13</span>
+        <div class="project-content">
+          <div class="project-tags mono"><span>OPEN SOURCE</span><span>Scoop</span><span>Peripheral</span></div>
+          <h3><a href="https://github.com/Kissshot-2003/perihub-scoop" target="_blank" rel="noopener">perihub-scoop · Scoop bucket for PeriHub</a></h3>
+          <p>The official Scoop bucket for PeriHub (configure peripherals without SteelSeries GG or Logitech G HUB): one command after scoop bucket add. The manifest documents the WebView2 runtime dependency (install it separately on Windows 10) and recommends scoop update over the in-app updater so the package manager's version stays truthful.</p>
+          <p class="project-note"><b>// Pitfalls</b>Scoop manifests trip on dependencies and update paths: WebView2 is not a default dependency; an app that updates itself drifts away from what Scoop recorded.</p>
+        </div>
+        <div class="project-meta"><a class="project-link mono" href="https://github.com/Kissshot-2003/perihub-scoop" target="_blank" rel="noopener">REPO ↗</a></div>
+      </article>
     </div>
   </section>
 
@@ -415,11 +455,32 @@
     <div class="now-grid">
       <div class="now-main reveal">
         <div class="now-live mono"><span class="live-dot"></span>NOW / 2026-12</div>
-        <p class="now-lead">Bringing large models down to consumer hardware — from SDXL's C++ inference chain to engine support for a 35B MoE.</p>
-        <p>Three focuses right now: bring mainstream models to hardware that can actually run them (the full ncnn port of SDXL, engine support for Qwen4-35B-A3B); keep filling empirical gaps upstream in the AI era (fine-tuning older AMD cards, tool-call SFT for agents, PTY and file watching on FreeBSD); and build my own Rust / terminal tools (heterogeneous tensor-parallel PoC, P3, THzip), while turning bid documents and cost pricing into verifiable tools.</p>
+        <p class="now-lead">Bringing models and tools down to hardware that can afford them — from SDXL's C++ inference chain to speculative-decoding measurements on an 8GB card and a Chinese monospaced font.</p>
+        <p>Three focuses right now: bring mainstream models to hardware that can actually run them (the full ncnn port of SDXL, engine support for Qwen4-35B-A3B, measuring DSpark's payoff boundary); keep filling empirical gaps upstream in the AI era (fine-tuning older AMD cards, tool-call SFT for agents, PTY and file watching on FreeBSD); and build my own tools (heterogeneous tensor-parallel PoC, P3, THzip, pdfmosaic, Kirinagi Mono SC), while turning bid documents and cost pricing into verifiable tools.</p>
         <div class="now-tags mono"><span>SDXL / ncnn</span><span>MoE inference</span><span>Fine-tuning</span><span>Heterogeneous compute</span><span>Open-source upstream</span><span>Rust tools</span></div>
       </div>
       <ol class="now-list">
+        <li class="reveal">
+          <span class="now-date mono">2026.12</span>
+          <div class="now-item">
+            <strong>Kirinagi Mono SC 0.2.0 released, submitted to programmingfonts</strong>
+            <p>CJK/Latin gray balance (0.96±0.02), unified TrueType hinting across the whole font, 128 box-drawing characters rebuilt to one spec; PR #252 is queued in programmingfonts.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="now-date mono">2026.12</span>
+          <div class="now-item">
+            <strong>DSpark measurements: the gain only holds on an F16 target</strong>
+            <p>On an RX 5700 XT 8GB, F16 + Q8_0 draft is +64% at 256 tokens, while Chinese/French get slower; Q4_K_M without DSpark is still fastest (183.8 tok/s).</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="now-date mono">2026.12</span>
+          <div class="now-item">
+            <strong>pdfmosaic shipped: vector-preserving PDF block imposition</strong>
+            <p>Cut, reflow on a grid, batch processing, searchable text kept; PySide6 GUI and CLI, a single Windows exe.</p>
+          </div>
+        </li>
         <li class="reveal">
           <span class="now-date mono">2026.12</span>
           <div class="now-item">
@@ -474,20 +535,6 @@
           <div class="now-item">
             <strong>perihub-scoop: official Scoop bucket for PeriHub</strong>
             <p>Skip SteelSeries GG / Logitech G HUB; install the peripheral config tool with one command. Same peripheral lineage as the OpenMouse contribution.</p>
-          </div>
-        </li>
-        <li class="reveal">
-          <span class="now-date mono">2026.11</span>
-          <div class="now-item">
-            <strong>bun-pty FreeBSD support merged upstream</strong>
-            <p>Distinct .so naming, loader branch, and VM CI leg for Rust PTY in a 74-star upstream project.</p>
-          </div>
-        </li>
-        <li class="reveal">
-          <span class="now-date mono">2026.11</span>
-          <div class="now-item">
-            <strong>heterogeneous-tp-poc heterogeneous tensor parallelism measurements</strong>
-            <p>Rust + wgpu CPU/Vulkan communication domain and all-reduce working, with 4 counter-intuitive measurements left in the README.</p>
           </div>
         </li>
       </ol>
