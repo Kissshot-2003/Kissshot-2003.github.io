@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is “correctable consistency” actually new? · Luocheng</title>
+<meta name="description" content="Retraction is not a new mechanism: what separates re-send, retract, upsert and changelog is the intermediate history. The boundary is what deserves a definition.">
+<meta name="author" content="Luocheng">
+<meta name="theme-color" content="#fbfbfb">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://kissshot-2003.github.io/en/notes/retraction-consistency.html">
+<link rel="alternate" hreflang="zh-CN" href="https://kissshot-2003.github.io/notes/retraction-consistency.html">
+<link rel="alternate" hreflang="en" href="https://kissshot-2003.github.io/en/notes/retraction-consistency.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Luocheng · Notes" href="feed.xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/notes.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Luocheng · Portfolio">
+<meta property="og:title" content="Is “correctable consistency” actually new?">
+<meta property="og:description" content="Retraction is not a new mechanism: what separates re-send, retract, upsert and changelog is the intermediate history. The boundary is what deserves a definition.">
+<meta property="og:url" content="https://kissshot-2003.github.io/en/notes/retraction-consistency.html">
+<meta property="og:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Is “correctable consistency” actually new?">
+<meta name="twitter:description" content="Retraction is not a new mechanism: what separates re-send, retract, upsert and changelog is the intermediate history. The boundary is what deserves a definition.">
+<meta name="twitter:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var stored = localStorage.getItem('lc-theme');
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) root.setAttribute('data-theme', 'dark');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#111113' : '#fbfbfb');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="logo" href="../index.html" aria-label="Luocheng. AI Application Engineer — back to home">
+      <span class="logo-mark">Luocheng<span class="logo-dot">.</span></span>
+      <span class="logo-role">AI Application Engineer</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="./">Notes</a>
+      <a href="../index.html">Home</a>
+      <a href="../index.html#projects">Selected Work</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light/dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.6 6.6 0 0 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn-sm lang-btn mono" href="../../notes/retraction-consistency.html" hreflang="zh-CN" lang="zh-CN" aria-label="切换到中文" data-lang-switch="zh">中文</a>
+      <a class="btn-sm" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+</header>
+
+<main class="notes-main">
+<article class="note">
+  <div class="note-kicker mono">NOTES / 07</div>
+  <h1 class="note-title">Is “correctable consistency” actually new?</h1>
+  <p class="note-lede">Retraction is not a new mechanism; what is new is whether you dare to write down its boundary.</p>
+  <div class="note-meta mono">
+    <span class="garden-status" data-status="budding">Budding</span>
+    <time datetime="2026-12-19">Planted 2026-12-19</time>
+    <span>Last tended 2026-12-19</span>
+    <span>~7 min read</span>
+    <span class="note-tag-links"><a href="index.html#tag-Distributed">Distributed Systems</a><a href="index.html#tag-Streaming">Stream Processing</a></span>
+  </div>
+
+  <div class="note-body">
+    <p>A minute-window SUM report emits <code>120</code> for the 10:01 window. At 10:02 an event with timestamp 10:00:30 and value <code>-35</code> arrives. <code>120</code> is now wrong.</p>
+    <p>Downstream has three ways to get the correction, at very different costs:</p>
+    <ul>
+      <li><strong>Re-send</strong>: append <code>85</code> and let readers dedupe, or keep only the last one;</li>
+      <li><strong>Retract</strong>: send <code>-35</code> (or <code>(false, 120)</code>) and let readers subtract;</li>
+      <li><strong>Overwrite</strong>: write <code>85</code> by key and let readers keep only the last value.</li>
+    </ul>
+    <p>“Correctable consistency” is about exactly this. Whether it is new depends on what you compare it to.</p>
+
+    <h2>Three representations, three downstream requirements</h2>
+    <table>
+      <thead><tr><th>Representation</th><th>Downstream must</th><th>Typical systems</th></tr></thead>
+      <tbody>
+        <tr><td>Append and re-send</td><td>Dedupe, or keep the last value</td><td>allowed lateness + side output, non-compacted Kafka topics</td></tr>
+        <tr><td>retract</td><td>Know how to subtract</td><td>Flink <code>toRetractStream</code>, Materialize changelog</td></tr>
+        <tr><td>upsert / compacted</td><td>Overwrite by key</td><td>Kafka compacted topics, Debezium</td></tr>
+        <tr><td>changelog (+I / -U / +U / -D)</td><td>Full change semantics</td><td>Database CDC, Flink changelog</td></tr>
+        <tr><td>Weighted multiset (row, diff)</td><td>A foldable commutative monoid</td><td>differential dataflow, timely</td></tr>
+      </tbody>
+    </table>
+    <p>For the same correction, what downstream must support climbs from “can dedupe” to “can fold with weights”. Retraction sits in the middle: it keeps more history than overwrite, and less time structure than a weighted multiset.</p>
+
+    <h2>allowed lateness is not retraction</h2>
+    <p>Flink's allowed lateness lets a window fire again within the lateness period, but the old result has already been emitted: the new one can only be sent again, or to a side output. <strong>It gives a chance to compute again, not the ability to take the previous result back.</strong> If downstream has no retraction semantics, the duplicate output is either treated as two real records, or readers have to decide which one is newer themselves.</p>
+    <p>So between “late arrivals allowed” and “correctable” there is one missing piece: whether downstream is willing to accept corrections. That is also why many reporting systems simply choose overwrite-by-key instead of retraction.</p>
+
+    <h2>changelog and retraction</h2>
+    <p>A changelog's <code>-U</code> / <code>+U</code> is a retraction plus an insertion; a retract stream's <code>(false, row)</code> is a retraction too. What separates them from a compacted topic is not the “final value” but the “intermediate history”: a compacted topic keeps only the last value, retraction does not.</p>
+    <p>Audit, replay, reconciliation all need history; if you only need current state, upsert is cheaper. That trade-off has nothing to do with “new or not”; it is a requirements question.</p>
+
+    <h2>The problem with the term “correctable consistency”</h2>
+    <p>It overlaps with at least three existing concepts:</p>
+    <ul>
+      <li><strong>Eventual consistency</strong>: it never promises intermediate values are correct, only convergence;</li>
+      <li><strong>Retract semantics</strong>: whether you can correct depends on downstream supporting retraction, not on a “consistency level” upstream;</li>
+      <li><strong>Session guarantees</strong> (read-your-writes, monotonic reads): those constrain what a single reader sees, a different layer from retraction.</li>
+    </ul>
+    <p>If “correctable consistency” means “errors are visible, correctable, and eventually converge”, then it is “eventual consistency + retractable output”, and not new as a mechanism.</p>
+
+    <h2>What is actually worth defining is the boundary</h2>
+    <p>A new name is not the same as a solved problem. For retraction to be deployable, at least three questions need answers:</p>
+    <ol>
+      <li>Who must see the retraction: all consumers, or only the reconciliation system?</li>
+      <li>How long is it kept: a one-hour replay window, or thirty days?</li>
+      <li>Can a bucket still be retracted after it closes: if a time bucket is a recovery and replay unit, immutability after close is a strong invariant.</li>
+    </ol>
+    <p>The third one is the combination the prototype actually makes: bind retraction to a consistency boundary. The bucket sequence a reader sees is a prefix, and retraction never crosses a closed bucket. That has engineering value (idempotent replay, consistent snapshots), but it is a combination, not a theoretical breakthrough. Details in <a href="time-bucket.html">Time buckets as consistency boundaries</a>.</p>
+
+    <h2>A bit of math</h2>
+    <p>Retraction can be expressed as a weighted multiset: each row carries an integer weight, <code>-1</code> to delete and <code>+1</code> to insert. For the fold to be order-independent, the weights must form a commutative group (an Abelian group) — that is why differential dataflow uses ℤ instead of ℕ. allowed lateness provides no group structure; it only fires again. So “late arrivals allowed” never automatically becomes “correctable”.</p>
+
+    <p class="note-boundary">This is a conceptual comparison with no measurements: it cites the semantics in each system's public documentation, not a head-to-head experiment in one environment. For concrete invariants and experiment boundaries, see <a href="time-bucket.html">Time buckets</a> and <a href="skew.html">Hot keys</a>.</p>
+  </div>
+
+  <!-- garden:backlinks:start -->
+  <!-- garden:backlinks:end -->
+
+  <footer class="note-footer">
+    <a href="./">← All notes</a>
+    <div class="note-nav">
+      <a href="skew.html">← Previous</a>
+    </div>
+  </footer>
+</article>
+</main>
+
+<footer class="footer">
+  <span class="mono">© <span id="year">2026</span> Luocheng · HAND-BUILT</span>
+  <span class="mono"><a href="feed.xml">RSS</a> · DEPLOYED ON GITHUB PAGES</span>
+</footer>
+
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

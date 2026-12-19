@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>撤回与“可修正一致性”到底新不新？ · 洛橙</title>
+<meta name="description" content="撤回不是新机制：重发、retract、upsert 与 changelog 的区别在中间历史；真正值得定义的是撤回的边界。">
+<meta name="author" content="洛橙">
+<meta name="theme-color" content="#fbfbfb">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://kissshot-2003.github.io/notes/retraction-consistency.html">
+<link rel="alternate" hreflang="zh-CN" href="https://kissshot-2003.github.io/notes/retraction-consistency.html">
+<link rel="alternate" hreflang="en" href="https://kissshot-2003.github.io/en/notes/retraction-consistency.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="洛橙 · 笔记" href="feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/notes.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="洛橙 · Portfolio">
+<meta property="og:title" content="撤回与“可修正一致性”到底新不新？">
+<meta property="og:description" content="撤回不是新机制：重发、retract、upsert 与 changelog 的区别在中间历史；真正值得定义的是撤回的边界。">
+<meta property="og:url" content="https://kissshot-2003.github.io/notes/retraction-consistency.html">
+<meta property="og:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="撤回与“可修正一致性”到底新不新？">
+<meta name="twitter:description" content="撤回不是新机制：重发、retract、upsert 与 changelog 的区别在中间历史；真正值得定义的是撤回的边界。">
+<meta name="twitter:image" content="https://kissshot-2003.github.io/assets/og-cover.png">
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var stored = localStorage.getItem('lc-theme');
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) root.setAttribute('data-theme', 'dark');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#111113' : '#fbfbfb');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="logo" href="../index.html" aria-label="洛橙. AI 应用工程师 — 返回主页">
+      <span class="logo-mark">洛橙<span class="logo-dot">.</span></span>
+      <span class="logo-role">AI 应用工程师</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="./">笔记</a>
+      <a href="../index.html">主页</a>
+      <a href="../index.html#projects">精选实践</a>
+      <a href="../index.html#about">关于</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.6 6.6 0 0 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn-sm lang-btn mono" href="../en/notes/retraction-consistency.html" hreflang="en" lang="en" aria-label="Switch to English" data-lang-switch="en">EN</a>
+      <a class="btn-sm" href="https://github.com/Kissshot-2003" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+</header>
+
+<main class="notes-main">
+<article class="note">
+  <div class="note-kicker mono">NOTES / 07</div>
+  <h1 class="note-title">撤回与“可修正一致性”到底新不新？</h1>
+  <p class="note-lede">撤回不是新机制；新的是你敢不敢把它的边界写清楚。</p>
+  <div class="note-meta mono">
+    <span class="garden-status" data-status="budding">生长中</span>
+    <time datetime="2026-12-19">种下 2026-12-19</time>
+    <span>最后整理 2026-12-19</span>
+    <span>约 7 分钟</span>
+    <span class="note-tag-links"><a href="index.html#tag-分布式">分布式</a><a href="index.html#tag-流计算">流计算</a></span>
+  </div>
+
+  <div class="note-body">
+    <p>一个按分钟开窗的求和报表，10:01 的窗口先输出 <code>120</code>。10:02 来了一个时间戳为 10:00:30、值为 <code>-35</code> 的事件。现在 <code>120</code> 是错的。</p>
+    <p>下游拿到修正的方式有三种，代价完全不同：</p>
+    <ul>
+      <li><strong>再发一条</strong>：追加 <code>85</code>，让读者自己去重、或只认最后一条；</li>
+      <li><strong>撤回</strong>：发一条 <code>-35</code>（或 <code>(false, 120)</code>），让读者做减法；</li>
+      <li><strong>覆盖</strong>：按 key 写入 <code>85</code>，让读者只保留最后的值。</li>
+    </ul>
+    <p>“可修正一致性”说的就是这件事。它到底新不新，取决于你把它和哪些东西比。</p>
+
+    <h2>三种表达，三种下游要求</h2>
+    <table>
+      <thead><tr><th>表达</th><th>下游需要具备</th><th>典型系统</th></tr></thead>
+      <tbody>
+        <tr><td>追加重发</td><td>去重，或只取最后一条</td><td>allowed lateness + side output、未去重的 Kafka topic</td></tr>
+        <tr><td>retract</td><td>会做减法</td><td>Flink <code>toRetractStream</code>、Materialize 的 changelog</td></tr>
+        <tr><td>upsert / compacted</td><td>按 key 覆盖</td><td>Kafka compacted topic、Debezium</td></tr>
+        <tr><td>changelog（+I / -U / +U / -D）</td><td>完整的变更语义</td><td>数据库 CDC、Flink changelog</td></tr>
+        <tr><td>加权多重集 (row, diff)</td><td>可折叠的交换幺半群</td><td>differential dataflow、timely</td></tr>
+      </tbody>
+    </table>
+    <p>同一份修正，对下游的要求从“会去重”一路涨到“会做带权重的折叠”。撤回处在中间：比覆盖多保留了历史，比加权多重集少了时间维度。</p>
+
+    <h2>allowed lateness 不是撤回</h2>
+    <p>Flink 的 allowed lateness 允许窗口在迟到期内再次触发，但旧结果已经发出去了：新的结果只能再发一遍，或者进 side output。<strong>它给的是“再算一次”的机会，不是“收回上一次”的能力。</strong>下游若没有撤回语义，重复的输出要么被当成两条真实记录，要么靠读者自己判断哪条更新。</p>
+    <p>所以“允许迟到”和“可修正”之间还差一个东西：下游是否愿意接受修正。这也是为什么很多报表系统干脆选择按 key 覆盖，而不是撤回。</p>
+
+    <h2>changelog 与撤回</h2>
+    <p>changelog 的 <code>-U</code> / <code>+U</code> 就是一次撤回加一次插入；retract 流的 <code>(false, row)</code> 也是撤回。它们和 compacted topic 的区别不在“最终值”，而在“中间历史”：compacted topic 只保留最后一个值，撤回不会。</p>
+    <p>要审计、要回放、要对账，就得保留历史；只要当前状态，upsert 更省。这个取舍和“新不新”无关，是需求问题。</p>
+
+    <h2>“可修正一致性”这个词的问题</h2>
+    <p>它至少和三个已有概念重叠：</p>
+    <ul>
+      <li><strong>最终一致性</strong>：本来就不承诺中间值正确，只承诺收敛；</li>
+      <li><strong>retract 语义</strong>：能不能修正取决于下游是否支持撤回，而不是上游一个“一致性级别”；</li>
+      <li><strong>会话保证</strong>（read-your-writes、monotonic reads）：那些约束的是单个读者看到的东西，和撤回不在同一层。</li>
+    </ul>
+    <p>如果“可修正一致性”指的是“错误可见、可被修正、最终收敛”，那它就是“最终一致 + 可撤回输出”，机制上不新。</p>
+
+    <h2>真正值得定义的是边界</h2>
+    <p>名字不新，不代表没有问题。撤回要落地，至少得回答三件事：</p>
+    <ol>
+      <li>谁必须看到撤回：所有消费者，还是只有对账系统？</li>
+      <li>撤回保留多久：重放窗口是 1 小时还是 30 天？</li>
+      <li>桶关闭之后还能不能撤回：如果时间桶是恢复和重放单元，关闭后不可变就是一个很强的不变量。</li>
+    </ol>
+    <p>第三点是原型里真正做的组合：把撤回绑到一致性边界上。读者读到的桶序列是一个前缀，撤回不会穿过已关闭的桶。这在工程上有价值（幂等重放、快照一致），但它是组合，不是理论突破。细节见 <a href="time-bucket.html">把时间桶当成一致性边界</a>。</p>
+
+    <h2>一点数学</h2>
+    <p>撤回要能用加权多重集表达：每行带一个整数权重，<code>-1</code> 是删除、<code>+1</code> 是插入。要让 fold 与顺序无关，权重就得构成交换群（Abel 群）——这就是 differential dataflow 用 ℤ 而不是 ℕ 的原因。allowed lateness 不提供群结构，它只是重复触发；所以“允许迟到”永远不会自动变成“可修正”。</p>
+
+    <p class="note-boundary">这篇是概念对照，没有实测数字：引用的是各系统公开文档中的语义，不是在统一环境下的对比实验。具体的不变量与实验边界见 <a href="time-bucket.html">时间桶</a> 与 <a href="skew.html">热点 key</a> 两篇。</p>
+  </div>
+
+  <!-- garden:backlinks:start -->
+  <!-- garden:backlinks:end -->
+
+  <footer class="note-footer">
+    <a href="./">← 全部笔记</a>
+    <div class="note-nav">
+      <a href="skew.html">← 上一篇</a>
+    </div>
+  </footer>
+</article>
+</main>
+
+<footer class="footer">
+  <span class="mono">© <span id="year">2026</span> 洛橙 · HAND-BUILT</span>
+  <span class="mono"><a href="feed.xml">RSS</a> · DEPLOYED ON GITHUB PAGES</span>
+</footer>
+
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -5,8 +5,15 @@
   <link>https://kissshot-2003.github.io/notes/</link>
   <description>把 AI 工程、分布式时间与工程管理的研究手稿，改写成能读懂的文章。</description>
   <language>zh-CN</language>
-  <lastBuildDate>Sat, 12 Dec 2026 00:00:00 +0800</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0800</lastBuildDate>
   <atom:link href="https://kissshot-2003.github.io/notes/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>撤回与“可修正一致性”到底新不新？</title>
+    <link>https://kissshot-2003.github.io/notes/retraction-consistency.html</link>
+    <guid isPermaLink="true">https://kissshot-2003.github.io/notes/retraction-consistency.html</guid>
+    <pubDate>Sat, 19 Dec 2026 00:00:00 +0800</pubDate>
+    <description><![CDATA[重发、retract、upsert 与 changelog：区别在中间历史；撤回要落地，得先回答三个边界问题。]]></description>
+  </item>
   <item>
     <title>关键线路法其实是 max-plus 矩阵乘法</title>
     <link>https://kissshot-2003.github.io/notes/max-plus-cpm.html</link>
